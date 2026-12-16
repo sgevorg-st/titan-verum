@@ -172,7 +172,7 @@ for role in all_roles:
         unreached_ids.append(rid)
 
 tool_ids = sorted({c for p in plugin_ids for s in N[p]['children'] for c in N[s]['children'] if c.startswith('tool:')} |
-                  {'tool:' + t for t in MAN}, key=lambda i: N[i]['name'].lower() if i in N else i)
+                  {'tool:' + t for t in MAN}, key=lambda i: ((N[i]['name'].lower() if i in N else i), i))   # id breaks name ties, so runs match
 for t in MAN: tool_node(t)
 node('agentos:roles', 'By role', 'group', 'cohort', 'The 16 roles Atlas sends to agentos, each behind its own demo flag. A role sees the skills tagged for it.',
      '', [], [], [], '', role_ids)
