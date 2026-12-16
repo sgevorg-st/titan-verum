@@ -67,7 +67,7 @@ Explain in one line each, then ask which to install (recommend all except email)
 | `slack-monitor` | weekdays 08:45, 18:30 | Slack brief by tier, asks of you first |
 | `slack-pulse` | weekdays hourly 10:05–21:05 | only things that can't wait |
 | `github-digest` | weekdays hourly 10:20–21:20 | your GitHub notifications, involved first |
-| `tech-map-hot/daily/weekly` | 3×/day, weekday mornings, Monday | keeps the brain current from code |
+| `tech-map-daily`, `tech-map-weekly` | Wed + Fri, and Mon (full sweep) | keeps the brain current from code, about every 2 days |
 | `email-monitor` | weekdays 08:50, 18:35 | inbox triage (only if they opted in) |
 
 - Install: `jobs/launchd/install.sh install <job>` (or `all` = site, morning-check, slack-monitor, slack-pulse; then name the others).

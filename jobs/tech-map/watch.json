@@ -1,5 +1,5 @@
 {
- "_doc": "Exact repo paths behind the st-tech pages. tier: hot = 3x/weekday, daily, weekly. since = commit the pages were verified at. kind dir = its listing is a registry (added/removed entries = possible architecture change). registry=true: only added/removed entries count (edits inside are ignored). Image-tag bumps and Flux bot commits never count.",
+ "_doc": "Exact repo paths behind the st-tech pages. tier: hot and daily = checked Wed + Fri, weekly = Mon (everything). since = commit the pages were verified at. kind dir = its listing is a registry (added/removed entries = possible architecture change). registry=true: only added/removed entries count (edits inside are ignored). Image-tag bumps and Flux bot commits never count.",
  "org": "servicetitan",
  "watch": [
   {

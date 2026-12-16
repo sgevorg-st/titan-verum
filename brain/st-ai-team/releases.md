@@ -11,7 +11,7 @@ merge → QA → stage, 60 min soak (a timer, no approver) → prod, one approva
 - Approval is on the `prod-release-<org>` GitHub environments: ST and ST Corp use `titan-lens-release`, Aspire uses `titan-lens-release-aspire`. `observed`
 - ST Corp (stc) has `prod: false`: it stops at stage. `config`
 - ST prod no longer waits for the qa-e2e suite (temporary, set 2026-12-15 to ship 0.1.2984 while qa-e2e was red). `config`
-- Prod window: Mon–Fri 09:00–16:00 PT = 21:00–04:00 your time. `config`
+- Prod window: Mon–Fri 09:00–16:00 PT = 21:00–04:00 Yerevan time (UTC+4). `config`
 - No freeze in its config, unlike agentos: check with Nick before shipping during a company freeze.
 
 Sources: titan-lens@27e8a478eb `.iac/environments.yaml` (`release_lanes`), repo environments API
@@ -20,7 +20,7 @@ Sources: titan-lens@27e8a478eb `.iac/environments.yaml` (`release_lanes`), repo 
 
 Weekly train:
 
-| When (Yerevan) | Step |
+| When (Yerevan time, UTC+4) | Step |
 |---|---|
 | Tue 05:00 | merge cutoff (Mon 17:00 PT) |
 | Tue 10:00 | cut to stage |

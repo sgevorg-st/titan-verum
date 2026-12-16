@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs / removes titan-verum's launchd agents (they survive logouts and reboots).
-#   jobs/launchd/install.sh install   site|morning-check|slack-monitor|slack-pulse|email-monitor|github-digest|tech-map-hot|tech-map-daily|tech-map-weekly|all
+#   jobs/launchd/install.sh install   site|morning-check|slack-monitor|slack-pulse|email-monitor|github-digest|tech-map-daily|tech-map-weekly|all
 #   jobs/launchd/install.sh uninstall <same>
 #   jobs/launchd/install.sh status
 # "all" installs site, morning-check, slack-monitor and slack-pulse. github-digest is installed when named. email-monitor is only installed when named
