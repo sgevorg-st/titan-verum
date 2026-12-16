@@ -36,5 +36,5 @@ MAX=[
   ('setting','Appointment Move Up (not in the Loom)','Moves an appointment up when an earlier slot opens','scorecard · gate GrowthAI',L2,S+'growth/move-up-assist-v1.0.0.json:19,28-30'),
  ]),
 ]
-LEGEND='Green dashed = in the Max catalog in prod, on per tenant by gate · Grey dotted = runs in prod, not in the catalog · White = not found as an agent, or QA only · scorecard = card on Agent Performance · Click: tech · Hover: source'
+LEGEND='* Agent list in progress, may change · Green dashed = in the Max catalog in prod, on per tenant by gate · Grey dotted = runs in prod, not in the catalog · White = not found as an agent, or QA only · scorecard = card on Agent Performance · Click: tech · Hover: source'
 if __name__=='__main__': print(draw(MAX, LEGEND))

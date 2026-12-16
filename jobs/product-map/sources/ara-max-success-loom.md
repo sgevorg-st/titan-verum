@@ -2,6 +2,7 @@
 
 - Link: https://www.loom.com/share/75ad450510b5441db547102a1d8e3100
 - Length: 15:42 (player). Read 2026-12-16 in Chrome from the Loom page: Transcript tab, chapters, and video frames.
+- In progress: the agent list and its definition are still being aligned across teams (Ankur Bhatt, Dec 16). This is one person's Dec 11 framing, not the agreed list.
 - Machine input. Text is Loom's own speech-to-text, unedited. Where the screen shows the word, the slide wins: "net ads" = slide "Meta Ads"; "DomTak" = slide "Thumbtack".
 
 ## Chapters (Loom's, as shown)
