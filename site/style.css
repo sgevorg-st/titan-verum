@@ -42,6 +42,7 @@ body {
 #tree summary::-webkit-details-marker { display: none; }
 #tree summary::before { content: "▸"; display: inline-block; width: 14px; font-size: 11px; }
 #tree details[open] > summary::before { content: "▾"; }
+#tree details.wk > summary i { font-style: normal; font-size: 11px; opacity: .7; margin-left: 4px; }
 #tree .kids { margin-left: 10px; border-left: 1px solid var(--line); padding-left: 4px; }
 #tree a {
   display: block; padding: 1px 6px; border-radius: 3px; color: var(--ink); text-decoration: none;

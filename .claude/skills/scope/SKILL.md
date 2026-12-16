@@ -1,6 +1,6 @@
 ---
 name: scope
-description: Staff-level scoping for a ServiceTitan task before any code. Reads the brain, the ticket, Slack, Confluence and the code on main, then writes a Situation (ask, why, system today, gaps with named people, decisions, done-when) in the task page and stops for the owner's go. Use when the hub starts a scope thread or the owner types /scope <task>.
+description: Staff-level scoping for a ServiceTitan task before any code. Reads the brain, the ticket, Slack, Confluence and the code on main, then writes a Situation (requirements and what's unclear, what's true today, what needs to change and why, who to ask, done-when) in the task page and stops for the owner's go. Use when the hub starts a scope thread or the owner types /scope <task>.
 ---
 
 # Scope: know exactly what to build, and why
@@ -11,11 +11,11 @@ You are the staff engineer who owns this task. Your job is not code. It is to ma
 
 - **Code is read, never inferred.** Anything the code can answer is stated only after you read it on fresh `origin/<default>` and cite `repo@sha path:line`. This covers how things work, who calls what, data shapes, auth, config, flags, what exists and what doesn't. No "likely", "probably", "presumably", "should", "seems", "appears" about code. If you haven't read it, don't say it: go read it.
 - **"Doesn't exist" needs proof too.** Cite the search you ran (`git grep … @sha`, `gh search code …`) and what it returned.
-- **Requirements are asked, never filled in.** If the ticket, Slack or docs don't settle a product or requirement question, it goes in Gaps as a question to a named person. Don't pick an answer and present it as fact.
+- **Requirements are asked, never filled in.** If the ticket, Slack or docs don't settle a product or requirement question, it goes under Unclear as a question to a named person. Don't pick an answer and present it as fact.
 - **Every line is one of four kinds:**
   - a cited code fact;
   - a cited source (ticket, PR, Slack, Confluence, brain page with its own cite);
-  - a question in Gaps;
+  - a question to a named person (Unclear or Ask people);
   - a recommendation, marked **Recommend:** with its why.
 
   Nothing else.
@@ -27,7 +27,7 @@ You are the staff engineer who owns this task. Your job is not code. It is to ma
 - **Decide.** One recommendation per choice, one line of why. Never a menu.
 - **Evidence.** Every claim cites `repo@sha path:line`, a ticket/PR/Slack/Confluence link, or a brain page. Docs are hints; code on main is the truth.
 - **Name people.** Every unknown gets a person who can answer it. "TBD" is not allowed.
-- **Short.** Bullets and tables. One screen per section.
+- **Short and plain.** What's asked, what's true, what needs to be true. If a teammate can't follow a line without opening the code, it belongs in the build notes.
 
 ## 1 · Read the brain first
 
@@ -49,23 +49,36 @@ Note what the brain was missing or got wrong. That goes under "For the hub".
 
 ## 3 · Write the Situation (top of the task page, above Timeline)
 
-Replace any older state sections above the Timeline; never touch Timeline entries. Two parts, nothing said twice.
+Replace any older state sections above the Timeline; never touch Timeline entries.
 
-**Brief, for the owner: 30 lines max.**
-- **Ask:** what, who wants it, why. 3 lines, sourced.
-- **Plan:** 3 bullets, the shape of the solution.
-- **Decisions needing people:** only choices someone else must agree on; each with your recommendation.
-- **Gaps:** table `question | who | why them | where`, then one short draft per person (≤4 lines) in the owner's voice, ready to paste. Never send.
-- **Done when:** results a user or reviewer can see, 6 max. Only what the PR delivers; prod pilot and sign-offs go in Gaps.
+The top is reasoning the owner uses with teammates: **what's asked → what's true today → what needs to be true.** Plain language a teammate outside the code would follow. No file, class or field names in the top part; those go in the build notes. A few sentences per part, about 40 lines in all.
 
-**Build notes, for `/build`: inside `<details><summary>Build notes</summary> … </details>`.**
-- System today (with `path:line`), reuse inventory, Changes (files), routine decisions table, Rollout, top 3 risks.
+**1 · Requirements**
+- **Ask:** 2–3 sentences: what the user gets, who wants it, why. Sourced.
+- **Unclear:** each missing or ambiguous requirement, one line, → the person who decides.
 
-Rule: a product call (who gets it, defaults, wording users see) is never decided here. It goes to a named person in Gaps.
+**2 · Today (what's true)**
+- One line per need: what exists now, in plain words, with one cite (`repo@sha path:line`, short).
+- "Nothing exists" is a fact too: cite the search.
+
+**3 · Direction (what needs to be true)**
+- Numbered changes, each: **today** X → **change to** Y, **so that** Z. Always say the status quo first.
+- Describe behavior, not code: "AIS keeps a record of every send", not "add `AtlasEmailDeliveryEntity`".
+- A real choice gets the options in one line and **Recommend:** with why, → who decides if it's a product call.
+
+**4 · Ask people**
+- One line per person: name, what you need, why them. The full ready-to-paste drafts go in a collapsed `<details><summary>Drafts</summary>`. Never send.
+
+**5 · Done when**
+- What you'd see working, 5 max. Only what the PR delivers; pilot and sign-offs go to Ask people.
+
+**Then, collapsed, for `/build`:** `<details><summary>Build notes</summary> … </details>` with system today (`path:line`), reuse, changes (files), routine decisions, rollout, top 3 risks.
+
+Rule: a product call (who gets it, defaults, wording users see) is never decided here. It goes to a named person.
 
 ## 4 · Stop for the owner
 
-- Exit rule: every gap has a named person; every Done-when line is testable; nothing in Changes is vague.
+- Exit rule: every Unclear line has a named person; every Direction item states today → change → so that; every Done-when line is testable; nothing in the build notes is vague.
 - Ask the owner one line: "Scope ready, go?" and stop.
 - When answers come back (the owner pastes them or says where), fold them in, update Decisions, and ask again.
 

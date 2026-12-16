@@ -8,6 +8,7 @@ path=$(python3 -c 'import json,sys; i=json.load(sys.stdin).get("tool_input",{});
 root="${CLAUDE_PROJECT_DIR:-$_tv_root}"
 case "$win:$path" in
   brain-*:"$root"/brain/*|brain-*:"$root"/jobs/tech-map/*|brain-*:"$root"/jobs/product-map/*|brain-*:"$root"/desk/automations/automations.json) exit 0 ;;  # hub-started brain threads
+  site-*:"$root"/site/*) exit 0 ;;  # hub-started site threads
 esac
 case "$path" in
   "$root"/desk/execution/*) exit 0 ;;

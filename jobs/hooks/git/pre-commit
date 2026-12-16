@@ -5,7 +5,7 @@
 . "$(git rev-parse --show-toplevel)/jobs/hooks/thread.sh"
 [ -z "$win" ] && exit 0
 allow='^desk/execution/'
-case "$win" in brain-*) allow='^(desk/execution/|brain/|jobs/tech-map/|jobs/product-map/|desk/automations/automations\.json$)' ;; esac  # hub-started brain threads
+case "$win" in brain-*) allow='^(desk/execution/|brain/|jobs/tech-map/|jobs/product-map/|desk/automations/automations\.json$)' ;; site-*) allow='^(desk/execution/|site/)' ;; esac  # hub-started brain / site threads
 bad=$(git diff --cached --name-only | grep -v -E "$allow")
 [ -z "$bad" ] && exit 0
 echo "Blocked: thread '$win' may only commit its task page under desk/execution/. Unstage these (git restore --staged <file>):" >&2

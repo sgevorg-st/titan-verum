@@ -54,8 +54,45 @@
   }
 
   // ---------- sidebar tree (mirrors folders) ----------
+  // Folders start open, except desk/execution: past days start closed (today open), and days of a finished
+  // ISO week fold under one closed "Week NN" folder. Display only: files and #/ links are unchanged.
+  // Only toggles that differ from the default are remembered (per tab), so a live refresh or reload keeps them.
+  const EXEC = "desk/execution/";
+  const isoWeek = s => {   // [ISO year, ISO week] of a YYYY-MM-DD day
+    const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 3 - (d.getUTCDay() + 6) % 7);   // that week's Thursday
+    return [d.getUTCFullYear(), Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7)];
+  };
+  const weekKey = s => { const [y, w] = isoWeek(s); return `${y}-W${String(w).padStart(2, "0")}`; };
+  const treeDefault = k => {
+    const m = k.startsWith(EXEC) && k.slice(EXEC.length).match(/^(\d{4}-\d\d-\d\d)$|^week-/);
+    return m ? m[1] === calcToday() : true;
+  };
+  let treeOv = {};
+  try { treeOv = JSON.parse(sessionStorage.getItem("treeOpen") || "{}"); } catch (e) {}
+  $("tree").addEventListener("toggle", e => {
+    const el = e.target, k = el.dataset && el.dataset.k;
+    if (el.tagName !== "DETAILS" || !k) return;
+    if (el.open === treeDefault(k)) delete treeOv[k]; else treeOv[k] = el.open;
+    try { sessionStorage.setItem("treeOpen", JSON.stringify(treeOv)); } catch (e2) {}
+  }, true);
+  const isOpen = k => (k in treeOv ? treeOv[k] : treeDefault(k));
+  // desk/execution: group days of finished weeks under "week-<yyyy>-Wnn" pseudo-folders (sorted before the loose days)
+  function foldWeeks(n) {
+    const cur = weekKey(calcToday()), out = { kids: {}, docs: n.docs };
+    Object.keys(n.kids).forEach(k => {
+      const wk = /^\d{4}-\d\d-\d\d$/.test(k) && weekKey(k);
+      if (!wk || wk >= cur) { out.kids[k] = n.kids[k]; return; }
+      const g = out.kids["week-" + wk] ||= { kids: {}, docs: [], week: wk };
+      g.kids[k] = n.kids[k];
+    });
+    return out;
+  }
+  const weekHead = n => {
+    const days = Object.keys(n.kids).sort(), fmt = s => new Date(s + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    const range = fmt(days[0]) + (days.length > 1 ? "–" + fmt(days[days.length - 1]) : "");
+    return `<span title="ISO week ${esc(n.week)} · ${days.length} day${days.length === 1 ? "" : "s"}">Week ${esc(n.week.slice(-2))} <i>${esc(range)}</i></span>`;
+  };
   function buildTree() {
-    const open = new Set([...document.querySelectorAll("#tree details")].filter(x => !x.open).map(x => x.dataset.k));
     const root = { kids: {}, docs: [] };
     D.docs.filter(d => !isBrief(d)).forEach(d => {
       const parts = d.path.split("/");
@@ -65,11 +102,15 @@
     });
     const render = (n, prefix) => {
       let h = "";
-      Object.keys(n.kids).sort().forEach(k => {
-        const key = prefix + k;
+      if (prefix === EXEC && !n.week) n = foldWeeks(n);
+      // a week folder is display-only: its days keep their real keys (desk/execution/<day>)
+      const keyOf = k => (n.kids[k].week ? EXEC : prefix) + k;
+      const kidPrefix = k => (n.kids[k].week ? EXEC : prefix + k + "/");
+      Object.keys(n.kids).sort((a, b) => (!!n.kids[b].week - !!n.kids[a].week) || a.localeCompare(b)).forEach(k => {
+        const key = keyOf(k);
         const idx = n.kids[k].docs.find(d => /\/index\.md$/i.test(d.path));   // a folder's index.md is the folder's own page
-        const head = idx ? `<a class="fidx" href="#/${idx.id}" data-id="${idx.id}" title="${esc(idx.path)}">${esc(k)}/</a>` : `${esc(k)}/`;
-        h += `<details ${open.has(key) ? "" : "open"} data-k="${esc(key)}"><summary>${head}</summary><div class="kids">${render(n.kids[k], key + "/")}</div></details>`;
+        const head = n.kids[k].week ? weekHead(n.kids[k]) : idx ? `<a class="fidx" href="#/${idx.id}" data-id="${idx.id}" title="${esc(idx.path)}">${esc(k)}/</a>` : `${esc(k)}/`;
+        h += `<details ${isOpen(key) ? "open" : ""} data-k="${esc(key)}"${n.kids[k].week ? ' class="wk"' : ""}><summary>${head}</summary><div class="kids">${render(n.kids[k], kidPrefix(k))}</div></details>`;
       });
       n.docs.sort((a, b) => label(a).localeCompare(label(b)));
       n.docs.filter(d => !/\/index\.md$/i.test(d.path)).forEach(d => (h += `<a href="#/${d.id}" data-id="${d.id}" title="${esc(d.path)}">${esc(label(d))}</a>`));
