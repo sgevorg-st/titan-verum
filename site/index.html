@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>titan-verum</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<aside id="side">
+  <a class="brand" href="#/">titan<span>-verum</span></a>
+  <nav id="tree"></nav>
+  <div class="built"><span id="live"></span><span id="built"></span></div>
+</aside>
+<main id="main">
+  <article id="doc"></article>
+  <section id="conn"></section>
+</main>
+<aside id="peek" hidden>
+  <div class="peekbar"><span id="peektitle"></span><a id="peekopen" title="Open as page">↗</a><button id="peekx" title="Close (Esc)">×</button></div>
+  <article id="peekdoc"></article>
+</aside>
+<div id="drop"><div>Drop files to add them to desk/inbox/</div></div>
+
+<script src="vendor/marked.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

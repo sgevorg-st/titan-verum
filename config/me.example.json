@@ -1,0 +1,12 @@
+{
+  "name": "Full Name",
+  "first": "First",
+  "email": "you@servicetitan.com",
+  "github": "your-github-login",
+  "slack_user_id": "U0XXXXXXXXX",
+  "role": "engineer, AgentOS",
+  "timezone": "America/Los_Angeles",
+  "tz_label": "PT",
+  "site_port": 8765,
+  "hub_session_id": ""
+}

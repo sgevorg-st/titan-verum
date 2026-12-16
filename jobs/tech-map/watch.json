@@ -1,0 +1,1121 @@
+{
+ "_doc": "Exact repo paths behind the st-tech pages. tier: hot = 3x/weekday, daily, weekly. since = commit the pages were verified at. kind dir = its listing is a registry (added/removed entries = possible architecture change). registry=true: only added/removed entries count (edits inside are ignored). Image-tag bumps and Flux bot commits never count.",
+ "org": "servicetitan",
+ "watch": [
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/servicetitan-router/go-wus2-v2/web.yaml",
+   "since": "63fd004",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-identity",
+    "l0-landscape"
+   ],
+   "what": "ST router web: entry, swimlanes, AIS chat-stream route"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/servicetitan-router/go-wus2-v2/api.yaml",
+   "since": "63fd004",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms"
+   ],
+   "what": "ST router api: /apigateway only from APIM"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/servicetitan/go/instances/go/envs/base.env",
+   "since": "63fd004",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-identity"
+   ],
+   "what": "go settings: token server, BFF, identity directory"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/login/go",
+   "kind": "dir",
+   "since": "63fd004",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-identity"
+   ],
+   "what": "identity pods in login-go"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/login/go/mfa-provider.yaml",
+   "since": "63fd004",
+   "tier": "daily",
+   "pages": [
+    "l2-identity",
+    "glossary"
+   ],
+   "what": "MFA provider (Twilio)"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/standalone-identity-provider/go/api-gateway.yaml",
+   "since": "63fd004",
+   "tier": "daily",
+   "pages": [
+    "l0-landscape",
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "standalone gateway hosts (Aspire, FieldRoutes)"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/enterprise-hub/go",
+   "kind": "dir",
+   "since": "63fd004",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms"
+   ],
+   "what": "Enterprise Hub pods",
+   "registry": true
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/marketing-standalone",
+   "kind": "dir",
+   "since": "63fd004",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms"
+   ],
+   "what": "Marketing back ends",
+   "registry": true
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/platformization-proxy/routing.conf",
+   "since": "63fd004",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "Platz -> monolith proxy"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/infrastructure/monitoring",
+   "kind": "dir",
+   "since": "63fd004",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms"
+   ],
+   "what": "monolith observability",
+   "registry": true
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": ".github/workflows/CNG.yml",
+   "since": "63fd004",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "monolith release gate (CNG)"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps",
+   "kind": "dir",
+   "since": "63fd004",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "REGISTRY: every app in the monolith cluster",
+   "registry": true
+  },
+  {
+   "repo": "public-api-config-prod",
+   "path": "prod-config-service/prod/gateways.yaml",
+   "since": "891fbce",
+   "tier": "weekly",
+   "pages": [
+    "l0-landscape",
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "public API APIM instances"
+  },
+  {
+   "repo": "iac-terraform-workspaces",
+   "path": "terraform/cloudflare/servicetitan/servicetitan.com/dns/configs.tf",
+   "since": "ab67efb",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "Cloudflare DNS: what is proxied"
+  },
+  {
+   "repo": "infra-iac",
+   "path": "platform/service_environment/api-gateway.tf",
+   "since": "0a20579",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "Platz Front Door + APIM"
+  },
+  {
+   "repo": "infra-iac",
+   "path": "platform/kubernetes/observability-v2",
+   "kind": "dir",
+   "since": "0a20579",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms"
+   ],
+   "what": "Platz observability",
+   "registry": true
+  },
+  {
+   "repo": "ium-identity-config",
+   "path": "config/go/bffproxy",
+   "kind": "dir",
+   "since": "956f951",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-identity",
+    "glossary"
+   ],
+   "what": "REGISTRY: services the web app reaches via the BFF",
+   "registry": true
+  },
+  {
+   "repo": "ium-identity-config",
+   "path": "config/go/bffproxy/ti-assist.yaml",
+   "since": "956f951",
+   "tier": "hot",
+   "pages": [
+    "l1-platforms",
+    "l2-identity"
+   ],
+   "what": "BFF route to AIS + scopes"
+  },
+  {
+   "repo": "ium-identity-config",
+   "path": "config/go/clients/titan-lens.yaml",
+   "since": "956f951",
+   "tier": "hot",
+   "pages": [
+    "l1-platforms"
+   ],
+   "what": "TitanLens login clients"
+  },
+  {
+   "repo": "ium-identity-config",
+   "path": "config/go/clients/mobile.yaml",
+   "since": "956f951",
+   "tier": "weekly",
+   "pages": [
+    "l0-landscape",
+    "l2-identity"
+   ],
+   "what": "mobile login clients"
+  },
+  {
+   "repo": "ium-token-server",
+   "path": "src/TokenServer/Configuration/ClientConfiguration.cs",
+   "since": "240ac19",
+   "tier": "weekly",
+   "pages": [
+    "l2-identity"
+   ],
+   "what": "PKCE default"
+  },
+  {
+   "repo": "ium-token-server",
+   "path": "src/TokenServer",
+   "kind": "dir",
+   "since": "240ac19",
+   "tier": "weekly",
+   "pages": [
+    "l2-identity",
+    "glossary"
+   ],
+   "what": "token server's outbound clients (IdentityDirectoryApi, MfaProviderApi)",
+   "registry": true
+  },
+  {
+   "repo": "ium-bff-gateway",
+   "path": "src/App/Services/TokenExchangeFeature.cs",
+   "since": "cc3a1b2",
+   "tier": "weekly",
+   "pages": [
+    "l2-identity",
+    "glossary"
+   ],
+   "what": "BFF token exchange"
+  },
+  {
+   "repo": "ium-dotnet-packages",
+   "path": "src/Auth.Core/Extensions/OpenIdConnectOptionsExtensions.cs",
+   "since": "bbbef05",
+   "tier": "weekly",
+   "pages": [
+    "l2-identity"
+   ],
+   "what": "SaveTokens: tokens in go's cookie"
+  },
+  {
+   "repo": "app",
+   "path": "Modules/IdentityUserManagement/TokenServer/OpenIdConnectEventHandlerService.cs",
+   "since": "3d42a15258",
+   "tier": "weekly",
+   "pages": [
+    "l2-identity"
+   ],
+   "what": "go sets st_tenant at login"
+  },
+  {
+   "repo": "app",
+   "path": "Modules/IdentityUserManagement/TokenServer/AuthenticationBuilderExtensions.cs",
+   "since": "3d42a15258",
+   "tier": "weekly",
+   "pages": [
+    "l2-identity"
+   ],
+   "what": "go login scopes"
+  },
+  {
+   "repo": "account-service",
+   "path": "src/api/GlobalUserManagement/Auth",
+   "kind": "dir",
+   "since": "dfffc26",
+   "tier": "weekly",
+   "pages": [
+    "l2-identity",
+    "glossary"
+   ],
+   "what": "Account Service -> AuthZ"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Host.Web/appsettings.Production.json",
+   "since": "c4af073",
+   "tier": "hot",
+   "pages": [
+    "l0-landscape",
+    "l1-platforms",
+    "l2-identity",
+    "st-product/f0-experiences"
+   ],
+   "what": "AIS prod dependencies"
+  },
+  {
+   "repo": "assistants-registry",
+   "path": "assistants",
+   "kind": "dir",
+   "since": "42f827a",
+   "tier": "hot",
+   "pages": [
+    "l0-landscape",
+    "l1-platforms",
+    "l2-ai",
+    "st-product/f0-experiences",
+    "st-product/f1-atlas",
+    "st-product/f2-atlas-ask",
+    "st-product/f1-atlas-by-persona",
+    "st-product/map"
+   ],
+   "what": "REGISTRY: assistants in Atlas",
+   "registry": true
+  },
+  {
+   "repo": "ti-assist-fe",
+   "path": "packages/ti-assist/src/stores/axios.store.ts",
+   "since": "bb6b551",
+   "tier": "hot",
+   "pages": [
+    "l1-platforms",
+    "l2-identity"
+   ],
+   "what": "Atlas panel API path (/bffproxy)"
+  },
+  {
+   "repo": "ti-assist-fe",
+   "path": "packages/ti-assist/src/stores/signalr.store.ts",
+   "since": "bb6b551",
+   "tier": "hot",
+   "pages": [
+    "l1-platforms",
+    "l2-identity"
+   ],
+   "what": "Atlas chat stream path"
+  },
+  {
+   "repo": "agentos",
+   "path": ".iac/environments.yaml",
+   "since": "f616613",
+   "tier": "hot",
+   "pages": [
+    "l1-platforms",
+    "l2-ai"
+   ],
+   "what": "agentos stamps + API gateway"
+  },
+  {
+   "repo": "agentos",
+   "path": ".iac/tf/modules/stamp/helm-release.tf",
+   "since": "f616613",
+   "tier": "hot",
+   "pages": [
+    "l0-landscape",
+    "l1-platforms",
+    "l2-ai",
+    "l3-agentos"
+   ],
+   "what": "agentos -> TitanLens endpoint"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/auth/account_service.py",
+   "since": "f616613",
+   "tier": "hot",
+   "pages": [
+    "l2-identity",
+    "l2-ai"
+   ],
+   "what": "agentos -> Account Service"
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".iac/environments.yaml",
+   "since": "59e3379",
+   "tier": "hot",
+   "pages": [
+    "l0-landscape",
+    "l1-platforms",
+    "glossary",
+    "st-product/f0-experiences"
+   ],
+   "what": "TitanLens stamps, orgs, Traefik"
+  },
+  {
+   "kind": "search",
+   "q": "filename:environments.yaml path:.iac org:servicetitan",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "REGISTRY: repos that deploy on Platz (.iac/environments.yaml)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".iac/helm/web/templates/httproute.yaml",
+   "since": "59e3379",
+   "tier": "hot",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "TitanLens ingress: which gateways it binds to"
+  },
+  {
+   "repo": "infra-iac",
+   "path": "platform/stamp/helm-traefik-values.yaml.tpl",
+   "since": "0a20579",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "Platz Traefik: public LB, trusted proxies"
+  },
+  {
+   "repo": "infra-iac",
+   "path": "platform/stamp/traefik.tf",
+   "since": "0a20579",
+   "tier": "daily",
+   "pages": [
+    "glossary"
+   ],
+   "what": "Platz Traefik gateways (public + internal)"
+  },
+  {
+   "repo": "infra-iac",
+   "path": "platform/stamp/external-dns.tf",
+   "since": "0a20579",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "Platz DNS: Azure DNS zones"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/debezium",
+   "kind": "dir",
+   "registry": true,
+   "since": "63fd004",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "REGISTRY: CDC source groups (Debezium)"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/dp-lakehouse",
+   "kind": "dir",
+   "registry": true,
+   "since": "63fd004",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "REGISTRY: Snowflake sink groups (lakehouse)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".iac/tf/modules/stamp/main.tf",
+   "since": "59e3379",
+   "tier": "hot",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "TitanLens Snowflake access mode + warehouse"
+  },
+  {
+   "repo": "app",
+   "path": "Directory.Packages.props",
+   "since": "3d42a15258",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "go's database client (SQL Server)"
+  },
+  {
+   "repo": "agentos",
+   "path": ".iac/tf/stamp.tf",
+   "since": "f616613",
+   "tier": "hot",
+   "pages": [
+    "l2-ai",
+    "l3-agentos"
+   ],
+   "what": "Context Engine URL, TitanRecall prod gate"
+  },
+  {
+   "repo": "agentos",
+   "path": ".iac/helm/context-engine/values.yaml",
+   "since": "f616613",
+   "tier": "hot",
+   "pages": [
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "Context Engine store (MongoDB Atlas)"
+  },
+  {
+   "repo": "agentos",
+   "path": ".iac/tf/modules/stamp/sandbox.tf",
+   "since": "f616613",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "agent cells (sandbox)"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "Directory.Packages.props",
+   "since": "c4af073",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "AIS stores (Postgres, Redis, Blob, Kafka)"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/App/Services/AssistantService.cs",
+   "since": "c4af073",
+   "tier": "daily",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "AIS → assistants routing"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/debezium/atlas/debezium-connector-atlas-pgdb.yaml",
+   "since": "63fd004",
+   "tier": "daily",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "Atlas conversations → Snowflake (CDC)"
+  },
+  {
+   "repo": "iac-terraform-workspaces",
+   "path": "terraform/ai-platform/prod/global/frontdoor/main.tf",
+   "since": "ab67efb",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "ST AI gateway"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/ai/claude.ts",
+   "since": "59e3379",
+   "tier": "hot",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "TitanLens model path (Anthropic direct)"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/max-workspace/go/workspace-api.yaml",
+   "since": "63fd004",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "Max → TitanLens"
+  },
+  {
+   "repo": "automation-hub",
+   "path": ".iac/tf/modules/stamp/app-config/main.tf",
+   "since": "b887044",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "AutomationHub → TitanLens"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/app/api/cron/subscription-delivery/route.ts",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery"
+   ],
+   "what": "TitanLens delivery: the subscription sweep (body text, recipients, channels)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/delivery/recipient-access.ts",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery"
+   ],
+   "what": "TitanLens delivery: who sees what (access groups)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/delivery/resolve.ts",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery"
+   ],
+   "what": "delivery: recipient planning"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/subscriptions/render.ts",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery"
+   ],
+   "what": "delivery: rendering + bursting"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/email/send-report.ts",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery",
+    "st-product/f2-titanlens-email"
+   ],
+   "what": "TitanLens delivery: email body"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/email/unsubscribe.ts",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery"
+   ],
+   "what": "TitanLens delivery: opt-out"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/email/providers.ts",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery"
+   ],
+   "what": "email providers"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/platform/cron-jobs.ts",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery"
+   ],
+   "what": "job cadences (subscription-delivery every 15 min)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/delivery",
+   "since": "3f06ab1",
+   "tier": "hot",
+   "pages": [
+    "l3-titanlens-delivery"
+   ],
+   "what": "REGISTRY: delivery modules",
+   "kind": "dir",
+   "registry": true
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".github/CODEOWNERS",
+   "since": "3f06ab1",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/pull-requests"
+   ],
+   "what": "titan-lens code owners (only the release path is owned)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".github/required-checks.json",
+   "since": "3f06ab1",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/pull-requests"
+   ],
+   "what": "titan-lens required PR checks list"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "AGENTS.md",
+   "since": "3f06ab1",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/pull-requests"
+   ],
+   "what": "titan-lens working rules (PR summary, drafts, migrations)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".iac/PRODUCTION.md",
+   "since": "3f06ab1",
+   "tier": "weekly",
+   "pages": [
+    "st-ai-team/releases"
+   ],
+   "what": "titan-lens release flow doc"
+  },
+  {
+   "repo": "agentos",
+   "path": ".github/CODEOWNERS",
+   "since": "68e5de7",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/pull-requests"
+   ],
+   "what": "agentos code owners"
+  },
+  {
+   "repo": "agentos",
+   "path": ".github/release-policy.json",
+   "since": "68e5de7",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/releases"
+   ],
+   "what": "agentos deploy days, hours, freeze dates"
+  },
+  {
+   "repo": "agentos",
+   "path": ".github/pr-title-checker-config.json",
+   "since": "68e5de7",
+   "tier": "weekly",
+   "pages": [
+    "st-ai-team/pull-requests"
+   ],
+   "what": "agentos PR title rule"
+  },
+  {
+   "repo": "agentos",
+   "path": "docs/runbooks/release-captain.md",
+   "since": "68e5de7",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/releases"
+   ],
+   "what": "agentos release train runbook"
+  },
+  {
+   "kind": "api",
+   "api": "repos/servicetitan/titan-lens/rules/branches/master",
+   "jq": "[.[]|{type,parameters}]",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/pull-requests"
+   ],
+   "what": "titan-lens master rules (merge queue, approvals, checks)"
+  },
+  {
+   "kind": "api",
+   "api": "repos/servicetitan/agentos/rules/branches/master",
+   "jq": "[.[]|{type,parameters}]",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/pull-requests"
+   ],
+   "what": "agentos master rules (approvals, required checks)"
+  },
+  {
+   "kind": "api",
+   "api": "repos/servicetitan/titan-lens/environments",
+   "jq": "[.environments[]|{name,rules:[.protection_rules[]|{type,wait_timer,r:[.reviewers[]?.reviewer|(.slug//.login)]}]}]",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/releases"
+   ],
+   "what": "titan-lens environments and their reviewers"
+  },
+  {
+   "kind": "api",
+   "api": "repos/servicetitan/agentos/environments",
+   "jq": "[.environments[]|{name,rules:[.protection_rules[]|{type,wait_timer,r:[.reviewers[]?.reviewer|(.slug//.login)]}]}]",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/releases"
+   ],
+   "what": "agentos environments and their reviewers"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib",
+   "kind": "dir",
+   "registry": true,
+   "since": "3f06ab1",
+   "tier": "weekly",
+   "pages": [
+    "l3-titanlens"
+   ],
+   "what": "titan-lens modules (src/lib folders added or removed)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "packages",
+   "kind": "dir",
+   "registry": true,
+   "since": "3f06ab1",
+   "tier": "weekly",
+   "pages": [
+    "l3-titanlens"
+   ],
+   "what": "titan-lens internal packages"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/app/api",
+   "kind": "dir",
+   "registry": true,
+   "since": "3f06ab1",
+   "tier": "weekly",
+   "pages": [
+    "l3-titanlens"
+   ],
+   "what": "titan-lens route groups"
+  },
+  {
+   "repo": "voice-interaction-service",
+   "path": "README.md",
+   "kind": "file",
+   "since": "03420f9",
+   "tier": "daily",
+   "pages": [
+    "st-product/f0-experiences"
+   ],
+   "what": "what VIS is and its client"
+  },
+  {
+   "repo": "assist-interaction-shared-iac",
+   "path": ".iac/kubernetes/environments/prod/stamps/westus2-01/vis",
+   "kind": "dir",
+   "since": "d39094b",
+   "tier": "daily",
+   "pages": [
+    "st-product/f0-experiences"
+   ],
+   "what": "VIS prod deployment"
+  },
+  {
+   "repo": "mobile-atlas-app",
+   "path": "eas.json",
+   "kind": "file",
+   "since": "04d1f93",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f0-experiences"
+   ],
+   "what": "Atlas mobile app store release config"
+  },
+  {
+   "repo": "titanbot-iac",
+   "path": ".iac/kubernetes/environments/prod/stamps/westus2-01/titanbot",
+   "kind": "dir",
+   "since": "cdfc754",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f0-experiences"
+   ],
+   "what": "TitanBot prod deployment"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/auth/scope.ts",
+   "kind": "file",
+   "since": "3f06ab1",
+   "tier": "daily",
+   "pages": [
+    "st-product/f0-experiences"
+   ],
+   "what": "who gets TitanLens tenants"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Core/ApplicationType.cs",
+   "kind": "file",
+   "since": "c4af073",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f0-experiences"
+   ],
+   "what": "Atlas host app types"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/nav/sidebar.ts",
+   "since": "87ee57e",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-titanlens"
+   ],
+   "what": "TitanLens menu = F1 columns"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/config/feature-flags.ts",
+   "since": "87ee57e",
+   "tier": "daily",
+   "pages": [
+    "st-product/f1-titanlens"
+   ],
+   "what": "TitanLens platform switches and defaults"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/companion",
+   "since": "87ee57e",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-titanlens"
+   ],
+   "what": "TitanLens Atlas companion: channels, workstreams",
+   "kind": "dir"
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".iac/tf/modules/stamp/helm-release/main.tf",
+   "since": "87ee57e",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-titanlens"
+   ],
+   "what": "voice relay environments"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/app/api/subscriptions/route.ts",
+   "since": "87ee57e",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f2-titanlens-email"
+   ],
+   "what": "subscription setup API"
+  },
+  {
+   "repo": "ti-assist-fe",
+   "path": "packages/ti-assist/src/stores",
+   "since": "bb6b551",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-atlas",
+    "st-product/f2-atlas-ask"
+   ],
+   "what": "Atlas panel stores: send, render, tools, feedback",
+   "kind": "dir"
+  },
+  {
+   "repo": "ti-assist-fe",
+   "path": "packages/ti-assist/src/components/messages/message.tsx",
+   "since": "bb6b551",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-atlas",
+    "st-product/f2-atlas-ask"
+   ],
+   "what": "what message types the panel renders"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/App/Services/Pipeline",
+   "since": "c4af073",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-atlas",
+    "st-product/f2-atlas-ask"
+   ],
+   "what": "AIS routing stages",
+   "kind": "dir"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Host.Web/appsettings.json",
+   "since": "c4af073",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-atlas",
+    "st-product/f2-atlas-ask"
+   ],
+   "what": "AIS pipeline stage order"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/api/routes/process.py",
+   "since": "996d227",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f2-atlas-ask",
+    "l3-agentos"
+   ],
+   "what": "agentos turn entry"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/cell_runtime/harness",
+   "since": "996d227",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f2-atlas-ask",
+    "l3-agentos"
+   ],
+   "what": "cell harness: provisioning, SDK adapter, tools",
+   "kind": "dir"
+  },
+  {
+   "repo": "agentos-plugins",
+   "path": "plugins",
+   "kind": "dir",
+   "since": "7a62995",
+   "tier": "daily",
+   "pages": [
+    "st-product/map"
+   ],
+   "what": "agentos plugins and skills (map)"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/tools/default_manifest.py",
+   "kind": "file",
+   "since": "996d227",
+   "tier": "daily",
+   "pages": [
+    "st-product/map",
+    "l3-agentos"
+   ],
+   "what": "agentos runtime tools (map)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/ai/agent/tools",
+   "kind": "dir",
+   "since": "87ee57e",
+   "tier": "weekly",
+   "pages": [
+    "st-product/map"
+   ],
+   "what": "TitanLens agent tools (map)"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/cell_runtime",
+   "kind": "dir",
+   "since": "996d227",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "agentos cell runtime: lanes and harness"
+  },
+  {
+   "repo": "agentos",
+   "path": "sa-adapter",
+   "kind": "dir",
+   "since": "996d227",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "sa-adapter sidecar (ShiftAgent)"
+  },
+  {
+   "repo": "agentos",
+   "path": "context-engine/src/App",
+   "kind": "dir",
+   "since": "996d227",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "context-engine modules"
+  }
+ ]
+}

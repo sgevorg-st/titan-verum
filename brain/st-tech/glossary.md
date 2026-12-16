@@ -1,0 +1,88 @@
+# Glossary: ST tech terms
+
+One line each: what it is, then what it does at ST (from code). Links: vendor docs, and ST Confluence pages for background.
+Used by: [L0](#/brain/st-tech/l0-landscape), [L1](#/brain/st-tech/l1-platforms), [L2 Identity](#/brain/st-tech/l2-identity)
+
+## ST-specific
+
+- <span id="monolith"></span>**Monolith** — ST's original infrastructure: one AKS cluster, `prod-wus2`, deployed by Flux from `k8s-prod-v2`. At ST: runs the core product `go` plus 134 app folders under `prod-wus2/apps/` (incl. login, standalone gateway). `code` k8s-prod-v2@63fd004
+- <span id="go"></span>**go** — the core ServiceTitan product (repo `servicetitan/app`). At ST: runs in the `prod-wus2` cluster as web and api pods, split into swimlanes. `code` k8s-prod-v2@63fd004 `prod-wus2/servicetitan/go/`
+- <span id="swimlane"></span>**Swimlane** — a pool of `go` pods serving a slice of tenants (`default`, `swl3`…`swl10`, `ob1`, `swlaus1`). At ST: the router picks it from the tenant's database server; releases roll out pool by pool. `code` k8s-prod-v2@63fd004
+- <span id="st-router"></span>**ST router** — ST's HAProxy front door to `go` (`servicetitan-router`), one for web and one for API. At ST: finds the tenant, sends it to its swimlane, pilots to the new release, and some paths straight to microservices (incl. AIS). `code` k8s-prod-v2@63fd004 · [HAProxy](https://www.haproxy.org/)
+- <span id="ais"></span>**AIS** — assist-interaction-service, the backend of Atlas chat. At ST: Platz service group `assist-interaction`; the web app reaches it through the ST router. `code` k8s-prod-v2@63fd004
+- <span id="platz"></span>**Platz** — ST's newer infrastructure platform ("platformization"). Each service group declares its subscriptions, environments and AKS stamps in `.iac/environments.yaml`; shared modules live in `infra-iac`. `code` titan-lens@59e3379 `.iac/environments.yaml`, infra-iac@0a20579
+- <span id="service-group"></span>**Service group** — Platz's unit of ownership: one team's product and its infra, declared in a repo's `.iac/environments.yaml`. At ST: 111 defined in code (2026-12-13); other repos join an existing group. `titan-lens` and `skynet` (agentos) are two. `code` GitHub code search
+- <span id="stamp"></span>**Stamp** — one AKS cluster in one region for one environment of a service group. At ST: titan-lens prod has stamps `wus201`, `wus2-stc01`, `wus2-fr01`. `code` titan-lens@59e3379 `.iac/environments.yaml` (`stamps:`)
+- <span id="cng"></span>**CNG ticket** — a Jira change ticket. At ST: a `k8s-prod-v2` pull request touching go, apps or infrastructure with the CNG template opens one automatically; approval moves it on. `code` k8s-prod-v2@63fd004 `.github/workflows/CNG.yml`
+- <span id="st-app"></span>**st-app chart** — ST's shared Helm chart. At ST: used in both worlds — monolith apps via Flux (e.g. `apps/metadb`), Platz services via Terraform (e.g. titan-lens `.iac/helm/web/Chart.yaml`). `code` k8s-prod-v2@63fd004, titan-lens@59e3379
+- <span id="standalone-gateway"></span>**Standalone gateway** — a YARP (.NET reverse proxy) gateway with its own login service (Duende IdentityServer). At ST: lets ST, Aspire and FieldRoutes users reach the ST-built products Marketing Pro and Fleet Pro; runs in the monolith cluster. Repo `standalone-identity-provider`. `code` k8s-prod-v2@63fd004 `apps/standalone-identity-provider/go/api-gateway.yaml` · [YARP](https://learn.microsoft.com/aspnet/core/fundamentals/servers/yarp/yarp-overview)
+- <span id="janus-gateway"></span>**janus-gateway** — repo described as "[PoC] Unified gateway platform for all ServiceTitan traffic". Its `docs/research/existing-gateways/` maps today's gateways (a hint source, not truth). `code` repo metadata, janus-gateway@0693d6a
+- <span id="platformization-proxy"></span>**platformization-proxy** — nginx behind an internal Azure load balancer in the monolith cluster. At ST: lets **Platz services call into the monolith cluster**: `<service>--<namespace>.platformizationproxy.infra.internal` → that service inside `prod-wus2` (e.g. AIS → BFF gateway). `code` k8s-prod-v2@63fd004 `prod-wus2/platformization-proxy/routing.conf`, `platformization-proxy.yaml`; AIS `appsettings.Production.json`
+
+## Identity
+
+- <span id="oidc"></span>**OIDC** — OpenID Connect: the standard login protocol (redirect to a login server, get back tokens). At ST: how every app logs users in. [docs](https://openid.net/developers/how-connect-works/)
+- <span id="token-server"></span>**Token server** — ST's own OIDC login server, `login.servicetitan.com` (repo `ium-token-server`, IUM team). Issues and exchanges tokens; runs in the monolith cluster (namespace `login-go`). `code` k8s-prod-v2@63fd004 go `base.env` · [page](#/brain/st-tech/l2-identity)
+- <span id="identity-directory"></span>**Identity Directory** — ST's record of every person (one TitanGUID each), `ium-identity-directory`, Platz SG `ium`. Called by the token server and directly by go. `code` ium-token-server@240ac19, k8s-prod-v2@63fd004 go `base.env`
+- <span id="mfa-provider"></span>**MFA provider** — ST's in-house second factor (SMS via Twilio, TOTP, recovery codes), `ium-mfa-provider`. Runs in the monolith cluster (`login-go`); the token server calls it. `code` k8s-prod-v2@63fd004 `apps/login/go/mfa-provider.yaml`, ium-token-server@240ac19 `MfaProviderApi`
+- <span id="bff-gateway"></span>**BFF gateway** — "backend for frontend". go forwards everything under `/bffproxy` to it; it swaps the user's session for a token at the token server and forwards to one of ~30 Platz services (AIS, AuthZ, Identity Directory…). Internal only: no public ingress since Dec 11, go calls `http://bff-gateway.login-go` (k8s-prod-v2@004fd355ac `prod-wus2/apps/login/go/bff-gateway.yaml`, IUM-8847). Runs in the monolith cluster (`login-go`). `code` ium-identity-config@956f951 `config/go/bffproxy/`, ium-bff-gateway@cc3a1b2 `TokenExchangeFeature.cs`
+- <span id="account-service"></span>**Account Service** — answers "which networks/tenants can this user access", `account-service`, Platz SG `account`, GUM team. AIS and agent-runtime call it with the user's own token. `code`
+- <span id="authz"></span>**AuthZ** — permissions as a service across ST, FieldRoutes, Aspire (`authz`, GUM), Platz SG `authz`. Teams declare permissions in `authz-permission-config`. Account Service calls it and listens to its change events; the web app reaches it via the BFF gateway. `code` account-service@dfffc26, ium-identity-config@956f951 `bffproxy/authz.yaml`
+- <span id="external-idps"></span>**External IdPs** — other login systems the token server trusts: Okta, Microsoft Entra, Enterprise Hub's identity server. `code` ium-token-server@240ac19
+- <span id="enterprise-hub"></span>**Enterprise Hub (EH)** — ST's product for multi-company "networks"; an EH user can access a list of tenants. `code` agent-runtime comments
+- <span id="gum"></span>**GUM** — Global User Management team; owns Account Service and AuthZ. `code` CODEOWNERS
+
+## Azure (Microsoft's cloud, where ST runs)
+
+- <span id="azure-subscription"></span>**Azure subscription** — a billing and access boundary in Azure. At ST: monolith shares ~2; Platz gives each service group one per environment. [docs](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/organize-subscriptions)
+- <span id="aks"></span>**AKS** — Azure Kubernetes Service: Azure-run Kubernetes clusters. At ST: where almost everything runs. [docs](https://learn.microsoft.com/azure/aks/) · [ST patch schedule](https://servicetitan.atlassian.net/wiki/spaces/Platformiz/pages/4128866818)
+- <span id="apim"></span>**Azure APIM** — API Management: a gateway in front of APIs (auth, rate limits, routing). At ST: (1) the public API `api.servicetitan.io` and `standalone.servicetitan.io`: a main instance plus a West US 3 failover; the ST router only accepts `/apigateway/` traffic from them. (2) Platz's per-environment gateway behind Front Door. `code` public-api-config-prod@891fbce `gateways.yaml`, `04-standalone-apis.yaml` · infra-iac@0a20579 · [docs](https://learn.microsoft.com/azure/api-management/)
+- <span id="front-door"></span>**Azure Front Door** — Azure's global edge: entry point, load balancing, WAF. At ST: the edge for Platz services that turn on the API gateway (e.g. agentos), routing to APIM. `code` infra-iac@0a20579 [docs](https://learn.microsoft.com/azure/frontdoor/) · [ST domain gateways](https://servicetitan.atlassian.net/wiki/spaces/Platformiz/pages/3850142067)
+- <span id="key-vault"></span>**Azure Key Vault** — Azure's store for secrets and keys. At ST: Platz's secret store; the monolith is migrating to it. [docs](https://learn.microsoft.com/azure/key-vault/) · [ST secrets](https://servicetitan.atlassian.net/wiki/spaces/Platformiz/pages/3181019369)
+
+## Edge and traffic
+
+- <span id="cloudflare"></span>**Cloudflare** — DNS, DDoS protection and WAF in front of a site. At ST: proxies `go.servicetitan.com` to the web router (`code` iac-terraform-workspaces@ab67efb `terraform/cloudflare/servicetitan/servicetitan.com/dns/configs.tf`); `api.servicetitan.com` and `login.servicetitan.com` are DNS-only, not proxied. `api.servicetitan.io` resolves to Cloudflare (`live` DNS; zone not in any repo found). [docs](https://developers.cloudflare.com/)
+- <span id="haproxy"></span>**HAProxy** — an open-source load balancer and proxy. At ST: the engine of the [ST router](#/brain/st-tech/glossary#st-router); on the API side it blocks traffic that didn't come through APIM. [site](https://www.haproxy.org/)
+- <span id="traefik"></span>**Traefik** — an open-source ingress router for Kubernetes. At ST: the Platz router in each stamp, behind a **public Azure load balancer** (`platform-gateway`) plus an internal one for APIM Private Link traffic (`platform-gateway-internal`). titan-lens uses only the public path: no Cloudflare, Front Door or APIM in front, DNS in Azure DNS via external-dns. `code` infra-iac@0a20579 `platform/stamp/traefik.tf`, `platform/stamp/helm-traefik-values.yaml.tpl`, `platform/stamp/external-dns.tf`; titan-lens@59e3379 `.iac/helm/web/templates/httproute.yaml` [docs](https://doc.traefik.io/traefik/) · [ST overview](https://servicetitan.atlassian.net/wiki/spaces/Platformiz/pages/4486365755)
+
+## Deploy and config
+
+- <span id="kubernetes"></span>**Kubernetes** — runs containers across machines and keeps them up. [docs](https://kubernetes.io/docs/concepts/overview/)
+- <span id="helm"></span>**Helm** — packages Kubernetes config as reusable "charts". [docs](https://helm.sh/docs/)
+- <span id="flux"></span>**Flux (GitOps)** — watches a git repo and applies what's there to the cluster. At ST: how both worlds deploy. [docs](https://fluxcd.io/)
+- <span id="terraform"></span>**Terraform** — describes cloud resources as code and creates them. At ST: monolith applies by hand; Platz via the `infra-iac` CLI in CI. [docs](https://developer.hashicorp.com/terraform)
+- <span id="kyverno"></span>**Kyverno** — policy engine that checks or edits Kubernetes objects. At ST: Platz uses it to place pods on node pools. [docs](https://kyverno.io/) · [ST page](https://servicetitan.atlassian.net/wiki/spaces/Platformiz/pages/4285104172)
+
+## Secrets
+
+- <span id="vault"></span>**HashiCorp Vault** — self-hosted secret store. At ST: still in the monolith cluster, alongside Key Vault, which go already reads some secrets from. `code` k8s-prod-v2@63fd004 [docs](https://developer.hashicorp.com/vault)
+- <span id="external-secrets"></span>**External Secrets** — copies secrets from a store (Vault, Key Vault) into Kubernetes. At ST: used in both worlds. [docs](https://external-secrets.io/)
+
+## AI area
+- <span id="agent-runtime"></span>**agent-runtime** — agentos's Python service that runs an agent turn: calls the model, tools, TitanLens, Snowflake and ST services. `code` agentos@f616613 `.iac/tf/modules/stamp/helm-release.tf`
+- <span id="context-engine"></span>**Context Engine** — agentos's .NET service that stores and serves skills and context to agent-runtime, in-cluster only. `code` agentos@f616613 `.iac/tf/stamp.tf`, `context-engine/`
+- <span id="agent-cells"></span>**Agent cells** — sandboxes where agent turns execute (an in-cluster AKS lane, plus other lanes behind an adapter). `code` agentos@f616613 `.iac/tf/modules/stamp/sandbox.tf`
+- <span id="shiftagent"></span>**ShiftAgent** — sandbox service, hosted in TitanBot's namespace, where agentos runs each agent turn by default. agentos talks to it through the sa-adapter sidecar. `code` agentos@996d227 `.iac/tf/modules/stamp/helm-release.tf` (`SHIFTAGENT_BASE_URL`), `sa-adapter/README.md`
+- <span id="tool-hub"></span>**Tool hub** — a Platz service that exposes ST actions to agents as MCP tools. `code` agentos@f616613 `.iac/tf/modules/stamp/helm-release.tf` `TOOL_HUB__BASE_URL` [MCP](https://modelcontextprotocol.io/)
+- <span id="assistants-registry"></span>**Assistants registry** — one YAML per Atlas assistant: who can see it and which back end answers. AIS loads it. `code` assistants-registry@42f827a `assistants/`
+- <span id="ti-assist-fe"></span>**ti-assist-fe** — the Atlas panel: the chat window inside the ServiceTitan web app (an MFE). Sends each message to AIS and shows the answer it gets back over SignalR. The name "Atlas" is fixed in its header. `code` ti-assist-fe@bb6b551 `packages/ti-assist/src/components/activity-bar/atlas-header.tsx`
+- <span id="automation-hub"></span>**Automation Hub** — ServiceTitan's workflow engine. An automation is a graph of steps; it starts from a schedule trigger or an event trigger, and has actions, conditions, loops, approvals and delays. agentos is one of its callers for "automation turns". `code` automation-hub@652c7fd `src/server/Domain/Automations/ActivityType.cs`
+- <span id="vis"></span>**VIS** — voice-interaction-service, "the voice replacement of AIS": holds a spoken conversation over LiveKit and hands the work to agentos as background tasks. Deployed in prod (`westus2-01`); its client is the Field Mobile App. `code` voice-interaction-service@03420f9 `README.md`; assist-interaction-shared-iac@d39094b `.iac/kubernetes/environments/prod/stamps/westus2-01/vis/`
+- <span id="titanbot"></span>**TitanBot** — BizOS3's "Chief of Staff" agent for owners, reached in Atlas as the `titanbot` assistant through its `atlas-bridge`. When its flag (`titanbot-owner-assistant`) is on, every other assistant is hidden for that user. `code` assistants-registry@42f827a `assistants/titanbot.yaml`; titanbot-iac@cdfc754 `.iac/kubernetes/environments/prod/stamps/westus2-01/titanbot/prod-atlas-bridge/`; BizOS3@3331f2e `README.md`
+- <span id="ai-gateway"></span>**ST AI gateway** — `ai-gateway.servicetitan.com`: Azure Front Door in front of ST's own ai-platform gateways (eastus2, westus2). agent-runtime sends Anthropic-format calls through it; TitanLens does not use it yet. `code` iac-terraform-workspaces@ab67efb `terraform/ai-platform/prod/global/frontdoor/main.tf`
+- <span id="langsmith"></span>**LangSmith** — tracing for LLM apps. agentos (project `agentos-prod`) and TitanLens send traces; TitanLens's nest under agentos's. `code` agentos@f616613 `.iac/tf/modules/stamp/helm-release.tf` [docs](https://docs.smith.langchain.com/)
+- <span id="mongodb-atlas"></span>**MongoDB Atlas** — MongoDB as a cloud service, with vector search. agentos's store for skills, context, agents and vectors, shared by agent-runtime and Context Engine. `code` agentos@f616613 `.iac/tf/subscription.tf` [docs](https://www.mongodb.com/docs/atlas/)
+
+## Data
+- <span id="sql-server"></span>**SQL Server** — Microsoft's relational database. At ST: go's tenant databases; the ST router reads a tenant → database-server map to pick the swimlane. `code` app@3d42a15258 `Directory.Packages.props`; k8s-prod-v2@63fd004 `prod-wus2/servicetitan-router/go-wus2-v2/web.yaml` [docs](https://learn.microsoft.com/sql/sql-server/)
+- <span id="debezium"></span>**Debezium / CDC** — change data capture: streams every row change from a database into Kafka. At ST: 43 connectors in the monolith cluster (Postgres 24, Mongo 13, SQL Server 6), plus `dp-lakehouse` Kafka Connect sinks into Snowflake. `code` k8s-prod-v2@63fd004 `prod-wus2/apps/debezium/`, `prod-wus2/apps/dp-lakehouse/` [docs](https://debezium.io/documentation/)
+- <span id="kafka"></span>**Kafka (Confluent Cloud)** — event streaming; Confluent runs it as a service. At ST: the westus2 Confluent cluster carries go's events and the CDC streams. `code` k8s-prod-v2@63fd004 `prod-wus2/servicetitan/go/instances/go/envs/base.env` [docs](https://docs.confluent.io/cloud/current/overview.html)
+- <span id="snowflake"></span>**Snowflake** — cloud data warehouse. At ST: the lakehouse the CDC sinks load; TitanLens reads it (one service identity + tenant guard, or per-user roles for internal analytics). `code` titan-lens@59e3379 `.iac/tf/modules/stamp/main.tf` [docs](https://docs.snowflake.com/)
+
+## Observability
+
+- <span id="mimir"></span>**Grafana Mimir + Alloy** — Mimir stores metrics; Alloy collects them. At ST: shared metrics stack. [Mimir](https://grafana.com/oss/mimir/) · [Alloy](https://grafana.com/docs/alloy/latest/) · [ST design](https://servicetitan.atlassian.net/wiki/spaces/Platformiz/pages/2891677697)
+- <span id="vector"></span>**Vector** — ships logs. At ST: sends logs to Elasticsearch. [docs](https://vector.dev/)
+- <span id="kibana"></span>**Elasticsearch / Kibana** — log store and its search UI. At ST: `kibana.st.dev`. [docs](https://www.elastic.co/kibana)
+- <span id="datadog"></span>**Datadog** — hosted monitoring. At ST: kept for synthetic tests. [site](https://www.datadoghq.com/)

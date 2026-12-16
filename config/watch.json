@@ -1,0 +1,61 @@
+{
+  "note": "What the monitors watch. Starter values = AgentOS. Setup trims this with you. Raw text is stored outside the repo in ~/.titan-verum/feeds.",
+  "slack": [
+    {"name": "agentos-core-team", "kind": "work", "why": "Team work: releases, decisions, asks, incidents for AgentOS/Atlas."},
+    {"name": "agentic-intelligence-team", "kind": "mixed", "why": "Mostly industry reading, sometimes team work. Classify each item."},
+    {"name": "page-titan-lens", "kind": "work", "why": "TitanLens review requests and pages (read by the morning check)."},
+    {"name": "page-titan-lens-release", "kind": "work", "why": "TitanLens release PRs (read by the morning check)."}
+  ],
+  "email": {
+    "enabled": false,
+    "triage": "dry-run",
+    "note": "triage: 'dry-run' only proposes what it would mark read; 'apply' marks routine items read (removes the UNREAD label only). The email monitor also needs ~/.titan-verum/state/email.enabled."
+  },
+  "monitors": {
+    "slack-monitor": {"scope": "slackScope"},
+    "slack-pulse": {"scope": "mentions, DMs and group DMs, and full-tier channels since the last pulse", "hours": "Mon-Fri 10:00-21:00 hourly"}
+  },
+  "slackScope": {
+    "note": "Everything you are a member of, found with slack_list_user_channels. Tiers decide how much is read. Names not listed fall into 'other' (count only).",
+    "full": {
+      "how": "read every new message and thread, full brief section",
+      "channels": ["agentos-core-team", "agentic-intelligence-team", "agentos-titanlens-integration", "page-titan-lens", "page-titan-lens-release"]
+    },
+    "people": {
+      "how": "all DMs and group DMs with humans: read new messages, summarise asks; never quote DM text",
+      "group_dms": [],
+      "note": "DMs from bots are listed under bots; anyone not listed there counts as a person"
+    },
+    "summary": {
+      "how": "read the newest messages, one line each; always raise leadership content or anything about agents, Atlas, Max or AgentOS",
+      "channels": ["announcements-all", "general", "ask-industry", "competitive", "cybersecurity", "it_support"]
+    },
+    "count": {
+      "how": "only count new messages, read nothing unless a message mentions you",
+      "channels": []
+    },
+    "bots": ["Confluence Bot", "Lattice", "Google Calendar", "Jira", "Lumos", "Slackbot", "Assist", "Polly", "Herd"]
+  },
+  "followedVoices": {
+    "note": "Substantive posts by these people become Direction suggestions, so you can catch up and join the conversation. Chatter and logistics do not count. Each entry: {\"name\": ..., \"id\": \"U0...\"}.",
+    "people": []
+  },
+  "github": {
+    "enabled": true,
+    "triage": "dry-run",
+    "note": "Source of truth is GitHub's notification list (gh). triage 'apply' marks routine notification threads read (PATCH notifications/threads only).",
+    "alwaysInvolved": {"repos": [], "keywords": []},
+    "endOfDayHour": 21
+  },
+  "focus": {
+    "note": "What the morning check follows closely. tickets = Jira keys; prs = open PRs to track; pipeline = one repo whose deploy lanes and approvers are watched for drift.",
+    "tickets": [],
+    "prs": [],
+    "pipeline": {
+      "repo": "servicetitan/titan-lens",
+      "workflows": ["🧪 Deploy QA", "🚀 Release", "🚦 Lane stage", "🚢 Lane prod"],
+      "approverTeam": "titan-lens-release",
+      "releaseConfig": ".iac/environments.yaml"
+    }
+  }
+}

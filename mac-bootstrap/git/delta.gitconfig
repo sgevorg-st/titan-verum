@@ -1,0 +1,11 @@
+# delta as git's pager. Included from ~/.gitconfig by bootstrap.sh.
+[core]
+    pager = delta
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    navigate = true
+    dark = true
+    side-by-side = 140
+[merge]
+    conflictStyle = zdiff3

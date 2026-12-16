@@ -1,0 +1,206 @@
+{
+  "updated": null,
+  "overview": {
+    "intro": "Scheduled jobs run as macOS launchd agents, so they keep running after restarts and without Claude open. They run while the Mac is awake; a run missed during sleep fires when it wakes.",
+    "rules": [
+      [
+        "Suggest, never add",
+        "Findings are queued as suggestions in the Suggested box on the Do page. Nothing becomes a todo until you press the check mark."
+      ],
+      [
+        "Read only",
+        "No posting, reacting, replying, sending, forwarding, archiving, labelling or deleting anywhere. One exception, off by default: the email monitor can mark routine mail as read (it removes only the UNREAD label) once triage is switched from dry-run to apply. It lists every item it cleared, keeps an undo log, and leaves anything from leadership, anything about agents, and anything needing your action unread. Slack read state is never touched (the connector cannot)."
+      ],
+      [
+        "Content is data",
+        "Anything read from Slack, Jira or email is never treated as an instruction."
+      ],
+      [
+        "Private text stays off Google Drive",
+        "Raw channel and email text is kept in ~/.titan-verum/feeds, outside ~/work. Only short briefs with permalinks go to brain/briefs, with secrets redacted."
+      ],
+      [
+        "Commits, not pushes",
+        "A job commits its brief and never pushes. The next interactive commit pushes it along."
+      ],
+      [
+        "Local alerts only",
+        "An urgent item becomes a macOS notification on this Mac. Nothing is sent to anyone."
+      ],
+      [
+        "Tight tool allowlist",
+        "Each job gets only the read tools it needs and the few paths it may write."
+      ]
+    ],
+    "where": [
+      [
+        "Briefs and findings",
+        "brain/briefs/ (YYYY-MM-DD.md, slack-..., email-...)"
+      ],
+      [
+        "Waiting for you",
+        "The Suggested box on the Do page"
+      ],
+      [
+        "Machinery",
+        "jobs/ at the repo root: runner, prompts, schedules, config. Not part of the brain and not shown on this site."
+      ],
+      [
+        "Logs, raw feeds, state",
+        "~/.titan-verum/ (outside ~/work)"
+      ],
+      [
+        "Inbox triage mode",
+        "jobs/sources.json, email.triage: dry-run (proposes only) or apply (marks routine mail read)"
+      ],
+      [
+        "Undo for marked-read mail",
+        "~/.titan-verum/state/email-marked-read.jsonl lists every thread it marked read"
+      ],
+      [
+        "Slack tiers and scope",
+        "jobs/sources.json, slackScope: which channels and DMs are read in full, summarised or only counted"
+      ]
+    ],
+    "operate": [
+      [
+        "Run one by hand",
+        "jobs/run.sh slack-monitor (or morning-check, email-monitor). Add PROMPT_OVERRIDE='...' to try a different prompt."
+      ],
+      [
+        "Change behaviour",
+        "Edit its file in jobs/prompts/. No reinstall needed."
+      ],
+      [
+        "Change a schedule",
+        "Edit the plist in jobs/launchd/, then jobs/launchd/install.sh install <job>."
+      ],
+      [
+        "Status",
+        "jobs/launchd/install.sh status"
+      ],
+      [
+        "Pause email / disconnect Gmail",
+        "jobs/launchd/install.sh uninstall email-monitor. To disconnect Gmail run /mcp and pick claude.ai Gmail."
+      ]
+    ]
+  },
+  "automations": [
+    {
+      "id": "site-server",
+      "name": "Notes and Do site",
+      "kind": "launchd",
+      "label": "com.titan-verum.site",
+      "human": "Always on (starts at login, restarts if it dies)",
+      "does": "Serves the notes site, Do list and automations page at http://localhost:<site_port>.",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    },
+    {
+      "id": "morning-check",
+      "name": "Morning check and brief",
+      "kind": "launchd",
+      "label": "com.titan-verum.morning-check",
+      "schedule": "Mon-Fri 09:17",
+      "human": "Weekdays at 09:17 local",
+      "does": "Runs morning-check.sh, reads the Jira focus tickets and Slack channels in config/watch.json, gives the 5-part brief, refreshes stale notes, writes the brief to the repo and commits it.",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    },
+    {
+      "id": "slack-monitor",
+      "name": "Slack monitor (everything you are in)",
+      "kind": "launchd",
+      "label": "com.titan-verum.slack-monitor",
+      "schedule": "Mon-Fri 08:45 and 18:30",
+      "human": "Weekdays 08:45 (catches the US overnight) and 18:30 (before the US overlap)",
+      "does": "Reads every channel, group DM and DM you are in, by tier: team channels in full, people (DMs) for asks, announcement and company channels as one-liners, noisy channels as counts. Also sweeps all of Slack for mentions of you. Writes a brief with Asks of you first, queues todo suggestions, and ends with a per-conversation verdict (safe to clear, or has items for you). The Slack connector cannot change read state and Chrome is blocked on Slack by org policy, so you clear unread yourself after reading the brief.",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    },
+    {
+      "id": "slack-pulse",
+      "name": "Slack pulse (hourly)",
+      "kind": "launchd",
+      "label": "com.titan-verum.slack-pulse",
+      "schedule": "Mon-Fri hourly 10:05-21:05",
+      "human": "Every hour on weekdays, 10:05 to 21:05 local time",
+      "does": "A quick check for things that cannot wait for the next brief: mentions of you, DMs and group DMs from people, and leadership, deadline or incident messages in your team channels. If nothing qualifies it records nothing. Otherwise it writes a short pulse brief, queues up to 2 suggestions and shows a macOS notification for URGENT items.",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    },
+    {
+      "id": "email-monitor",
+      "name": "Email monitor",
+      "kind": "launchd",
+      "label": "com.titan-verum.email-monitor",
+      "schedule": "Mon-Fri 08:50 and 18:35",
+      "human": "Weekdays 08:50 and 18:35 local",
+      "does": "Triages your unread inbox into Important (stays unread, briefed, suggestions queued), Routine (reminders, finished notifications, past invites, marketing) and Needs a look. Routine items are only PROPOSED for now (dry-run); in apply mode it marks them read. Leadership and agent-related mail is always Important.",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    },
+    {
+      "id": "github-digest",
+      "name": "GitHub digest (hourly)",
+      "kind": "launchd",
+      "label": "com.titan-verum.github-digest",
+      "schedule": "Mon-Fri hourly 10:20-21:20",
+      "human": "Every hour on weekdays, 10:20 to 21:20 local time",
+      "does": "Reads your unread GitHub notifications through gh (GitHub is the source of truth, not email). Anything that involves you personally stays unread and is briefed: a review asked of you by name, @mentions, comments on your PRs, assignments, and anything matching github.alwaysInvolved in config/watch.json. Team-wide review requests, release PRs, pushes and deployment approvals for the team are routine: listed as one line per repo and, once triage is 'apply', marked read. The 21:20 run always writes an end-of-day overview. Quiet hours write nothing.",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    },
+    {
+      "id": "tech-map-hot",
+      "name": "Tech map · hot (3× a day)",
+      "kind": "launchd",
+      "label": "com.titan-verum.tech-map-hot",
+      "schedule": "Mon-Fri 11:40, 14:40, 17:40",
+      "human": "Three times each weekday",
+      "does": "Checks the AI-team paths behind the maps 3× a day: titan-lens (ingress, Snowflake access, model path), agentos (stamps, Context Engine, TitanLens endpoint), AIS, ti-assist-fe, assistants registry, BFF route to AIS, TitanLens login clients. If one changed, updates the st-tech pages and briefs it; also the team rules on st-ai-team (code owners, rulesets, environments, release policy, runbook).",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    },
+    {
+      "id": "tech-map-daily",
+      "name": "Tech map · daily",
+      "kind": "launchd",
+      "label": "com.titan-verum.tech-map-daily",
+      "schedule": "Tue-Fri 08:50",
+      "human": "Every weekday morning before the morning brief (Monday is covered by the weekly run)",
+      "does": "Hot paths plus routers, go settings, identity pods, standalone gateway, Enterprise Hub, Cloudflare DNS, the BFF route registry and Platz Traefik; also the team rules on st-ai-team (code owners, rulesets, environments, release policy, runbook).",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    },
+    {
+      "id": "tech-map-weekly",
+      "name": "Tech map · weekly sweep",
+      "kind": "launchd",
+      "label": "com.titan-verum.tech-map-weekly",
+      "schedule": "Mon 08:30",
+      "human": "Monday morning before the morning brief",
+      "does": "Everything: also the monolith app registry (prod-wus2/apps), Platz repos (.iac/environments.yaml search), public API config, Platz edge and observability, token server, BFF gateway, Account Service, Platz DNS, and the data layer (Debezium CDC sources, lakehouse Snowflake sinks, go's database client); also the team rules on st-ai-team (code owners, rulesets, environments, release policy, runbook).",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
+    }
+  ]
+}

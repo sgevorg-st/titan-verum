@@ -1,0 +1,7 @@
+# worktrunk (wt). Symlinked to ~/.config/worktrunk/config.toml by bootstrap.sh.
+# Same layout as the /build skill: ~/work/st/.worktrees/<repo>-<branch>
+worktree-path = "~/work/st/.worktrees/{{ repo }}-{{ branch | sanitize }}"
+
+# Copy gitignored files (.env.local, node_modules) into each new worktree.
+[post-start]
+copy = "wt step copy-ignored"

@@ -1,0 +1,8 @@
+# Thread tooling for titan-verum. Install with: brew bundle --file=mac-bootstrap/Brewfile
+brew "git"
+brew "gh"
+brew "tmux"
+brew "worktrunk"   # wt: worktrees for build threads
+brew "git-delta"   # side-by-side diffs
+brew "lazygit"     # diff browser (tmux Ctrl-a W / Ctrl-a g)
+cask "font-jetbrains-mono"

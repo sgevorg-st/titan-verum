@@ -1,0 +1,8 @@
+# lazygit. Symlinked to ~/Library/Application Support/lazygit/config.yml by bootstrap.sh.
+gui:
+  sidePanelWidth: 0.25   # file/branch panels narrower, diff wider (default 0.3333)
+git:
+  diffRenderers:
+    # Side by side. lazygit sets COLUMNS to the diff panel's width and delta follows it,
+    # so both columns fit the panel (an explicit --width came out too narrow).
+    - command: delta --{{colorScheme}} --paging=never --side-by-side

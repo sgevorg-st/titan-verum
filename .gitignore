@@ -1,0 +1,5 @@
+brain/feeds/
+jobs/state/
+config/me.json
+desk/todos/.todos.lock
+.DS_Store

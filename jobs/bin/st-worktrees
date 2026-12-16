@@ -1,0 +1,66 @@
+#!/bin/bash
+# Every repo under ~/work/st and the folder holding this repo, with its worktrees indented underneath.
+# Numbered + bright = local work; dim = clean. Refreshes every 10 s.
+# Press a number: lazygit opens in a pane on the right (q closes it). q or Enter here: close.
+# Bound to tmux Ctrl-a W. ↑ = commits not on the default branch, ↓ = behind origin (as of last fetch).
+export PATH=/opt/homebrew/bin:$PATH
+read -r -a ROOTS <<< "${ST_ROOTS:-$HOME/work/st $(cd "$(dirname "$0")/../../.." && pwd)}"
+B=$'\e[1m'; D=$'\e[2m'; Y=$'\e[33m'; C=$'\e[36m'; G=$'\e[32m'; R=$'\e[0m'
+EVERY=10
+
+line() {  # $1 label, $2 path, $3 default branch, $4 indent → appends to OUT, rows
+  local b d behind ahead s
+  b=$(git -C "$2" branch --show-current); d=$(git -C "$2" status --porcelain | wc -l | tr -d ' ')
+  read -r behind ahead < <(git -C "$2" rev-list --left-right --count "origin/${3:-main}...HEAD" 2>/dev/null || echo "? ?")
+  if [ "$b" = "$3" ] && [ "$d" = 0 ] && [ "$ahead" = 0 ]; then
+    printf -v s "${D}    %s%-*.*s %-12.12s ↓%s${R}\n" "$4" $((22-${#4})) $((22-${#4})) "$1" "$b" "$behind"
+  else
+    rows+=("$2")
+    printf -v s "%2d  %s${B}%-*.*s${R} ${Y}%-12.12s${R} %s files ↑%s ↓%s\n" ${#rows[@]} "$4" $((22-${#4})) $((22-${#4})) "$1" "${b:-(detached)}" "$d" "$ahead" "$behind"
+  fi
+  OUT+=$s
+}
+
+scan() {
+  rows=(); OUT=""
+  for root in "${ROOTS[@]}"; do
+    OUT+="${C}${root/#$HOME/~}${R}"$'\n'
+    for r in "$root"/*/; do
+      r=${r%/}
+      git -C "$r" rev-parse --git-dir >/dev/null 2>&1 || continue
+      [ "$(git -C "$r" rev-parse --show-toplevel)" = "$r" ] || continue
+      def=$(git -C "$r" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's#origin/##')
+      line "$(basename "$r")" "$r" "$def" ""
+      while read -r wt; do
+        [ "$wt" = "$r" ] && continue
+        line "${wt##*/}" "$wt" "$def" "└ "
+      done < <(git -C "$r" worktree list --porcelain | sed -n 's/^worktree //p')
+    done
+    OUT+=$'\n'
+  done
+  [ ${#rows[@]} = 0 ] && OUT+="${G}Nothing changed locally.${R}"$'\n'
+  OUT+="${D}bright+number = local work · dim = clean${R}"$'\n'"${D}↑ not on main · ↓ behind origin${R}"$'\n'
+  OUT+=$'\n'"${D}$(date +%H:%M:%S) · every ${EVERY}s · q = close${R}"
+}
+
+open_lazygit() {
+  if [ -n "$TMUX" ]; then
+    tmux split-window -h -l 78% -c "$1" lazygit   # opens next to the list; q in lazygit closes the pane
+  else
+    lazygit -p "$1"
+  fi
+}
+
+printf "${D}scanning …${R}"
+while true; do
+  scan
+  printf '\e[H\e[2J%s' "$OUT"
+  read -rsn1 -t "$EVERY" k || continue          # timeout → rescan
+  case "$k" in
+    q|"") exit 0 ;;
+    [1-9])
+      n=$k
+      [ ${#rows[@]} -gt 9 ] && read -rsn1 -t 1 k2 && [[ $k2 == [0-9] ]] && n=$k$k2
+      [ -n "${rows[$((n-1))]}" ] && open_lazygit "${rows[$((n-1))]}" ;;
+  esac
+done
