@@ -7,7 +7,7 @@ The capability side of the [tech map](#/brain/st-tech/index). Same rules, other 
 - [Map](#/brain/st-product/map): zoom from product to persona, assistant, plugin, skill and tool. Every box shows what it does, an example, and what it runs on. Built from code by `jobs/product-map/graph.py`.
 
 - [F0 · Experiences](#/brain/st-product/f0-experiences): each persona × surface, what is live today (Atlas + TitanLens).
-- F1 · Capabilities: Atlas, two faces of the same boxes: [by part](#/brain/st-product/f1-atlas) (how it's built) · [by persona](#/brain/st-product/f1-atlas-by-persona) (who gets what) · [TitanLens](#/brain/st-product/f1-titanlens)
+- F1 · Capabilities: Atlas, two faces of the same boxes: [by part](#/brain/st-product/f1-atlas) (how it's built) · [by persona](#/brain/st-product/f1-atlas-by-persona) (who gets what) · [TitanLens](#/brain/st-product/f1-titanlens) · [Max agents](#/brain/st-product/f1-max) (each agent Ara names, its code, owner and scorecard)
 - F2 · Journeys: [ask Atlas a question](#/brain/st-product/f2-atlas-ask) · [TitanLens scheduled email](#/brain/st-product/f2-titanlens-email)
 
 ## Layers

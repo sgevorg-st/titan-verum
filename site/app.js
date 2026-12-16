@@ -630,7 +630,7 @@
       if (keepScroll && shown && shown.split("@")[0] === id) window.scrollTo(0, y); else window.scrollTo(0, 0);
       shown = sig;
     }
-    wireDiagrams($("doc")); wireSources($("doc")); wireLens($("doc"), anchorOf());
+    wireDiagrams($("doc")); wireSources($("doc")); wireRefs($("doc")); wireLens($("doc"), anchorOf());
     const an = anchorOf(), el = an && document.getElementById(an);
     if (el && !keepScroll) { el.scrollIntoView({ block: "center" }); el.closest("li,tr,p")?.classList.add("hit"); }
     const cn = connections(d);
@@ -647,6 +647,45 @@
     const dir = !path || path.endsWith("/");
     return GH + repo + (dir ? "/tree/" : "/blob/") + sha + "/" + path.replace(/\/$/, "");
   }
+  // "[n]" markers → the numbered Sources entry ("- [n] …" list item, usually in folded build notes).
+  // Hover shows the source; click unfolds the notes and jumps to it.
+  function wireRefs(root) {
+    const items = {};
+    root.querySelectorAll("li").forEach(li => {
+      const f = li.firstChild, m = f && f.nodeType === 3 && f.nodeValue.match(/^\s*\[(\d+)\]\s/);
+      if (m && !items[m[1]]) items[m[1]] = li;
+    });
+    if (!Object.keys(items).length) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.parentElement.closest("a,pre,code,svg") || !/\[\d+\]/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const own = n.parentElement === Object.values(items).find(li => li.firstChild === n) && n;   // an entry's own leading "[n]"
+      const text = n.nodeValue, frag = document.createDocumentFragment(); let last = 0, m;
+      const re = /\[(\d+)\]/g;
+      while ((m = re.exec(text))) {
+        if (!items[m[1]] || (own && m.index === text.search(/\[/))) continue;
+        frag.append(text.slice(last, m.index));
+        const a = document.createElement("a");
+        a.className = "ref"; a.dataset.ref = m[1]; a.textContent = m[0];
+        a.title = items[m[1]].textContent.replace(/^\s*\[\d+\]\s*/, "").slice(0, 300);
+        frag.append(a); last = m.index + m[0].length;
+      }
+      if (!last) return;
+      frag.append(text.slice(last)); n.replaceWith(frag);
+    });
+    Object.entries(items).forEach(([k, li]) => (li.dataset.src = k));
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.ref");
+    if (!a) return;
+    const scope = a.closest("#doc, #peekdoc") || document, li = scope.querySelector(`li[data-src="${a.dataset.ref}"]`);
+    if (!li) return;
+    for (let p = li.closest("details"); p; p = p.parentElement.closest("details")) p.open = true;
+    li.scrollIntoView({ block: "center", behavior: "smooth" });
+    li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
+  });
   function wireSources(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: n => (n.parentElement.closest("a,pre,svg,code") ? NodeFilter.FILTER_REJECT : new RegExp(SRC_RE.source).test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT)
@@ -759,7 +798,7 @@
     const y = box.scrollTop;
     $("peektitle").textContent = d.path;
     $("peekopen").href = "#/" + t;
-    $("peekdoc").innerHTML = body(d); wireDiagrams($("peekdoc")); wireSources($("peekdoc")); wireLens($("peekdoc"), an);
+    $("peekdoc").innerHTML = body(d); wireDiagrams($("peekdoc")); wireSources($("peekdoc")); wireRefs($("peekdoc")); wireLens($("peekdoc"), an);
     peekSig = sig;
     if (keepScroll) { box.scrollTop = y; return; }
     const el = an && $("peekdoc").querySelector("#" + CSS.escape(an));

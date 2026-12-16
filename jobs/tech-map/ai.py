@@ -21,7 +21,7 @@ box(20,30,200,44,'Atlas panel · ti-assist-fe','in the go web app','ai','ais','t
 o.append('<g data-p="titanlens"><rect class="user" x="700" y="30" width="180" height="44" rx="7"/><text class="t" x="790" y="49" text-anchor="middle">Office staff · Aspire users</text><text class="s" x="790" y="65" text-anchor="middle">TitanLens web app</text></g>')
 box(900,30,180,44,'Max Workspace API','reads TitanLens metrics','box','#/brain/st-tech/l2-ai',K2+' prod-wus2/apps/max-workspace/go/workspace-api.yaml:147-151 (RemoteServices__TitanLensMetrics__BaseUrl, POST /api/v1/metrics/values, user token)','titanlens')
 o.append('<text class="h" x="20" y="122">Services</text>')
-box(20,130,160,52,'AIS','Atlas API · router','ai','ais',AIS+' src/App/Services/AssistantService.cs; '+REG,'atlas',True)
+box(20,130,160,52,'AIS','Atlas API · router','ai','#/brain/st-tech/l3-ais',AIS+' src/App/Services/AssistantService.cs; '+REG,'atlas',True)
 box(250,130,170,52,'agent-runtime','agentos · runs agent turns','ai','agent-runtime',HR,'atlas',True)
 box(480,130,150,52,'Context Engine','skills · context','ai','context-engine',AO+' .iac/tf/stamp.tf (context-engine.skynet:5000)','atlas',True)
 box(760,130,200,52,'titan-lens','web · worker · tick','ai','#/brain/st-tech/l3-titanlens',TL+' .iac/helm/web/','titanlens atlas',True)

@@ -10,6 +10,7 @@ How ServiceTitan's systems fit together, top-down, in layers. The source of trut
 | L1 | [Platforms and traffic](#/brain/st-tech/l1-platforms) | the two infra worlds, gateways, how traffic gets in, where identity and AI run |
 | L2 | [Identity](#/brain/st-tech/l2-identity) | login, tenants, permissions, and how AIS and agentos use them |
 | L2 | [AI area](#/brain/st-tech/l2-ai) | Atlas, agentos and TitanLens: services, models, tracing, and where AI state lives |
+| L3 | [AIS](#/brain/st-tech/l3-ais) | Atlas's API inside: how a message is saved, queued, routed to an assistant and pushed back |
 | L3 | [agentos](#/brain/st-tech/l3-agentos) | its services, where a turn runs, what it loads, calls and writes back |
 | L3 | [TitanLens](#/brain/st-tech/l3-titanlens) | the service's capability areas and how they call each other |
 | L3 flow | [TitanLens delivery](#/brain/st-tech/l3-titanlens-delivery) | how a subscription email is planned, scoped, rendered, queued and sent; opt-out |

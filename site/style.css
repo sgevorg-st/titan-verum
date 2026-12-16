@@ -525,3 +525,8 @@ body { line-height: 1.55; }
 #tree details.pg > summary a { display: inline; padding: 0; margin: 0; background: none; color: inherit; }
 #tree details.pg > summary a.on, #tree details.pg > summary a:hover { background: none; color: var(--accent); font-weight: 600; }
 #tree a i.pday { font-style: normal; font-size: 10.5px; opacity: .65; margin-left: 4px; }
+/* [n] source markers: quiet, clickable; the target entry flashes */
+a.ref { cursor: pointer; color: var(--accent); text-decoration: none; font-size: .85em; vertical-align: 1px; }
+a.ref:hover { text-decoration: underline; }
+li.flash { animation: srcflash 1.6s ease-out; }
+@keyframes srcflash { from { background: var(--accent-soft); } to { background: transparent; } }

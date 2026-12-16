@@ -39,7 +39,7 @@ box(600,344,480,56,'context-engine (.NET)','skills · ROLE/USER/MEMORY files · 
 lab(20,444,'5 · What a turn calls','start','h')
 box(20,452,200,56,'ST AI gateway','prod/chat-model','plat',H+' MODEL__BASE_URL https://ai-gateway.servicetitan.com; MODEL__NAME prod/chat-model; agent-runtime/src/llm/gateway/truefoundry.py',G+'ai-gateway')
 box(240,452,200,56,'ToolHub','MCP · Automation Hub actions','plat',H2+':1092-1096 prod TOOL_HUB__BASE_URL, TOOL_HUB__AUTH_MODE = shadow (stage :595 shadow, qa :258 exchange); path in section 7',G+'tool-hub')
-box(460,452,200,56,'TitanLens Answer API','query_titanlens · 120s','plat',H+' TITANLENS__ENDPOINT_URL; '+A+' agent-runtime/src/tools/titanlens.py','#/brain/st-tech/l3-titanlens')
+box(460,452,200,56,'TitanLens Answer API','query_titanlens · read-only · 120s','plat',H+' TITANLENS__ENDPOINT_URL; '+A+' agent-runtime/src/tools/titanlens.py; titan-lens@ae59384b45 src/lib/ai/answer-api/run.ts:1225 (readOnly: true), src/lib/ai/agent/tools/registry.ts:1495-1497 (read and telemetry tools only)','#/brain/st-tech/l3-titanlens')
 box(680,452,190,56,'Snowflake','query_snowflake · 200 rows','plat',H+' SNOWFLAKE__ROW_CAP = 200; '+A+' agent-runtime/src/tools/snowflake.py',G+'snowflake')
 box(890,452,190,56,'ST services','ARS · support KB · ThoughtSpot','plat',H+' SUPPORT_KB__URL; platformization proxy; '+A+' agent-runtime/src/tools/',G+'platformization-proxy')
 # 6 records

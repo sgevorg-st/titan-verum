@@ -17,6 +17,7 @@ You build exactly what the task page's **Situation** says (written by `/scope`, 
 ## 0 · Check the input
 
 - Read the task page. No Situation, or no "scope approved" in the Timeline → stop and tell the owner: "Needs /scope first."
+- **Work one Direction piece at a time.** The hub turns each Direction piece into a build subtask; the hub names the piece(s) this thread owns. Build only those, in the page's order. A piece that depends on an unbuilt one waits; say so.
 - Read the repo's own rules (its CLAUDE.md / AGENTS.md, lint, test style, commit format).
 - If the Situation is ambiguous or wrong for what you need: stop. Write the gap under "Back to scope" in the page, tell the owner in one line. Never fill gaps by guessing.
 

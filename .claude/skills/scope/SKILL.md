@@ -28,6 +28,7 @@ You are the staff engineer who owns this task. Your job is not code. It is to ma
 - **Evidence.** Every claim has a source (`repo@sha path:line`, a ticket/PR/Slack/Confluence link, or a brain page), listed under Sources in the build notes and marked `[n]` in the top part. Docs are hints; code on main is the truth.
 - **Name people.** Every unknown gets a person who can answer it. "TBD" is not allowed.
 - **Short and plain.** What's asked, what's true, what needs to be true. If a teammate can't follow a line without opening the code, it belongs in the build notes.
+- **Reference shape:** `desk/execution/2026-12-16/sky-1500.md` (Requirements → Today → Direction pieces), shaped with the owner. Match it.
 
 ## 1 · Read the brain first
 
@@ -51,32 +52,34 @@ Note what the brain was missing or got wrong. That goes under "For the hub".
 
 Replace any older state sections above the Timeline; never touch Timeline entries.
 
-The top is reasoning the owner uses with teammates: **what's asked → what's true today → what needs to be true.** The owner must read it in two minutes and hold the whole chain in their head. Long text breaks that.
+The top is reasoning the owner uses with teammates: **what's asked → what's true today → what needs to be true.** The owner should read it in a few minutes and hold the whole chain in their head. Long text breaks that, so keep it short and crisp; a short scope that connects is better than a complete one that doesn't. No line counts, but every line must earn its place.
 
-**Length is a hard rule, not a goal:**
-- The top part (sections 1–5) is **35 lines max**. Every line **≤ 140 characters**.
-- **No citations in the top part.** Each fact carries a marker like `[3]`; the numbered **Sources** list (`[3] repo@sha path:line`, search commands, links) lives in the build notes. The proof stays complete, it just moves down.
-- No file, class or field names in the top part. Plain words a teammate outside the code would follow.
-- One idea per line. If a line needs "and" twice, split it or cut it.
-- Count before you stop. Over the limit: cut detail into the build notes, never cut a requirement, gap or person.
+**Writing the top:**
+- **Citations go below.** Each fact carries a marker like `[3]`; the numbered **Sources** list (`[3] repo@sha path:line`, search commands, links) lives in the build notes. The proof stays complete; it just moves down.
+- **Name the systems, not the code.** Say which system does what (agentos, AIS, the owner skill, Platform Email, Snowflake). No file, class or field names.
+- One idea per line. Plain words a teammate outside the code would follow.
 
-**1 · Requirements** (≤ 8 lines)
+**1 · Requirements**
 - **Ask:** 2–3 lines: what the user gets, who wants it, why.
+- **Criteria:** the acceptance criteria, in one or two lines.
 - **Unclear:** one line each, → the person who decides.
 
-**2 · Today (what's true)** (≤ 8 lines)
-- One line per need: what exists now. "Nothing exists" is a fact too (its search goes in Sources).
+**2 · Today (what's true)**
+- Numbered, one line per need: what exists now. "Nothing exists" is a fact too (its search goes in Sources).
 
-**3 · Direction (what needs to be true)** (≤ 6 items, ≤ 2 lines each)
-- Each item answers a line in Today, in the same order, so the chain reads straight across.
-- Form: **today** X → **change to** Y → **so that** Z. Behavior, not code.
-- A real choice: **Recommend:** the pick and why in a few words, → who decides if it's a product call.
+**3 · Direction (what needs to be true)**
+- **Direction is the work, cut into pieces.** Each piece becomes one build subtask after the owner's go, so cut along real seams: one system or one behavior per piece, in build order.
+- Each piece: a bold title that says what it delivers · the systems or repos it touches · which Today lines it answers. Then 2–3 lines:
+  - what we change in that system and why it's that system (system level, above code: "AIS writes a delivery record first, then sends");
+  - **Recommend:** for a real choice, the pick and why in a few words, → who decides if it's a product call;
+  - **Gives:** what's true once it ships.
+- Write it like you'd explain it to a teammate at a whiteboard, not like a form.
 
-**4 · Ask people** (≤ 6 lines)
+**4 · Ask people**
 - Name: what you need. Ready-to-paste drafts go in a collapsed `<details><summary>Drafts</summary>`. Never send.
 
-**5 · Done when** (≤ 5 lines)
-- What you'd see working. Only what the PR delivers.
+**5 · Done when**
+- What you'd see working, 5 or fewer. Only what the PR delivers.
 
 **Then, collapsed, for `/build`:** `<details><summary>Build notes</summary> … </details>` with Sources (numbered), system today (`path:line`), reuse, changes (files), routine decisions, rollout, top 3 risks.
 
@@ -84,7 +87,8 @@ Rule: a product call (who gets it, defaults, wording users see) is never decided
 
 ## 4 · Stop for the owner
 
-- Exit rule: the top part is ≤ 35 lines of ≤ 140 characters (count them); every `[n]` resolves in Sources; every Unclear line has a named person; every Direction item states today → change → so that; every Done-when line is testable; nothing in the build notes is vague.
+- Exit rule: read the top once as the owner would: does the chain connect, and is anything there that doesn't need to be? Every `[n]` resolves in Sources; every Unclear line has a named person; every Direction piece names its systems and the Today lines it answers, and could be handed out as one subtask; every Done-when line is testable; nothing in the build notes is vague.
+- After the owner's go, the hub turns each Direction piece into a build subtask under the task's todo.
 - Ask the owner one line: "Scope ready, go?" and stop.
 - When answers come back (the owner pastes them or says where), fold them in, update Decisions, and ask again.
 

@@ -318,7 +318,8 @@
     "l0-landscape",
     "l1-platforms",
     "l2-identity",
-    "st-product/f0-experiences"
+    "st-product/f0-experiences",
+    "l3-ais"
    ],
    "what": "AIS prod dependencies"
   },
@@ -1011,7 +1012,8 @@
    "tier": "weekly",
    "pages": [
     "st-product/f1-atlas",
-    "st-product/f2-atlas-ask"
+    "st-product/f2-atlas-ask",
+    "l3-ais"
    ],
    "what": "AIS routing stages",
    "kind": "dir"
@@ -1057,7 +1059,8 @@
    "since": "7a62995",
    "tier": "daily",
    "pages": [
-    "st-product/map"
+    "st-product/map",
+    "st-product/f1-max"
    ],
    "what": "agentos plugins and skills (map)"
   },
@@ -1126,6 +1129,7 @@
     "l1-platforms",
     "l2-ai",
     "l3-agentos",
+    "l3-ais",
     "glossary"
    ],
    "what": "AIS headless automation runs (triggered agent chats; trigger-agent-os target)"
@@ -1471,6 +1475,278 @@
     "l3-agentos"
    ],
    "what": "TI_Assist_AgentOS_ToolHubExchange client"
+  },
+  {
+   "repo": "max-workspace",
+   "path": "src/Services/AutomationCatalog/Max.AutomationCatalog.Infrastructure/Data/Seeding/Automations/prod",
+   "kind": "dir",
+   "since": "5e563ea04b",
+   "tier": "daily",
+   "pages": [
+    "st-product/f1-max"
+   ],
+   "what": "Max catalog prod seeds: which agents get a scorecard, their gates (HEAD = dev; prod = master)"
+  },
+  {
+   "repo": "max-workspace",
+   "path": "src/Services/AutomationCatalog/Max.AutomationCatalog.Application/Handlers/GetAgentAutomationsQueryHandler.cs",
+   "since": "5e563ea04b",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-max"
+   ],
+   "what": "Agent Performance input set: agent class, hero metric, entitlement, TitanLens rows"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "content-bundles/st-agent-performance-kpis.json",
+   "since": "ae59384b45",
+   "tier": "daily",
+   "pages": [
+    "st-product/f1-max"
+   ],
+   "what": "46 agent-performance KPIs, all enabled:false; a flip changes what Max scorecards can show"
+  },
+  {
+   "repo": "growth-ai",
+   "path": "src/Shared/GrowthAI.Common/Constants/AgentType.cs",
+   "since": "77b0f791e7",
+   "tier": "weekly",
+   "pages": [
+    "st-product/f1-max"
+   ],
+   "what": "Growth AI agent types (Sms, Voice, Chat, GlsaText, TaskHub)"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/App/Services/AssistantTurnDispatcher.cs",
+   "since": "f3f8ebedd2",
+   "tier": "daily",
+   "pages": [
+    "l3-ais",
+    "st-product/f2-atlas-ask"
+   ],
+   "what": "AIS turn queue: 512 in-memory lanes, 5s shed, worker"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/App/Services/MessageService.cs",
+   "since": "f3f8ebedd2",
+   "tier": "daily",
+   "pages": [
+    "l3-ais"
+   ],
+   "what": "save then enqueue; roles snapshot at enqueue"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/AccountService/AccountServiceEmployeeDirectory.cs",
+   "since": "f3f8ebedd2",
+   "tier": "daily",
+   "pages": [
+    "l3-ais"
+   ],
+   "what": "per-message token rejected mid-turn (GUM-2977)"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Host.Web/Services/IAutomationAuthorityService.cs",
+   "since": "f3f8ebedd2",
+   "tier": "daily",
+   "pages": [
+    "l3-ais",
+    "l2-ai"
+   ],
+   "what": "who headless runs act as: LD pin, else first active Owner"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/App/Models/AutomationModels.cs",
+   "since": "f3f8ebedd2",
+   "tier": "weekly",
+   "pages": [
+    "l3-ais"
+   ],
+   "what": "v1/automation request fields (Context not sent by trigger-agent-os)"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/App/Services/AssistantConfigurationService.cs",
+   "since": "f3f8ebedd2",
+   "tier": "weekly",
+   "pages": [
+    "l3-ais"
+   ],
+   "what": "assistants read from the registry submodule on disk"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": ".gitmodules",
+   "since": "f3f8ebedd2",
+   "tier": "weekly",
+   "pages": [
+    "l3-ais"
+   ],
+   "what": "assistants-registry submodule"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Host.Web/Controllers",
+   "kind": "dir",
+   "registry": true,
+   "since": "f3f8ebedd2",
+   "tier": "weekly",
+   "pages": [
+    "l3-ais"
+   ],
+   "what": "REGISTRY: AIS controllers (REST API surface)"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Host.Web/Services",
+   "kind": "dir",
+   "registry": true,
+   "since": "f3f8ebedd2",
+   "tier": "weekly",
+   "pages": [
+    "l3-ais"
+   ],
+   "what": "REGISTRY: request protocols (SSE, REST, SignalR, Local)"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Host.Web/Hubs/InteractionHub.cs",
+   "since": "f3f8ebedd2",
+   "tier": "weekly",
+   "pages": [
+    "l3-ais"
+   ],
+   "what": "SignalR hub the panel listens on"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": ".github/workflows",
+   "kind": "dir",
+   "registry": true,
+   "since": "f3f8ebedd2",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/releases"
+   ],
+   "what": "REGISTRY: AIS deploy workflows (dev → QA, stage, master → next, manual prod)"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": ".github/workflows/cd-prod.yaml",
+   "since": "f3f8ebedd2",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/releases"
+   ],
+   "what": "AIS prod: manual run, master only"
+  },
+  {
+   "kind": "api",
+   "api": "repos/servicetitan/assist-interaction-service/environments",
+   "jq": "[.environments[]|{name,rules:[.protection_rules[]|{type,wait_timer,r:[.reviewers[]?.reviewer|(.slug//.login)]}]}]",
+   "tier": "daily",
+   "pages": [
+    "st-ai-team/releases"
+   ],
+   "what": "AIS environments and their reviewers (none on prod)"
+  },
+  {
+   "repo": "agentos",
+   "path": ".iac/tf/modules/stamp/variables.tf",
+   "since": "7b3280f68e",
+   "tier": "daily",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "async jobs per ring (qa only), other ring switches"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/jobs",
+   "kind": "dir",
+   "since": "7b3280f68e",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "async job runtime (/v1/jobs, dispatcher)"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/cell_runtime/harness/titanlens_mcp.py",
+   "since": "7b3280f68e",
+   "tier": "daily",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "TitanLens MCP read allowlist"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/content_loaders/skill_loader.py",
+   "since": "7b3280f68e",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "skill_dependencies resolved with named skills"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/ai/answer-api/run.ts",
+   "since": "ae59384b45",
+   "tier": "daily",
+   "pages": [
+    "l3-agentos",
+    "st-product/f2-atlas-ask"
+   ],
+   "what": "Answer API turns run readOnly"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/ai/agent/tools/registry.ts",
+   "since": "ae59384b45",
+   "tier": "daily",
+   "pages": [
+    "l3-agentos",
+    "st-product/f2-atlas-ask"
+   ],
+   "what": "read-only turn: only read and telemetry tools pass"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/ai/agent/tools/export-pdf.ts",
+   "since": "ae59384b45",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "export_pdf emails a PDF to the user's own address"
+  },
+  {
+   "repo": "agentos-plugins",
+   "path": "plugins/owner-analytics-titanlens/.claude/skills/owner-analytics-titanlens/SKILL.md",
+   "since": "875e970815",
+   "tier": "daily",
+   "pages": [
+    "st-product/f2-atlas-ask"
+   ],
+   "what": "owner skill forwards export, email, schedule to TitanLens"
+  },
+  {
+   "repo": "agentos-plugins",
+   "path": "plugins/utility/README.md",
+   "since": "875e970815",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "utility skills: dependency closure only (doc)"
   }
  ]
 }
