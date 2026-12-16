@@ -17,7 +17,7 @@ titan-verum started as a copy of the workstation repo. Brain and engine changes 
 - `python3 jobs/tech-map/build.py --check`: every diagram page prints `same`.
 - `grep -rnE '^(<<<<<<<|>>>>>>>)' --exclude-dir=.git .`: no markers left.
 - Site on a spare port (`site/run.sh 8799`): the changed pages render; no console errors.
-- If a guard changed (`jobs/hooks/`, `site/todos.py`): from a non-hub tmux tab, a todo write is refused and a task-page edit is allowed.
+- If a guard changed (`jobs/hooks/`, `site/todos.py`): from a non-hub tmux tab, a todo write is refused and a task-page edit is allowed. A worker can't open a test tab (the hub-only hook blocks `tmux new-…`), so put a stub `tmux` first on `PATH` that prints the tab name you want to test (e.g. `site-test`, `brain-test`) and run the guards with it.
 
 ## How files map (`map.json`)
 
