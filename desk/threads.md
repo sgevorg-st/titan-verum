@@ -2,7 +2,7 @@
 
 One tmux session (`tmux_session` in `config/me.json`, default `st`). One tab per thread; the hub's tab is named `hub_tab` (default `hub`). Prefix is `Ctrl-a`.
 
-Guards: any other tab is a worker. Workers may edit and commit only `desk/execution/` (a `brain-<topic>` tab also `brain/`, `jobs/tech-map/`, `jobs/product-map/`, the automations registry), can't change todos, and can't start threads.
+Guards: any other tab is a worker. Workers may edit and commit only `desk/execution/` (a `brain-<topic>` tab also `brain/`, `jobs/tech-map/`, `jobs/product-map/`, the automations registry; a `site-<topic>` tab also `site/`), can't change todos, and can't start threads.
 
 ## Active
 
@@ -18,8 +18,8 @@ Guards: any other tab is a worker. Workers may edit and commit only `desk/execut
 ## New worker
 
 1. The hub starts workers. By hand: `Ctrl-a c` (new tab), `Ctrl-a ,` (rename it to the task).
-2. `cd <this repo> && claude --model claude-opus-5-5 -n <task> "You are the <task> worker thread. Read CLAUDE.md 'Working as a thread', then desk/execution/<day>/<task>.md, and continue."`
-3. Product task: first `/scope <task>: <ticket>`; after your go, a new thread with `/build <task>`. Both start fresh, so the build runs from the page alone.
+2. `cd <this repo> && claude --model claude-opus-5-5 --effort high -n <task> "You are the <task> worker thread. Read CLAUDE.md 'Working as a thread', then desk/execution/<day>/<task>.md, and continue."`
+3. Product task: first `/scope <task>: <ticket>`; after your go, a new thread with `/build <task>`. Both start fresh, so the build runs from the page alone. Use Opus at high effort; max only for a genuinely hard one (it burns tokens fast). Fable cost several times more in a side-by-side scope test with no finding that changed the build.
 4. Add a row to Active.
 
 Resume an existing worker: `claude --resume` and pick it by name.
