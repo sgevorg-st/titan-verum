@@ -64,6 +64,7 @@
   };
   const weekKey = s => { const [y, w] = isoWeek(s); return `${y}-W${String(w).padStart(2, "0")}`; };
   const treeDefault = k => {
+    if (k.startsWith("page:")) return false;   // a task's sub-pages start folded
     const m = k.startsWith(EXEC) && k.slice(EXEC.length).match(/^(\d{4}-\d\d-\d\d)$|^week-/);
     return m ? m[1] === calcToday() : true;
   };
@@ -72,6 +73,7 @@
   $("tree").addEventListener("toggle", e => {
     const el = e.target, k = el.dataset && el.dataset.k;
     if (el.tagName !== "DETAILS" || !k) return;
+    if (el.dataset.auto) { delete el.dataset.auto; return; }   // opened to show the current page, not by the owner
     if (el.open === treeDefault(k)) delete treeOv[k]; else treeOv[k] = el.open;
     try { sessionStorage.setItem("treeOpen", JSON.stringify(treeOv)); } catch (e2) {}
   }, true);
@@ -92,6 +94,30 @@
     const range = fmt(days[0]) + (days.length > 1 ? "–" + fmt(days[days.length - 1]) : "");
     return `<span title="ISO week ${esc(n.week)} · ${days.length} day${days.length === 1 ? "" : "s"}">Week ${esc(n.week.slice(-2))} <i>${esc(range)}</i></span>`;
   };
+  // execution pages follow the do tree: a sub-do's page folds under its parent do's page, at any depth.
+  // A child page started on a later day is listed in its own day too, and under its parent with its date.
+  const dayOf = id => id.slice(EXEC.length).split("/")[0];
+  function pageUp() {   // child page id → parent page id, from the do tree
+    const byId = {}, up = {};
+    (D.todos || []).forEach(t => (byId[t.id] = t));
+    const ex = t => ((t && t.docs) || []).filter(i => i.startsWith(EXEC) && docs[i]);
+    (D.todos || []).forEach(t => {
+      let p = byId[t.parent];
+      while (p && !ex(p).length) p = byId[p.parent];   // skip parent dos that have no page
+      const pp = p && ex(p)[0];
+      if (pp) ex(t).forEach(c => { if (c !== pp && !up[c]) up[c] = pp; });
+    });
+    return up;
+  }
+  function pageNode(d, up, day, seen = new Set()) {
+    const link = `<a href="#/${d.id}" data-id="${d.id}" title="${esc(d.path)}">${esc(label(d))}${dayOf(d.id) !== day ? ` <i class="pday">${esc(dayOf(d.id).slice(5))}</i>` : ""}</a>`;
+    seen.add(d.id);
+    const kids = Object.keys(up).filter(c => up[c] === d.id && !seen.has(c)).map(c => docs[c]).sort((a, b) => label(a).localeCompare(label(b)));
+    if (!kids.length) return link;
+    const key = "page:" + d.id, cur = currentId();
+    const open = key in treeOv ? treeOv[key] : kids.some(k => k.id === cur);
+    return `<details ${open ? "open" : ""} data-k="${esc(key)}" class="pg"><summary>${link}</summary><div class="kids">${kids.map(k => pageNode(k, up, day, seen)).join("")}</div></details>`;
+  }
   function buildTree() {
     const root = { kids: {}, docs: [] };
     D.docs.filter(d => !isBrief(d)).forEach(d => {
@@ -113,7 +139,9 @@
         h += `<details ${isOpen(key) ? "open" : ""} data-k="${esc(key)}"${n.kids[k].week ? ' class="wk"' : ""}><summary>${head}</summary><div class="kids">${render(n.kids[k], kidPrefix(k))}</div></details>`;
       });
       n.docs.sort((a, b) => label(a).localeCompare(label(b)));
-      n.docs.filter(d => !/\/index\.md$/i.test(d.path)).forEach(d => (h += `<a href="#/${d.id}" data-id="${d.id}" title="${esc(d.path)}">${esc(label(d))}</a>`));
+      const here = new Set(n.docs.map(d => d.id)), up = prefix.startsWith(EXEC) ? pageUp() : {};
+      // a sub-do's page sits under its parent do's page, not loose in the day (unless its parent is in another day)
+      n.docs.filter(d => !/\/index\.md$/i.test(d.path) && !here.has(up[d.id])).forEach(d => (h += pageNode(d, up, dayOf(d.id))));
       return h;
     };
     const nOpen = (D.todos || []).filter(t => !t.done && !t.parent).length;
@@ -124,6 +152,11 @@
   function markActive() {
     const id = currentId();
     document.querySelectorAll("#tree a").forEach(a => a.classList.toggle("on", a.dataset.id === id));
+    // show the open page: unfold the task folders around it (not remembered as the owner's choice)
+    document.querySelectorAll("#tree a.on").forEach(a => {
+      for (let p = a.parentElement.closest("details.pg"); p; p = p.parentElement.closest("details.pg"))
+        if (!p.open && !(a.parentElement.tagName === "SUMMARY" && a.parentElement.parentElement === p)) { p.dataset.auto = "1"; p.open = true; }
+    });
   }
 
   // ---------- connections panel ----------
