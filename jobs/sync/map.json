@@ -1,0 +1,43 @@
+{
+  "_doc": "How workstation files map into titan-verum. Read by jobs/sync/from-workstation.py. Paths are workstation paths; globs use fnmatch (* crosses /).",
+  "workstation": "../workstation",
+  "skip": [
+    "desk/*",
+    "brain/briefs/*",
+    "*ai-mindshare*",
+    "jobs/mindshare/*",
+    "jobs/sources.json",
+    "jobs/state/*",
+    "mac-bootstrap/bootstrap.sh",
+    "mac-bootstrap/zsh/*",
+    "mac-bootstrap/ghostty/*",
+    "mac-bootstrap/vscode/*"
+  ],
+  "manual": {
+    "desk/automations/automations.json": "titan-verum keeps its own registry (statuses 'not installed', labels com.titan-verum.*). Port schedule/name/does text by hand.",
+    "desk/threads.md": "titan-verum's copy is generic (no session id, no named tasks). Port only key/how-to changes by hand.",
+    "jobs/sources.json": "Replaced by config/watch.json. Port new keys by hand, with empty or AgentOS starter values."
+  },
+  "rename_paths": [
+    ["jobs/launchd/com.workstation.", "jobs/launchd/com.titan-verum."]
+  ],
+  "replace_text": [
+    ["~/.workstation", "~/.titan-verum"],
+    ["$HOME/.workstation", "$HOME/.titan-verum"],
+    ["com.workstation.", "com.titan-verum."],
+    ["jobs/sources.json", "config/watch.json"],
+    [" · workstation brain", " · titan-verum"],
+    ["Workstation: ", "titan-verum: "],
+    ["SKY-1500: ", "TitanLens delivery: "],
+    [" · Multi-Agent track", ""]
+  ],
+  "replace_regex": [
+    ["\\bGev's\\b", "the owner's"],
+    ["\\bGev\\b", "the owner"],
+    ["(^\\s*(?:[-*]\\s+)?|[.!?]\\s+)the owner\\b", "\\1The owner"]
+  ],
+  "json_filters": {
+    "jobs/tech-map/watch.json": {"drop_pages_prefix": "ai-mindshare/"}
+  },
+  "scrub": "gsoghomonyan|sgevorg|\\bGev\\b|mindshare|/Users/|\\bU0[A-Z0-9]{8,}\\b|[a-z0-9.]+@servicetitan\\.com|\\bhim\\b|\\bhis\\b"
+}

@@ -1,4 +1,5 @@
 K='k8s-prod-v2@63fd004'; ENV=K+' servicetitan/go/instances/go/envs/base.env'; IC='ium-identity-config@956f951'
+TH='tool-hub@b5d47aeb3b'; AH='automation-hub@93c5e8daf0'; AHC='automation-hub-config@6d5be2b908 (develop)'; AO2='agentos@b60aa7fc57'
 G='#/brain/st-tech/glossary#'; o=[]
 def esc(s): return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
 def box(x,y,w,h,t,sub,cls,term,src,p,bold=False):
@@ -43,7 +44,7 @@ box(20,560,170,50,'Vault + Key Vault','secrets (both in use)','plat','vault',K+'
 box(205,560,110,50,'Flux','GitOps deploys','plat','flux',K+' flux-system image policies','shared')
 box(330,560,280,50,'Observability','Vector · Alloy · Mimir · Elastic · Datadog','plat','mimir',K+' prod-wus2/infrastructure/monitoring/','shared')
 # Platz
-o.append(f'<rect class="world" x="815" y="210" width="375" height="420" rx="10"/><a href="{G}platz"><text class="h" x="825" y="230">Platz world</text></a><text class="s" x="925" y="230">111 service groups</text>')
+o.append(f'<rect class="world" x="815" y="210" width="375" height="420" rx="10"/><a href="{G}platz"><text class="h" x="825" y="230">Platz world</text></a><text class="s" x="925" y="230">112 service groups</text>')
 box(825,250,80,52,'AIS','Atlas API','ai','ais',K+' web.yaml; '+IC+' bffproxy/ti-assist.yaml','atlas eh',True)
 box(920,250,80,52,'agentos','41 assistants','ai','service-group','assistants-registry@42f827a; agentos@f616613 .iac/environments.yaml','atlas',True)
 box(1015,250,80,52,'titan-lens','no edge','ai','traefik','titan-lens@59e3379 .iac/helm/web/templates/httproute.yaml; infra-iac@0a20579 platform/stamp/helm-traefik-values.yaml.tpl, external-dns.tf (public Azure LB + Azure DNS, no Cloudflare/Front Door/APIM); '+IC+' config/go/clients/titan-lens.yaml','titanlens atlas',True)
@@ -51,6 +52,8 @@ box(1105,250,80,52,'~30 modules','via BFF','box','bff-gateway',IC+' config/go/bf
 box(825,350,110,46,'Identity Dir.','SG ium','idn','identity-directory',ENV+' (IdentityDirectory__BaseUrl)','shared')
 box(945,350,115,46,'Account Service','SG account','idn','account-service','AIS appsettings.Production.json; agentos account_service.py','shared atlas',True)
 box(1070,350,110,46,'AuthZ','SG authz','idn','authz','account-service@dfffc26 Authz*.cs','shared')
+box(825,430,150,46,'ToolHub','MCP gateway · SG tool-hub','box','tool-hub',TH+' .iac/environments.yaml:32-34 (SG tool-hub); src/ToolHub.Mcp/MetaTools/SearchToolsMetaTool.cs:42, ExecuteToolMetaTool.cs:27','atlas',True)
+box(1075,430,110,46,'Automation Hub','workflows · actions','box','automation-hub',AH+' .iac/environments.yaml:21-23 (SG automation-hub); src/server/Domain/Automations/ActivityType.cs','shared atlas',True)
 box(825,560,170,50,'AKS stamps','st-app chart','plat','stamp','titan-lens@59e3379 .iac/environments.yaml; .iac/helm/web/Chart.yaml','shared')
 box(1005,560,175,50,'Observability · KV','Vector→Elastic · Alloy · OTel','plat','key-vault','infra-iac@0a20579 platform/kubernetes/observability-v2/','shared')
 # users -> edge / entry
@@ -89,6 +92,9 @@ ln('M1000,268 H1013','agentos@f616613 .iac/tf/modules/stamp/helm-release.tf prod
 ln('M865,302 V325 H995 V348','AIS AccountServiceSettings','atlas',True)
 ln('M960,302 V325','agentos agent-runtime/src/auth/account_service.py','atlas',True)
 ln('M1060,373 H1068','account-service Authz*.cs + change events','shared',True)
+ln('M940,302 V428',AO2+' .iac/tf/modules/stamp/helm-release.tf:1092-1094 (prod TOOL_HUB__ENABLED, TOOL_HUB__BASE_URL mcp.wus201.prod.prod.tool-hub)','atlas'); lab(944,420,'MCP','atlas')
+ln('M975,453 H1073',TH+' src/ToolHub.Sync/Adapters/AutomationHub/AutomationHubOptions.cs:18 (/api/catalog/actions); src/ToolHub.Execution/Adapters/AutomationHub/AutomationHubExecutionAdapter.cs:20 (POST /actions/{id}/execute); '+AH+' .iac/tf/subscription.tf (tool-hub runtime identity → Catalog.Internal, devtest/stage/prod)','atlas'); lab(1018,447,'catalog · execute','atlas','middle')
+ln('M1130,476 V505 H819 V276 H823',AHC+' seeds/Actions/agent-os/trigger-agent-os-v1.0.0.json:9 (POST AIS api/assist-interaction-service/v1.0/automation); assist-interaction-service@f3f8ebedd2 src/Host.Web/Controllers/AutomationController.cs:18-35','atlas'); lab(1000,519,'trigger-agent-os → headless Atlas turn','atlas','middle')
 ln('M1055,133 H1068','infra-iac api-gateway.tf','atlas')
 ln('M1125,148 V236 H975 V248','agentos .iac/environments.yaml apiGateway','atlas')
 # Data band (shared data platforms only; a service's own stores belong on L2/L3)

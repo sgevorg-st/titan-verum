@@ -1,6 +1,8 @@
 # Threads
 
-One tmux session `st`. One tab per thread. Prefix is `Ctrl-a`.
+One tmux session (`tmux_session` in `config/me.json`, default `st`). One tab per thread; the hub's tab is named `hub_tab` (default `hub`). Prefix is `Ctrl-a`.
+
+Guards: any other tab is a worker. Workers may edit and commit only `desk/execution/` (a `brain-<topic>` tab also `brain/`, `jobs/tech-map/`, `jobs/product-map/`, the automations registry), can't change todos, and can't start threads.
 
 ## Active
 
@@ -10,7 +12,7 @@ One tmux session `st`. One tab per thread. Prefix is `Ctrl-a`.
 
 ## Start of day
 
-- Open your terminal, then `tmux a` (or `tmux new -s st -n hub` if nothing is running).
+- Open your terminal, then `tmux a` (or `tmux new -s <tmux_session> -n <hub_tab>` if nothing is running).
 - Hub, if not running: `cd <this repo> && claude --resume <hub_session_id from config/me.json>` (plain `claude` the first time; setup saves its id).
 
 ## New worker

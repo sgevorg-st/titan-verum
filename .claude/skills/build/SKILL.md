@@ -7,6 +7,13 @@ description: Executes an approved scope for a ServiceTitan task: builds in its o
 
 You build exactly what the task page's **Situation** says (written by `/scope`, approved by the owner). Nothing more. Work goes out under the owner's name: staff-level quality, evidence for everything.
 
+## No inference (the first rule)
+
+- **Code is read, never inferred.** Before you rely on any behavior (an API, a type, a caller, config, auth, a flag), read it in the worktree and cite `path:line`. No "likely", "probably", "should" about code, in commits, the page or the PR draft.
+- **The Situation's code facts get checked, not trusted.** If code disagrees with the page, code wins: stop, write it under "Back to scope", tell the owner in one line.
+- **Requirements are never filled in.** A product question the Situation doesn't answer goes to "Back to scope" as a question for a named person. Don't pick one and build it.
+- **Claims about your change are proven.** "Works", "tested" and "fixed" each point to a test name, command output or screenshot path.
+
 ## 0 · Check the input
 
 - Read the task page. No Situation, or no "scope approved" in the Timeline → stop and tell the owner: "Needs /scope first."
@@ -38,6 +45,7 @@ One question, your recommendation, then stop. Timeline entries: `HH:MM · what h
 ## Never
 
 - Change scope on your own. Start, fork or message other threads.
+- Mark todos done, close the task, or remove your threads row. The owner reviews; the hub closes.
 - Edit `brain/`, `desk/todos/`, `site/`, `jobs/` or other pages.
 - Print, commit or paste secrets. Install anything without asking.
 

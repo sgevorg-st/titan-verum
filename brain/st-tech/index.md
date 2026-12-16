@@ -69,7 +69,7 @@ How ServiceTitan's systems fit together, top-down, in layers. The source of trut
 
 ## 4 · Freshness
 
-- **Every cited file is watched** (`jobs/tech-map/watch.json`): Wednesday and Friday for the AI pieces and their dependencies, Monday for everything (about every 2 days).
+- **Every cited file is watched** (`jobs/tech-map/watch.json`): Monday, Wednesday and Friday for everything, Tuesday and Thursday for the AI pieces and their dependencies.
 - **Script first, model second:** a script detects changes cheaply. The model reads only the changed code, then updates the page and redraws.
 - **Changes land in the morning brief**, and git keeps every version.
 - **Anything added to a page is added to the watch list.**

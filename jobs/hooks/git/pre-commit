@@ -1,0 +1,14 @@
+#!/bin/bash
+# Worker threads (any tmux tab except the hub tab) may only commit files under desk/execution/.
+# The hub, launchd jobs and plain terminals are not affected (see ../thread.sh).
+# Enabled by setup: git config core.hooksPath jobs/hooks/git
+. "$(git rev-parse --show-toplevel)/jobs/hooks/thread.sh"
+[ -z "$win" ] && exit 0
+allow='^desk/execution/'
+case "$win" in brain-*) allow='^(desk/execution/|brain/|jobs/tech-map/|jobs/product-map/|desk/automations/automations\.json$)' ;; esac  # hub-started brain threads
+bad=$(git diff --cached --name-only | grep -v -E "$allow")
+[ -z "$bad" ] && exit 0
+echo "Blocked: thread '$win' may only commit its task page under desk/execution/. Unstage these (git restore --staged <file>):" >&2
+echo "$bad" | sed 's/^/  /' >&2
+echo "Todos, threads, brain, site, jobs and skills are the hub's. Put it under 'For the hub' in your page." >&2
+exit 1

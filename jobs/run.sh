@@ -58,9 +58,9 @@ case "$NAME" in
     [ -f "$WS/state/tech-map/pending.json" ] || { echo "no map-relevant changes" >>"$LOG"; exit 0; }
     PROMPT_OVERRIDE="TIER: $TIER
 $(python3 "$ROOT/jobs/lib/me.py" render "$PROMPT")"
-    t "Read" "Edit(brain/st-tech/**)" "Edit(brain/st-ai-team/**)" "Edit(jobs/tech-map/*.py)" "Edit(/$WS/state/tech-map/**)"
-    t "Bash(python3 jobs/tech-map/build.py*)" "Bash(gh api \"repos/servicetitan/*)"
-    t "Bash(git add brain/st-tech brain/st-ai-team jobs/tech-map)" "Bash(git commit -m *)" "Bash(git status*)" "Bash(git diff*)"
+    t "Read" "Edit(brain/st-tech/**)" "Edit(brain/st-ai-team/**)" "Edit(brain/st-product/**)" "Edit(jobs/tech-map/*.py)" "Edit(jobs/product-map/*.py)" "Edit(/$WS/state/tech-map/**)"
+    t "Bash(python3 jobs/tech-map/*)" "Bash(python3 jobs/product-map/*)" "Bash(gh api \"repos/servicetitan/*)" "Bash(gh api repos/servicetitan/*)"
+    t "Bash(git add brain/*)" "Bash(git add jobs/tech-map*)" "Bash(git add jobs/product-map*)" "Bash(git commit -m *)" "Bash(git status*)" "Bash(git diff*)"
     DENY=("Bash(gh api *-X *)" "Bash(gh api *--method*)" "Bash(gh api *-f *)" "Bash(gh api *-F *)" "Bash(gh api *--input*)" "Bash(git push*)" "Bash(git add -A*)" "Bash(git add .*)") ;;
   *) echo "unknown monitor $NAME" >&2; exit 2 ;;
 esac

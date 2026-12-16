@@ -323,7 +323,7 @@
       const upcoming = days.filter(k => k >= today).map(k => [dayLabel(k) + (dayLabel(k).includes(",") ? "" : " · " + k), k === today ? "today" : "", g[k]]);
       const rest = g.none || [];
       const parts = b === "work" ? [["Overdue", "od", past], ...upcoming, ["No target day", "", rest]]
-                                 : [...upcoming, ["Queue", "", [...past, ...rest].sort((x, y) => (x.created || "").localeCompare(y.created || ""))]];
+                                 : [...upcoming, ["Queue", "", [...past, ...rest].sort((x, y) => (y.created || "").localeCompare(x.created || ""))]];   // newest first
       const rk = t => (t.rank == null ? 1e9 : t.rank);   // manual order first (rank set by drag and drop), the rest keep their usual order
       parts.unshift(["In progress", "prog", prog]);
       parts.forEach(p => { p[2] = p[2].map((x, i) => [x, i]).sort((u, v) => (rk(u[0]) - rk(v[0])) || (u[1] - v[1])).map(q => q[0]); });

@@ -1,5 +1,5 @@
 {
- "_doc": "Exact repo paths behind the st-tech pages. tier: hot and daily = checked Wed + Fri, weekly = Mon (everything). since = commit the pages were verified at. kind dir = its listing is a registry (added/removed entries = possible architecture change). registry=true: only added/removed entries count (edits inside are ignored). Image-tag bumps and Flux bot commits never count.",
+ "_doc": "Exact repo paths behind the st-tech pages. tier: hot and daily = checked every weekday, weekly = Mon, Wed, Fri (full sweep runs every tier). since = commit the pages were verified at. kind dir = its listing is a registry (added/removed entries = possible architecture change). registry=true: only added/removed entries count (edits inside are ignored). Image-tag bumps and Flux bot commits never count.",
  "org": "servicetitan",
  "watch": [
   {
@@ -598,22 +598,22 @@
   {
    "repo": "k8s-prod-v2",
    "path": "prod-wus2/apps/max-workspace/go/workspace-api.yaml",
-   "since": "63fd004",
+   "since": "5612e7b213",
    "tier": "weekly",
    "pages": [
     "l2-ai"
    ],
-   "what": "Max → TitanLens"
+   "what": "Max Workspace API → TitanLens metrics"
   },
   {
    "repo": "automation-hub",
    "path": ".iac/tf/modules/stamp/app-config/main.tf",
-   "since": "b887044",
+   "since": "93c5e8daf0",
    "tier": "weekly",
    "pages": [
     "l2-ai"
    ],
-   "what": "AutomationHub → TitanLens"
+   "what": "Automation Hub prod titanLensBaseAddress (execute-saved-query action) and maxWorkspaceBaseAddress"
   },
   {
    "repo": "titan-lens",
@@ -1116,6 +1116,361 @@
     "l3-agentos"
    ],
    "what": "context-engine modules"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Host.Web/Controllers/AutomationController.cs",
+   "since": "f3f8ebe",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-ai",
+    "l3-agentos",
+    "glossary"
+   ],
+   "what": "AIS headless automation runs (triggered agent chats; trigger-agent-os target)"
+  },
+  {
+   "repo": "tool-hub",
+   "path": ".iac/environments.yaml",
+   "since": "b5d47aeb3b",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "ToolHub service group, team, contact"
+  },
+  {
+   "repo": "tool-hub",
+   "path": "src/ToolHub.Mcp/MetaTools",
+   "kind": "dir",
+   "registry": true,
+   "since": "b5d47aeb3b",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "REGISTRY: ToolHub MCP meta-tools (7)"
+  },
+  {
+   "repo": "tool-hub",
+   "path": "src/ToolHub.Sync/CatalogSyncSupervisor.cs",
+   "since": "b5d47aeb3b",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "ToolHub catalog sync sources (AH, hosted_app, mcp_proxy)"
+  },
+  {
+   "repo": "tool-hub",
+   "path": "src/ToolHub.Sync/Adapters/AutomationHub/AutomationHubOptions.cs",
+   "since": "b5d47aeb3b",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "ToolHub → Automation Hub catalog path"
+  },
+  {
+   "repo": "tool-hub",
+   "path": "src/ToolHub.Sync/Adapters/AutomationHub/AutomationHubCatalogAdapter.cs",
+   "since": "b5d47aeb3b",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "ToolHub audience filter (Agent/All)"
+  },
+  {
+   "repo": "tool-hub",
+   "path": "src/ToolHub.Execution/Adapters/AutomationHub/AutomationHubExecutionAdapter.cs",
+   "since": "b5d47aeb3b",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-ai",
+    "l3-agentos",
+    "glossary"
+   ],
+   "what": "ToolHub → Automation Hub execute + OBO authority"
+  },
+  {
+   "repo": "tool-hub",
+   "path": "src/ToolHub.Execution/Confirmation/IApprovalGate.cs",
+   "since": "b5d47aeb3b",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "ToolHub approval hold for connector calls"
+  },
+  {
+   "repo": "tool-hub",
+   "path": "src/ToolHub.Contracts/Surface/ToolHubScopes.cs",
+   "since": "b5d47aeb3b",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "ToolHub OAuth scopes"
+  },
+  {
+   "repo": "tool-hub",
+   "path": ".iac/tf/modules/stamp/app-config/main.tf",
+   "since": "b5d47aeb3b",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "ToolHub audience enforcement off (all envs)"
+  },
+  {
+   "repo": "automation-hub",
+   "path": ".iac/environments.yaml",
+   "since": "93c5e8daf0",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "Automation Hub service group, team, contact"
+  },
+  {
+   "repo": "automation-hub",
+   "path": ".iac/tf/subscription.tf",
+   "since": "93c5e8daf0",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "glossary"
+   ],
+   "what": "ToolHub runtime identity → Catalog.Internal per env"
+  },
+  {
+   "repo": "automation-hub",
+   "path": "src/server",
+   "kind": "dir",
+   "registry": true,
+   "since": "93c5e8daf0",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "REGISTRY: Automation Hub hosts and modules"
+  },
+  {
+   "repo": "automation-hub",
+   "path": "src/server/Domain/Automations/ActivityType.cs",
+   "since": "93c5e8daf0",
+   "tier": "weekly",
+   "pages": [
+    "l1-platforms",
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "Automation Hub step and trigger types"
+  },
+  {
+   "repo": "automation-hub",
+   "path": "src/server/Domain/Catalog/Actions/ActionEntity.cs",
+   "since": "93c5e8daf0",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "Automation Hub action config types"
+  },
+  {
+   "repo": "automation-hub",
+   "path": "src/server/Domain/Catalog/Actions/ActionAudience.cs",
+   "since": "93c5e8daf0",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "Automation Hub action audiences"
+  },
+  {
+   "repo": "automation-hub",
+   "path": "src/server/Domain/Catalog/Actions/Execution/ActionExecutionCallerKind.cs",
+   "since": "93c5e8daf0",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "ToolHub = External caller"
+  },
+  {
+   "repo": "automation-hub",
+   "path": "src/server/App/Actions/Executors/Http/UnauthorizedReason.cs",
+   "since": "93c5e8daf0",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "AgentOsNotSetUp (no automation authority)"
+  },
+  {
+   "repo": "automation-hub-config",
+   "path": "seeds/Actions/agent-os/trigger-agent-os-v1.0.0.json",
+   "since": "6d5be2b908",
+   "tier": "daily",
+   "pages": [
+    "l1-platforms",
+    "l2-ai",
+    "l3-agentos",
+    "glossary"
+   ],
+   "what": "trigger-agent-os: Automation Hub → AIS headless turn"
+  },
+  {
+   "repo": "automation-hub-config",
+   "path": "seeds/Actions/agent-os",
+   "kind": "dir",
+   "registry": true,
+   "since": "6d5be2b908",
+   "tier": "daily",
+   "pages": [
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "REGISTRY: agent-os actions (new versions)"
+  },
+  {
+   "repo": "automation-hub-config",
+   "path": "seeds/Automations",
+   "kind": "dir",
+   "registry": true,
+   "since": "6d5be2b908",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "REGISTRY: automation namespaces (recount trigger-agent-os users: 9 automations, 20 files)"
+  },
+  {
+   "repo": "automation-hub-config",
+   "path": "seeds/Actions",
+   "kind": "dir",
+   "registry": true,
+   "since": "6d5be2b908",
+   "tier": "weekly",
+   "pages": [
+    "glossary"
+   ],
+   "what": "REGISTRY: action namespaces (519)"
+  },
+  {
+   "repo": "automation-hub-config",
+   "path": "seeds/Actions/titan-lens/execute-saved-query-v1.0.0.json",
+   "since": "6d5be2b908",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai"
+   ],
+   "what": "Automation Hub → TitanLens saved-query action"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/content_loaders/tool_hub_client.py",
+   "since": "b60aa7fc57",
+   "tier": "daily",
+   "pages": [
+    "l2-ai",
+    "l3-agentos"
+   ],
+   "what": "agentos → ToolHub client (allowlist header, execute_tool)"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/content_loaders/toolhub_scope.py",
+   "since": "b60aa7fc57",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "ToolHub discovery scope from skill pins"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/orchestration/tool_hub_auth.py",
+   "since": "b60aa7fc57",
+   "tier": "daily",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "ToolHub auth modes forward/shadow/exchange"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/cell_runtime/harness/tool_policy.py",
+   "since": "b60aa7fc57",
+   "tier": "daily",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "harness-gated tools, hitl-tools for catalog tools"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/governance/tool_permission_map.baseline.yaml",
+   "since": "b60aa7fc57",
+   "tier": "daily",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "ToolHub namespace → GUM permission map"
+  },
+  {
+   "repo": "agentos",
+   "path": "agent-runtime/src/config/settings.py",
+   "since": "b60aa7fc57",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "tool_policy_mode default audit, action fabric default off"
+  },
+  {
+   "repo": "titan-lens",
+   "path": "src/lib/ai/actions/toolhub-adapter.ts",
+   "since": "ae59384b45",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "TitanLens toolhub action gateways"
+  },
+  {
+   "repo": "ium-identity-config",
+   "path": "config/dev/clients/titan-lens.yaml",
+   "since": "1bae6f744e",
+   "tier": "weekly",
+   "pages": [
+    "l2-ai",
+    "glossary"
+   ],
+   "what": "ToolHub scopes on TitanLens (dev only; watch go for prod)"
+  },
+  {
+   "repo": "ium-identity-config",
+   "path": "config/go/clients/ti-assist.yaml",
+   "since": "1bae6f744e",
+   "tier": "weekly",
+   "pages": [
+    "l3-agentos"
+   ],
+   "what": "TI_Assist_AgentOS_ToolHubExchange client"
   }
  ]
 }

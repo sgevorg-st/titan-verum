@@ -21,8 +21,32 @@ EDITABLE = {"text", "day", "done", "list", "notes", "refs", "source", "bucket"} 
 BUCKETS = ("work", "direction")
 
 
+def _worker_window():
+    """Name of the tmux tab we run in, if it isn't the hub tab (config/me.json "hub_tab"). Workers may not change todos.
+    Same rule as jobs/hooks/thread.sh."""
+    pane = os.environ.get("TMUX_PANE")
+    if not pane:
+        return None  # site server, launchd jobs, plain terminal
+    import shutil, subprocess, sys
+    tmux = shutil.which("tmux") or next((p for p in ("/opt/homebrew/bin/tmux", "/usr/local/bin/tmux") if os.path.exists(p)), None)
+    if not tmux:
+        return None
+    try:
+        win = subprocess.run([tmux, "display", "-p", "-t", pane, "#W"],
+                             capture_output=True, text=True, timeout=3).stdout.strip()
+        sys.path.insert(0, str(scan.ROOT / "jobs" / "lib"))
+        import me
+        hub = me.load().get("hub_tab") or "hub"
+    except Exception:
+        return None
+    return None if win in (hub, "") else win
+
+
 @contextmanager
 def _locked():
+    w = _worker_window()
+    if w:
+        raise SystemExit(f"Blocked: thread '{w}' can't change todos. Only the hub does, after the owner says so. Put it under 'For the hub' in your page.")
     FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(LOCK, "w") as lf:
         fcntl.flock(lf, fcntl.LOCK_EX)

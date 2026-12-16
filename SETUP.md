@@ -27,8 +27,11 @@ Copy `config/me.example.json` to `config/me.json`, then fill it one question at 
 - `timezone`, `tz_label`: detect with `readlink /etc/localtime`; confirm.
 - `site_port`: default 8765; check it's free with `lsof -iTCP:<port> -sTCP:LISTEN`; pick the next free one if not.
 - `hub_session_id`: leave empty for now (step 8).
+- `tmux_session`, `hub_tab`: defaults `st` and `hub`; keep them unless the owner already uses those names. The thread guards read `hub_tab`.
 
 `config/me.json` is gitignored: it stays on this Mac.
+
+Then turn on the commit guard (workers may commit only their task page): `git config core.hooksPath jobs/hooks/git`.
 
 ## 3 · What to watch: `config/watch.json` and `jobs/repos.txt`
 
@@ -67,7 +70,7 @@ Explain in one line each, then ask which to install (recommend all except email)
 | `slack-monitor` | weekdays 08:45, 18:30 | Slack brief by tier, asks of you first |
 | `slack-pulse` | weekdays hourly 10:05–21:05 | only things that can't wait |
 | `github-digest` | weekdays hourly 10:20–21:20 | your GitHub notifications, involved first |
-| `tech-map-daily`, `tech-map-weekly` | Wed + Fri, and Mon (full sweep) | keeps the brain current from code, about every 2 days |
+| `tech-map-weekly`, `tech-map-daily` | Mon, Wed, Fri 08:30 (full sweep); Tue, Thu 08:50 (hot paths) | keeps the brain current from code |
 | `email-monitor` | weekdays 08:50, 18:35 | inbox triage (only if they opted in) |
 
 - Install: `jobs/launchd/install.sh install <job>` (or `all` = site, morning-check, slack-monitor, slack-pulse; then name the others).
@@ -86,5 +89,5 @@ Explain in one line each, then ask which to install (recommend all except email)
 - **Briefs** arrive on their own (morning, evening, hourly pulses) on the site's Briefs page; asks of them come first.
 - **Do**: automations only *suggest* todos; they tick the ones that matter. Work in progress = a page under `desk/execution/`.
 - **Brain**: the ST maps (L0–L3, product F0–F2) refresh from code; changes show up in the morning brief.
-- **Threads**: `tmux new -s st -n hub`, then `claude` here is the hub; ask the hub to start a worker per task. `/scope` then `/build` for product work.
+- **Threads**: `tmux new -s <tmux_session> -n <hub_tab>` (values from `config/me.json`), then `claude` here is the hub; ask the hub to start a worker per task. `/scope` then `/build` for product work.
 - **Change anything** by asking the hub: channels, voices, schedules, new pages.
