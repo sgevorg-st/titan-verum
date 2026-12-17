@@ -613,7 +613,8 @@
   const currentId = () => decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("#")[0] || (docs["brain/tasks"] ? "brain/tasks" : (D.docs[0] || {}).id);
   const editingNow = () => { const a = document.activeElement; return a && (a.isContentEditable || (a.tagName === "INPUT" && a.type === "text" && a.value) ); };
   let shown = null; // id@mtime currently rendered
-  function route(keepScroll) {
+  function route(keepScroll) { renderMain(keepScroll); mainBar(); }
+  function renderMain(keepScroll) {
     const id = currentId();
     markActive();
     if (id === "todos") { document.title = "Do · titan-verum"; if (!(keepScroll && shown === "todos" && editingNow())) renderTodos(); $("conn").style.display = "none"; shown = "todos"; return; }
@@ -680,7 +681,7 @@
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("a.ref");
     if (!a) return;
-    const scope = a.closest("#doc, #peekdoc") || document, li = scope.querySelector(`li[data-src="${a.dataset.ref}"]`);
+    const scope = a.closest("#doc, .pdoc") || document, li = scope.querySelector(`li[data-src="${a.dataset.ref}"]`);
     if (!li) return;
     for (let p = li.closest("details"); p; p = p.parentElement.closest("details")) p.open = true;
     li.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -784,47 +785,78 @@
     });
   }
 
-  // ---------- side panel (Alt-click any page link; Cmd-click stays a new tab) ----------
-  let peekSig = null;
-  const peekTarget = () => localStorage.getItem("peek") || "";
-  function renderPeek(keepScroll) {
-    const box = $("peek"), t = peekTarget();
-    const [id, an] = t.split("#");
-    const d = id && docs[id];
-    if (!d) { box.hidden = true; peekSig = null; return; }
-    box.hidden = false;
-    const sig = id + "@" + d.mtime + ":" + d.size;
-    if (keepScroll && sig === peekSig) return;
-    const y = box.scrollTop;
-    $("peektitle").textContent = d.path;
-    $("peekopen").href = "#/" + t;
-    $("peekdoc").innerHTML = body(d); wireDiagrams($("peekdoc")); wireSources($("peekdoc")); wireRefs($("peekdoc")); wireLens($("peekdoc"), an);
-    peekSig = sig;
-    if (keepScroll) { box.scrollTop = y; return; }
-    const el = an && $("peekdoc").querySelector("#" + CSS.escape(an));
-    if (el) { el.scrollIntoView({ block: "center" }); el.closest("li,tr,p")?.classList.add("hit"); }
-    else box.scrollTop = 0;
+  // ---------- panes: the main page is pane 1; Alt-click a page link opens it as a pane to the right ----------
+  // At most 3 panes: a 4th replaces the third. Plain click navigates the pane it was clicked in; Cmd-click stays a new tab.
+  // Side panes are kept in localStorage ("panes": list of "id#anchor"), so they survive a reload.
+  const MAXP = 2;   // side panes beside the main page
+  let panes = [];
+  try { panes = JSON.parse(localStorage.getItem("panes") || "[]"); } catch (e) {}
+  if (!Array.isArray(panes)) panes = [];
+  if (!panes.length && localStorage.getItem("peek")) panes = [localStorage.getItem("peek")];   // the old single side panel
+  localStorage.removeItem("peek");
+  panes = panes.filter(t => typeof t === "string" && t).slice(0, MAXP);
+  const savePanes = () => localStorage.setItem("panes", JSON.stringify(panes));
+  const paneEl = () => {
+    const el = document.createElement("aside"); el.className = "pane";
+    el.innerHTML = '<div class="panebar"><span class="ptitle"></span><a class="popen" title="Make this the main page">↗</a><button class="px" title="Close (Esc closes the last pane)">×</button></div><article class="pdoc"></article>';
+    return el;
+  };
+  // re-renders only a pane whose page or file changed; keeps its scroll when only the file changed
+  function renderPane(i) {
+    const el = $("panes").children[i], t = panes[i], [id, an] = t.split("#"), d = docs[id];
+    const sig = t + "@" + (d ? d.mtime + ":" + d.size : "none");
+    if (el.dataset.sig === sig) return;
+    const same = el.dataset.t === t, y = el.scrollTop, doc = el.querySelector(".pdoc"), ti = el.querySelector(".ptitle");
+    ti.textContent = d ? d.title : id; ti.title = d ? d.path : "";
+    el.querySelector(".popen").href = "#/" + t;
+    doc.innerHTML = d ? `<div class="path">${esc(d.path)} · ${dl(d)}</div>${body(d)}` : `<h1>Not found</h1><p>${esc(id)}</p>`;
+    wireDiagrams(doc); wireSources(doc); wireRefs(doc); wireLens(doc, an);
+    el.dataset.sig = sig; el.dataset.t = t;
+    if (same) { el.scrollTop = y; return; }
+    const hit = an && doc.querySelector("#" + CSS.escape(an));
+    el.scrollTop = 0;
+    if (hit) { el.scrollTop = hit.getBoundingClientRect().top - el.getBoundingClientRect().top - el.clientHeight / 3; hit.closest("li,tr,p")?.classList.add("hit"); }
   }
-  function openPeek(target) { localStorage.setItem("peek", target); peekSig = null; renderPeek(false); }
-  function closePeek() { localStorage.removeItem("peek"); renderPeek(false); }
+  function renderPanes() {
+    const box = $("panes");
+    while (box.children.length > panes.length) box.lastElementChild.remove();
+    while (box.children.length < panes.length) box.append(paneEl());
+    panes.forEach((t, i) => renderPane(i));
+    document.body.dataset.panes = panes.length + 1;
+    document.body.classList.toggle("multi", panes.length > 0);
+    mainBar();
+  }
+  function mainBar() {
+    $("mainbar").hidden = !panes.length;
+    $("mtitle").textContent = document.title.replace(/ · titan-verum$/, "");
+  }
+  function openPane(target) {
+    if (panes.length < MAXP) panes.push(target); else panes[MAXP - 1] = target;
+    savePanes(); renderPanes();
+  }
+  function closePane(i) { panes.splice(i, 1); $("panes").children[i].remove(); savePanes(); renderPanes(); }
+  const paneIndex = el => { const p = el.closest(".pane"); return p ? [...$("panes").children].indexOf(p) : -1; };
   document.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a) return;
     const href = a.getAttribute("href") || a.getAttribute("xlink:href") || "";
-    if (!href.startsWith("#/")) return;
-    const target = decodeURIComponent(href.slice(2));
-    if (!docs[target.split("#")[0]]) return; // only real brain pages, not Do/Briefs/etc.
-    if (e.altKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openPeek(target); return; }
-    // plain click inside the panel: navigate the main page (default behavior)
+    if (!href.startsWith("#/") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const target = decodeURIComponent(href.slice(2)), i = paneIndex(a);
+    if (a.classList.contains("popen")) { e.preventDefault(); closePane(i); location.hash = href; return; }   // move the pane into the main page
+    if (!docs[target.split("#")[0]]) return;   // Do, Briefs, Map…: navigate the main page
+    if (e.altKey) { e.preventDefault(); openPane(target); return; }
+    if (i >= 0) { e.preventDefault(); panes[i] = target; savePanes(); renderPane(i); }   // navigate inside this pane
   }, true);
-  $("peekx").addEventListener("click", closePeek);
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("peek").hidden && !editingNow()) closePeek(); });
+  $("panes").addEventListener("click", e => { const x = e.target.closest(".px"); if (x) closePane(paneIndex(x)); });
+  // closing the main page: the next pane becomes the main page
+  $("mainx").addEventListener("click", () => { const t = panes[0]; closePane(0); location.hash = "#/" + t; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && panes.length && !editingNow()) closePane(panes.length - 1); });
 
   // ---------- live updates + drag-and-drop upload ----------
   function setLive(on) { const e = $("live"); if (e) { e.className = on ? "on" : ""; e.title = on ? "live: new files appear automatically" : "static snapshot or disconnected"; } }
   async function refresh() {
     try {
       D = await (await fetch("/api/data", { cache: "no-store" })).json();
-      index(); buildTree(); $("built").textContent = "updated " + D.built.slice(11); route(true); renderPeek(true);
+      index(); buildTree(); $("built").textContent = "updated " + D.built.slice(11); route(true); renderPanes();
     } catch (e) { setLive(false); }
   }
   if (LIVE) {
@@ -857,5 +889,5 @@
   buildTree();
   window.addEventListener("hashchange", () => route(false));
   route(false);
-  renderPeek(false);
+  renderPanes();
 })();

@@ -31,7 +31,7 @@ def gh(path, jq=None, raw=False):
 
 
 def key(e):
-    return e.get("q") or e.get("api") or f"{e['repo']}:{e['path']}"
+    return e.get("q") or e.get("api") or e.get("url") or f"{e['repo']}:{e['path']}"
 
 
 def redact(text):
@@ -87,8 +87,8 @@ def run(tier):
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     heads, changes, nxt, errors = {}, [], {}, []
     for e in w["watch"]:
-        if e["tier"] not in TIERS[tier]:
-            continue
+        if e["tier"] not in TIERS[tier] or e.get("kind") == "sheet":
+            continue  # sheet: a signed-in Google Sheet, no gh access; listed in --status only
         k = key(e)
         try:
             if e.get("kind") in ("search", "api"):

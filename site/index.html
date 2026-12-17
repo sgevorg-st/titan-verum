@@ -15,13 +15,11 @@
   <div class="built"><span id="live"></span><span id="built"></span></div>
 </aside>
 <main id="main">
+  <div class="panebar" id="mainbar" hidden><span class="ptitle" id="mtitle"></span><button id="mainx" title="Close: the next pane becomes the main page">×</button></div>
   <article id="doc"></article>
   <section id="conn"></section>
 </main>
-<aside id="peek" hidden>
-  <div class="peekbar"><span id="peektitle"></span><a id="peekopen" title="Open as page">↗</a><button id="peekx" title="Close (Esc)">×</button></div>
-  <article id="peekdoc"></article>
-</aside>
+<div id="panes"></div>
 <div id="drop"><div>Drop files to add them to desk/inbox/</div></div>
 
 <script src="vendor/marked.min.js"></script>

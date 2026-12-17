@@ -57,28 +57,28 @@ body {
 
 #main { flex: 1; min-width: 0; padding: 12px 24px 40px; max-width: 960px; }
 /* terminal-style: headings barely larger than text, markdown markers, almost no block gaps */
-:is(#doc,#peekdoc) h1 { font-size: 15px; line-height: 1.35; margin: 0 0 2px; }
-:is(#doc,#peekdoc) .path { color: var(--muted); font: 11px var(--mono); margin-bottom: 6px; }
-:is(#doc,#peekdoc) h2 { font-size: 13.5px; line-height: 1.35; margin: 16px 0 4px; padding-bottom: 1px; border-bottom: 1px solid var(--line); }
-:is(#doc,#peekdoc) h3 { font-size: 13px; line-height: 1.35; margin: 10px 0 2px; }
-:is(#doc,#peekdoc) h4 { font-size: 13px; margin: 6px 0 0; }
-:is(#doc,#peekdoc) p { margin: 0 0 6px; }
-:is(#doc,#peekdoc) :is(ul,ol) { margin: 0 0 6px; padding-left: 16px; }
-:is(#doc,#peekdoc) li { margin: 1px 0; }
-:is(#doc,#peekdoc) li > :is(ul,ol) { margin: 0; }
-:is(#doc,#peekdoc) li > p { margin: 0; }
-:is(#doc,#peekdoc) a { color: var(--accent); text-decoration-color: var(--accent-soft); text-underline-offset: 2px; }
-:is(#doc,#peekdoc) code { background: var(--code); padding: 0 3px; border-radius: 2px; font: 12px var(--mono); }
-:is(#doc,#peekdoc) pre { background: var(--code); padding: 4px 8px; border-radius: 3px; overflow-x: auto; line-height: 1.35; margin: 2px 0 6px; }
-:is(#doc,#peekdoc) pre code { background: none; padding: 0; font-size: 12px; }
-:is(#doc,#peekdoc) table { border-collapse: collapse; width: 100%; margin: 2px 0 6px; font-size: 12.5px; line-height: 1.4; display: block; overflow-x: auto; }
-:is(#doc,#peekdoc) :is(th,td) { border: 1px solid var(--line); padding: 2px 6px; text-align: left; vertical-align: top; }
-:is(#doc,#peekdoc) th { background: var(--panel); font-weight: 600; }
-:is(#doc,#peekdoc) tr:nth-child(even) td { background: color-mix(in srgb, var(--card) 70%, transparent); }
-:is(#doc,#peekdoc) blockquote { margin: 2px 0 6px; padding: 0 10px; border-left: 2px solid var(--accent); color: var(--muted); }
-:is(#doc,#peekdoc) .diagram { margin: 2px 0 6px; }
+:is(#doc,.pdoc) h1 { font-size: 15px; line-height: 1.35; margin: 0 0 2px; }
+:is(#doc,.pdoc) .path { color: var(--muted); font: 11px var(--mono); margin-bottom: 6px; }
+:is(#doc,.pdoc) h2 { font-size: 13.5px; line-height: 1.35; margin: 16px 0 4px; padding-bottom: 1px; border-bottom: 1px solid var(--line); }
+:is(#doc,.pdoc) h3 { font-size: 13px; line-height: 1.35; margin: 10px 0 2px; }
+:is(#doc,.pdoc) h4 { font-size: 13px; margin: 6px 0 0; }
+:is(#doc,.pdoc) p { margin: 0 0 6px; }
+:is(#doc,.pdoc) :is(ul,ol) { margin: 0 0 6px; padding-left: 16px; }
+:is(#doc,.pdoc) li { margin: 1px 0; }
+:is(#doc,.pdoc) li > :is(ul,ol) { margin: 0; }
+:is(#doc,.pdoc) li > p { margin: 0; }
+:is(#doc,.pdoc) a { color: var(--accent); text-decoration-color: var(--accent-soft); text-underline-offset: 2px; }
+:is(#doc,.pdoc) code { background: var(--code); padding: 0 3px; border-radius: 2px; font: 12px var(--mono); }
+:is(#doc,.pdoc) pre { background: var(--code); padding: 4px 8px; border-radius: 3px; overflow-x: auto; line-height: 1.35; margin: 2px 0 6px; }
+:is(#doc,.pdoc) pre code { background: none; padding: 0; font-size: 12px; }
+:is(#doc,.pdoc) table { border-collapse: collapse; width: 100%; margin: 2px 0 6px; font-size: 12.5px; line-height: 1.4; display: block; overflow-x: auto; }
+:is(#doc,.pdoc) :is(th,td) { border: 1px solid var(--line); padding: 2px 6px; text-align: left; vertical-align: top; }
+:is(#doc,.pdoc) th { background: var(--panel); font-weight: 600; }
+:is(#doc,.pdoc) tr:nth-child(even) td { background: color-mix(in srgb, var(--card) 70%, transparent); }
+:is(#doc,.pdoc) blockquote { margin: 2px 0 6px; padding: 0 10px; border-left: 2px solid var(--accent); color: var(--muted); }
+:is(#doc,.pdoc) .diagram { margin: 2px 0 6px; }
 /* diagrams keep the fonts their generators write (sans, mono for ids); app.js fitDiagramText still squeezes any label that overflows */
-:is(#doc,#peekdoc) hr { border: 0; border-top: 1px solid var(--line); }
+:is(#doc,.pdoc) hr { border: 0; border-top: 1px solid var(--line); }
 
 #conn { margin-top: 36px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--muted); }
 #conn a { color: var(--muted); text-decoration: none; }
@@ -158,7 +158,7 @@ a.chip:hover { border-color: var(--accent); }
 .acard summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 .acard pre { background: var(--code); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; font-size: 12px; max-height: 260px; }
 
-:is(#doc,#peekdoc) .filters { margin-bottom: 6px; gap: 4px; }
+:is(#doc,.pdoc) .filters { margin-bottom: 6px; gap: 4px; }
 .buckets { display: flex; gap: 4px; margin: 0 0 6px; }
 .buckets button { border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); padding: 2px 10px 3px; font: inherit; font-weight: 600; cursor: pointer; }
 .buckets button.on { color: var(--accent); border-bottom-color: var(--accent); }
@@ -182,8 +182,8 @@ body:has(.buckets) #main { max-width: 1280px; padding-top: 24px; }
 .dtoday .tbox { margin-top: 2px; }
 .dtoday .titem { padding: 1px 8px; margin-bottom: 1px; font-size: 13px; background: transparent; border-color: transparent; }
 .dtoday .titem .tchips { display: none; }
-:is(#doc,#peekdoc) .tsec h2 { font-size: 11.5px; margin: 8px 0 3px; padding: 0; border: 0; }
-:is(#doc,#peekdoc) .tsec:first-child h2 { margin-top: 2px; }
+:is(#doc,.pdoc) .tsec h2 { font-size: 11.5px; margin: 8px 0 3px; padding: 0; border: 0; }
+:is(#doc,.pdoc) .tsec:first-child h2 { margin-top: 2px; }
 .dtoday .titem input[type=date], .dtoday .titem .bk, .dtoday .titem .x { display: none; }
 .dtoday .titem .tlist { margin-left: auto; }
 
@@ -422,19 +422,19 @@ details.brief .bh { flex: none; font: 12.5px ui-monospace, Menlo, monospace; col
 .diagram a { cursor: pointer; }
 .diagram a:hover rect { stroke: #2f5fb3; stroke-width: 2; }
 
-/* side panel: Alt-click a page link to open it beside the current page */
-#peek { width: 440px; flex: none; height: 100vh; position: sticky; top: 0; overflow-y: auto;
+/* panes: the main page is pane 1; Alt-click a page link opens it as a pane to the right (at most 3, equal widths) */
+#panes { display: contents; }   /* panes sit in the body's row next to #main */
+.pane { flex: 1 1 0; min-width: 0; height: 100vh; position: sticky; top: 0; overflow-y: auto; overflow-x: hidden;
   border-left: 1px solid var(--line); background: var(--bg); }
-#peek[hidden] { display: none; }
-.peekbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px;
-  padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 12.5px; }
-#peektitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
-#peekopen { color: var(--accent); text-decoration: none; cursor: pointer; }
-#peekx { border: 0; background: none; font-size: 18px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 2px; }
-#peekx:hover, #peekopen:hover { color: var(--ink); }
-#peekdoc { padding: 16px 20px 60px; font-size: 14px; }
-#peekdoc h1 { font-size: 20px; }
-#peekdoc .diagram svg { max-width: 100%; }
+.panebar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px;
+  padding: 4px 8px 4px 14px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.panebar[hidden] { display: none; }
+.panebar .ptitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ink); }
+.panebar .popen { color: var(--accent); text-decoration: none; cursor: pointer; }
+.panebar button { border: 0; background: none; font-size: 17px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 4px; border-radius: 3px; }
+.panebar button:hover, .panebar .popen:hover { color: var(--ink); background: #e2ded3; }
+.pdoc { padding: 10px 16px 60px; }
+.pdoc .diagram svg { max-width: 100%; }
 
 /* diagram arrows: wide transparent hit line; highlight the real arrow on hover */
 .diagram svg .hitln { stroke: transparent; stroke-width: 12; fill: none; marker-end: none; cursor: help; pointer-events: stroke; }
@@ -503,15 +503,15 @@ html:root {
 }
 body { line-height: 1.55; }
 #main { max-width: 1040px; padding: 22px 44px 60px; }
-:is(#doc,#peekdoc) > :is(p, ul, ol, blockquote, h1, h2, h3, h4) { max-width: 78ch; }
-:is(#doc,#peekdoc) h1 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 700; }
-:is(#doc,#peekdoc) > h2 { font-size: 17px; font-weight: 650; margin: 22px 0 6px; padding-bottom: 3px; }
-:is(#doc,#peekdoc) > h3 { font-size: 15.5px; font-weight: 650; margin: 14px 0 3px; }
-:is(#doc,#peekdoc) p { margin: 0 0 8px; }
-:is(#doc,#peekdoc) :is(ul,ol) { margin: 0 0 8px; padding-left: 20px; }
-:is(#doc,#peekdoc) li { margin: 2px 0; }
-:is(#doc,#peekdoc) table { font-size: 13.5px; }
-:is(#doc,#peekdoc) :is(th,td) { padding: 3px 8px; }
+:is(#doc,.pdoc) > :is(p, ul, ol, blockquote, h1, h2, h3, h4) { max-width: 78ch; }
+:is(#doc,.pdoc) h1 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 700; }
+:is(#doc,.pdoc) > h2 { font-size: 17px; font-weight: 650; margin: 22px 0 6px; padding-bottom: 3px; }
+:is(#doc,.pdoc) > h3 { font-size: 15.5px; font-weight: 650; margin: 14px 0 3px; }
+:is(#doc,.pdoc) p { margin: 0 0 8px; }
+:is(#doc,.pdoc) :is(ul,ol) { margin: 0 0 8px; padding-left: 20px; }
+:is(#doc,.pdoc) li { margin: 2px 0; }
+:is(#doc,.pdoc) table { font-size: 13.5px; }
+:is(#doc,.pdoc) :is(th,td) { padding: 3px 8px; }
 /* sidebar: clearly darker panel, folders bold, files in ink, labels readable */
 #side { font-size: 13px; padding: 12px 8px; }
 #tree summary { color: var(--ink); font-weight: 600; padding: 2px 6px; }
@@ -530,3 +530,13 @@ a.ref { cursor: pointer; color: var(--accent); text-decoration: none; font-size:
 a.ref:hover { text-decoration: underline; }
 li.flash { animation: srcflash 1.6s ease-out; }
 @keyframes srcflash { from { background: var(--accent-soft); } to { background: transparent; } }
+
+/* 2-3 panes (last, so it wins over the Do/map page widths): share the width equally; tighter padding,
+   narrower sidebar, long words wrap instead of scrolling sideways */
+/* #main's side padding moves inside (onto #doc and #conn), so it takes the same flex share as each pane */
+body.multi #main { flex: 1 1 0; max-width: none; padding: 0 0 60px; overflow-x: clip; }   /* clip, not hidden: hidden would break the sticky bar */
+body.multi :is(#doc,#conn) { margin-left: 16px; margin-right: 16px; }
+body.multi #mainbar { margin: 0 0 10px; }
+body.multi :is(#doc,.pdoc) { overflow-wrap: break-word; }
+body[data-panes="2"] #side { width: 188px; }
+body[data-panes="3"] #side { width: 168px; }

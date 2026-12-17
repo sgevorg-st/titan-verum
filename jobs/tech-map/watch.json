@@ -371,7 +371,8 @@
    "tier": "hot",
    "pages": [
     "l1-platforms",
-    "l2-ai"
+    "l2-ai",
+    "l1-environments"
    ],
    "what": "agentos stamps + API gateway"
   },
@@ -408,7 +409,8 @@
     "l0-landscape",
     "l1-platforms",
     "glossary",
-    "st-product/f0-experiences"
+    "st-product/f0-experiences",
+    "l1-environments"
    ],
    "what": "TitanLens stamps, orgs, Traefik"
   },
@@ -1747,6 +1749,283 @@
     "l3-agentos"
    ],
    "what": "utility skills: dependency closure only (doc)"
+  },
+  {
+   "kind": "sheet",
+   "url": "https://docs.google.com/spreadsheets/d/1FKKdyaSMrVj-FSO3VBD0O5Tj1B-XbuN8WxWN6OPyklo/edit?gid=0#gid=0",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "SHEET: ServiceTitan Internal Release Schedule (Main Schedule, Cohort-Swimlane Mapping). Needs a signed-in browser; check.py skips it, read by hand"
+  },
+  {
+   "repo": "k8s-dev",
+   "path": "servicetitan-int",
+   "kind": "dir",
+   "registry": true,
+   "since": "c48ba09bee",
+   "tier": "daily",
+   "pages": [
+    "l1-environments",
+    "glossary"
+   ],
+   "what": "REGISTRY: int deployments, one per release branch (a new one = a new release cut)"
+  },
+  {
+   "repo": "k8s-dev",
+   "path": "servicetitan-int/int-85cairo/router/base-config.yaml",
+   "since": "c48ba09bee",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "int router: DB server → lane (default = master, rc = release branch)"
+  },
+  {
+   "repo": "k8s-dev",
+   "path": "servicetitan-int/int-85cairo/router/web.yaml",
+   "since": "c48ba09bee",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "int hosts; AIS of the qa ring"
+  },
+  {
+   "repo": "k8s-dev",
+   "path": "servicetitan-int/int-85cairo/servicetitan/swimlanes/automation/image-repositories.yaml",
+   "since": "c48ba09bee",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "int lanes: master image vs release-branch image"
+  },
+  {
+   "repo": "k8s-dev-srv-v2",
+   "path": "templates/int/template.ps1",
+   "since": "7cc603930a",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "how an int deployment is generated from a release branch"
+  },
+  {
+   "repo": "k8s-dev-srv-v2",
+   "path": "apps/admin-portal/int-85cairo/tenants.yaml",
+   "since": "7cc603930a",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "tenants app of an int: host, image, restore-from sources"
+  },
+  {
+   "repo": "k8s-dev-srv-v2",
+   "path": "apps/admin-portal/int-85cairo/base-config-admin.yaml",
+   "since": "7cc603930a",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "tenants app of an int: monolith API and login it drives"
+  },
+  {
+   "repo": "k8s-dev-qa-v2",
+   "path": "qa-env/README.MD",
+   "since": "b20d58d464",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments",
+    "glossary"
+   ],
+   "what": "QA envs are created by Sistr commands"
+  },
+  {
+   "repo": "k8s-stage",
+   "path": "servicetitan-router/stage-wus2/base-config.yaml",
+   "since": "fdf9876f0f",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "stage router: DB server → lane"
+  },
+  {
+   "repo": "k8s-stage",
+   "path": "servicetitan/swimlanes/stage",
+   "kind": "dir",
+   "registry": true,
+   "since": "fdf9876f0f",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "REGISTRY: stage lanes (default, pilot, minor1-3, hotfix)"
+  },
+  {
+   "repo": "k8s-stage",
+   "path": "servicetitan/swimlanes/stage/automation/image-repositories.yaml",
+   "since": "fdf9876f0f",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "stage lane image repos"
+  },
+  {
+   "repo": "k8s-stage",
+   "path": "apps/admin-portal/stage/tenants.yaml",
+   "since": "fdf9876f0f",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "stage tenants app: restore-from sources"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2",
+   "kind": "dir",
+   "registry": true,
+   "since": "95753e0fb2",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments",
+    "glossary"
+   ],
+   "what": "REGISTRY: monolith instances in prod (go, next, integration, practice)"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/servicetitan/go/swimlanes",
+   "kind": "dir",
+   "registry": true,
+   "since": "95753e0fb2",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments",
+    "glossary"
+   ],
+   "what": "REGISTRY: prod lanes and their -pilots twins"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/servicetitan/automation/image-repositories.yaml",
+   "since": "95753e0fb2",
+   "tier": "daily",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "per-cohort image repos; pilots repo = the release branch in rollout"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/servicetitan-next-v2/servicetitan/swimlanes/automation/image-repositories.yaml",
+   "since": "95753e0fb2",
+   "tier": "daily",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "Next/Integration image: release branch from Cohort 0, master after pool switch"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": ".github/workflows",
+   "kind": "dir",
+   "registry": true,
+   "since": "95753e0fb2",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "REGISTRY: release-step workflows (next-integ, new/old pool, pilots, haproxy, cohort-release)"
+  },
+  {
+   "repo": "k8s-prod-v2",
+   "path": "prod-wus2/apps/admin-portal",
+   "kind": "dir",
+   "registry": true,
+   "since": "95753e0fb2",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "REGISTRY: tenants apps per prod instance"
+  },
+  {
+   "repo": "ium-identity-config",
+   "path": "config",
+   "kind": "dir",
+   "registry": true,
+   "since": "99d8518efa",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "REGISTRY: identity rings (dev, stage, integration, next, practice, go)"
+  },
+  {
+   "repo": "assist-interaction-shared-iac",
+   "path": ".iac/environments.yaml",
+   "since": "cdaef75a56",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "AIS rings: qa, stage, next, prod"
+  },
+  {
+   "repo": "assist-interaction-service",
+   "path": "src/Host.Web/appsettings.QA.json",
+   "since": "f3f8ebedd2",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "AIS qa: which int and QA logins it trusts"
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".iac/tf/stamp.tf",
+   "since": "5a4d87deab",
+   "tier": "daily",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "TitanLens login trust per ring (qa/sandbox: int logins, default 76-3tadpole)"
+  },
+  {
+   "repo": "titan-lens",
+   "path": ".github/workflows/release.yaml",
+   "since": "5a4d87deab",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "TitanLens release: qa → stage lanes → prod lanes"
+  },
+  {
+   "repo": "agentos",
+   "path": ".github/workflows/deploy.yaml",
+   "since": "0157b05b7f",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "agentos deploys: next and prod gate"
+  },
+  {
+   "repo": "admin",
+   "path": "apps/TenantManagement/src/TenantManagement/Controllers/TenantActionController.cs",
+   "since": "5a03e8c292",
+   "tier": "weekly",
+   "pages": [
+    "l1-environments"
+   ],
+   "what": "tenants app actions (create/attach, clone, move, reset)"
   }
  ]
 }
