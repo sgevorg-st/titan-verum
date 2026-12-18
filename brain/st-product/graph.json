@@ -5,7 +5,7 @@
 "assist-interaction-service": "f3f8ebe",
 "assistants-registry": "42f827a",
 "ti-assist-fe": "bb6b551",
-"titan-lens": "ae59384"
+"titan-lens": "d5cc9e6"
 },
 "counts": {
 "plugin": 53,
@@ -10654,8 +10654,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src"
+"label": "titan-lens@d5cc9e6 src",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src"
 }
 ],
 "status": "live",
@@ -12033,8 +12033,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 packages/agent-runtime",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/packages/agent-runtime"
+"label": "titan-lens@d5cc9e6 packages/agent-runtime",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/packages/agent-runtime"
 }
 ],
 "status": "live",
@@ -12059,8 +12059,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 packages/companion",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/packages/companion"
+"label": "titan-lens@d5cc9e6 packages/companion",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/packages/companion"
 }
 ],
 "status": "live",
@@ -12085,8 +12085,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 packages/embed-core",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/packages/embed-core"
+"label": "titan-lens@d5cc9e6 packages/embed-core",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/packages/embed-core"
 }
 ],
 "status": "live",
@@ -12111,8 +12111,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 packages/embed-react",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/packages/embed-react"
+"label": "titan-lens@d5cc9e6 packages/embed-react",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/packages/embed-react"
 }
 ],
 "status": "live",
@@ -12137,8 +12137,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 packages/embed-sdk",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/packages/embed-sdk"
+"label": "titan-lens@d5cc9e6 packages/embed-sdk",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/packages/embed-sdk"
 }
 ],
 "status": "live",
@@ -12163,8 +12163,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 packages/intent-engine",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/packages/intent-engine"
+"label": "titan-lens@d5cc9e6 packages/intent-engine",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/packages/intent-engine"
 }
 ],
 "status": "live",
@@ -12189,8 +12189,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 packages/nl-query",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/packages/nl-query"
+"label": "titan-lens@d5cc9e6 packages/nl-query",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/packages/nl-query"
 }
 ],
 "status": "live",
@@ -12215,8 +12215,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/app/(app)",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/app/(app)"
+"label": "titan-lens@d5cc9e6 src/app/(app)",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/app/(app)"
 }
 ],
 "status": "live",
@@ -12241,8 +12241,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/app/(platform)",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/app/(platform)"
+"label": "titan-lens@d5cc9e6 src/app/(platform)",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/app/(platform)"
 }
 ],
 "status": "live",
@@ -12267,8 +12267,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/app/api/mcp",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/app/api/mcp"
+"label": "titan-lens@d5cc9e6 src/app/api/mcp",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/app/api/mcp"
 }
 ],
 "status": "live",
@@ -12293,8 +12293,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/app/error",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/app/error"
+"label": "titan-lens@d5cc9e6 src/app/error",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/app/error"
 }
 ],
 "status": "live",
@@ -12319,8 +12319,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/app/forgot-password",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/app/forgot-password"
+"label": "titan-lens@d5cc9e6 src/app/forgot-password",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/app/forgot-password"
 }
 ],
 "status": "live",
@@ -12345,8 +12345,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/app/login",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/app/login"
+"label": "titan-lens@d5cc9e6 src/app/login",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/app/login"
 }
 ],
 "status": "live",
@@ -12371,8 +12371,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/app/print",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/app/print"
+"label": "titan-lens@d5cc9e6 src/app/print",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/app/print"
 }
 ],
 "status": "live",
@@ -12397,8 +12397,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/app/signin-oidc",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/app/signin-oidc"
+"label": "titan-lens@d5cc9e6 src/app/signin-oidc",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/app/signin-oidc"
 }
 ],
 "status": "live",
@@ -12423,8 +12423,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/components",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/components"
+"label": "titan-lens@d5cc9e6 src/components",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/components"
 }
 ],
 "status": "live",
@@ -12449,8 +12449,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/hooks",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/hooks"
+"label": "titan-lens@d5cc9e6 src/hooks",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/hooks"
 }
 ],
 "status": "live",
@@ -12475,8 +12475,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/actions",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/actions"
+"label": "titan-lens@d5cc9e6 src/lib/actions",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/actions"
 }
 ],
 "status": "live",
@@ -12501,8 +12501,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai"
+"label": "titan-lens@d5cc9e6 src/lib/ai",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai"
 }
 ],
 "status": "live",
@@ -12527,8 +12527,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/alerts",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/alerts"
+"label": "titan-lens@d5cc9e6 src/lib/alerts",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/alerts"
 }
 ],
 "status": "live",
@@ -12553,8 +12553,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/analytics",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/analytics"
+"label": "titan-lens@d5cc9e6 src/lib/analytics",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/analytics"
 }
 ],
 "status": "live",
@@ -12579,8 +12579,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/api",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/api"
+"label": "titan-lens@d5cc9e6 src/lib/api",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/api"
 }
 ],
 "status": "live",
@@ -12605,8 +12605,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/artifacts",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/artifacts"
+"label": "titan-lens@d5cc9e6 src/lib/artifacts",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/artifacts"
 }
 ],
 "status": "live",
@@ -12631,8 +12631,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/atlas",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/atlas"
+"label": "titan-lens@d5cc9e6 src/lib/atlas",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/atlas"
 }
 ],
 "status": "live",
@@ -12657,8 +12657,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/audit",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/audit"
+"label": "titan-lens@d5cc9e6 src/lib/audit",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/audit"
 }
 ],
 "status": "live",
@@ -12683,8 +12683,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/auth",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/auth"
+"label": "titan-lens@d5cc9e6 src/lib/auth",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/auth"
 }
 ],
 "status": "live",
@@ -12709,8 +12709,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/bus",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/bus"
+"label": "titan-lens@d5cc9e6 src/lib/bus",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/bus"
 }
 ],
 "status": "live",
@@ -12735,8 +12735,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/cache",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/cache"
+"label": "titan-lens@d5cc9e6 src/lib/cache",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/cache"
 }
 ],
 "status": "live",
@@ -12761,8 +12761,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/chat",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/chat"
+"label": "titan-lens@d5cc9e6 src/lib/chat",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/chat"
 }
 ],
 "status": "live",
@@ -12787,8 +12787,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/companion",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/companion"
+"label": "titan-lens@d5cc9e6 src/lib/companion",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/companion"
 }
 ],
 "status": "live",
@@ -12813,8 +12813,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/company-facts",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/company-facts"
+"label": "titan-lens@d5cc9e6 src/lib/company-facts",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/company-facts"
 }
 ],
 "status": "live",
@@ -12839,8 +12839,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/config",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/config"
+"label": "titan-lens@d5cc9e6 src/lib/config",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/config"
 }
 ],
 "status": "live",
@@ -12865,8 +12865,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/constants",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/constants"
+"label": "titan-lens@d5cc9e6 src/lib/constants",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/constants"
 }
 ],
 "status": "live",
@@ -12891,8 +12891,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/context",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/context"
+"label": "titan-lens@d5cc9e6 src/lib/context",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/context"
 }
 ],
 "status": "live",
@@ -12917,8 +12917,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/context-service",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/context-service"
+"label": "titan-lens@d5cc9e6 src/lib/context-service",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/context-service"
 }
 ],
 "status": "live",
@@ -12943,8 +12943,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/costs",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/costs"
+"label": "titan-lens@d5cc9e6 src/lib/costs",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/costs"
 }
 ],
 "status": "live",
@@ -12969,8 +12969,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/dashboard",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/dashboard"
+"label": "titan-lens@d5cc9e6 src/lib/dashboard",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/dashboard"
 }
 ],
 "status": "live",
@@ -12989,14 +12989,14 @@
 "id": "tlmod:src/lib/dashboards",
 "kind": "TitanLens module",
 "name": "dashboards",
-"note": "43 source files (top level)",
+"note": "44 source files (top level)",
 "parents": [
 "tlarea:bi"
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/dashboards",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/dashboards"
+"label": "titan-lens@d5cc9e6 src/lib/dashboards",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/dashboards"
 }
 ],
 "status": "live",
@@ -13021,8 +13021,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/datasources",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/datasources"
+"label": "titan-lens@d5cc9e6 src/lib/datasources",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/datasources"
 }
 ],
 "status": "live",
@@ -13047,8 +13047,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/dates",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/dates"
+"label": "titan-lens@d5cc9e6 src/lib/dates",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/dates"
 }
 ],
 "status": "live",
@@ -13073,8 +13073,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/db",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/db"
+"label": "titan-lens@d5cc9e6 src/lib/db",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/db"
 }
 ],
 "status": "live",
@@ -13099,8 +13099,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/dbt-export",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/dbt-export"
+"label": "titan-lens@d5cc9e6 src/lib/dbt-export",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/dbt-export"
 }
 ],
 "status": "live",
@@ -13125,8 +13125,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/delegated-auth",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/delegated-auth"
+"label": "titan-lens@d5cc9e6 src/lib/delegated-auth",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/delegated-auth"
 }
 ],
 "status": "live",
@@ -13151,8 +13151,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/delivery",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/delivery"
+"label": "titan-lens@d5cc9e6 src/lib/delivery",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/delivery"
 }
 ],
 "status": "live",
@@ -13177,8 +13177,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/dpdm",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/dpdm"
+"label": "titan-lens@d5cc9e6 src/lib/dpdm",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/dpdm"
 }
 ],
 "status": "live",
@@ -13203,8 +13203,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/email",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/email"
+"label": "titan-lens@d5cc9e6 src/lib/email",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/email"
 }
 ],
 "status": "live",
@@ -13223,14 +13223,14 @@
 "id": "tlmod:src/lib/embed",
 "kind": "TitanLens module",
 "name": "embed",
-"note": "90 source files (top level)",
+"note": "95 source files (top level)",
 "parents": [
 "tlarea:embed"
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/embed",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/embed"
+"label": "titan-lens@d5cc9e6 src/lib/embed",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/embed"
 }
 ],
 "status": "live",
@@ -13255,8 +13255,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/enrichments",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/enrichments"
+"label": "titan-lens@d5cc9e6 src/lib/enrichments",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/enrichments"
 }
 ],
 "status": "live",
@@ -13281,8 +13281,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/entities",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/entities"
+"label": "titan-lens@d5cc9e6 src/lib/entities",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/entities"
 }
 ],
 "status": "live",
@@ -13307,8 +13307,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/errors",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/errors"
+"label": "titan-lens@d5cc9e6 src/lib/errors",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/errors"
 }
 ],
 "status": "live",
@@ -13333,8 +13333,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/evals",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/evals"
+"label": "titan-lens@d5cc9e6 src/lib/evals",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/evals"
 }
 ],
 "status": "live",
@@ -13359,8 +13359,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/explore",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/explore"
+"label": "titan-lens@d5cc9e6 src/lib/explore",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/explore"
 }
 ],
 "status": "live",
@@ -13385,8 +13385,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/export",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/export"
+"label": "titan-lens@d5cc9e6 src/lib/export",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/export"
 }
 ],
 "status": "live",
@@ -13411,8 +13411,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/flows",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/flows"
+"label": "titan-lens@d5cc9e6 src/lib/flows",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/flows"
 }
 ],
 "status": "live",
@@ -13431,14 +13431,14 @@
 "id": "tlmod:src/lib/format",
 "kind": "TitanLens module",
 "name": "format",
-"note": "7 source files (top level)",
+"note": "8 source files (top level)",
 "parents": [
 "tlarea:core"
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/format",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/format"
+"label": "titan-lens@d5cc9e6 src/lib/format",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/format"
 }
 ],
 "status": "live",
@@ -13448,7 +13448,7 @@
 "label": "L3 TitanLens"
 }
 ],
-"what": "How a link should be opened when clicked.",
+"what": "One figure with no declared format — a scenario's projected value, an insight's value and baseline, a goal's current value — printed at its own precision: a whole number grouped (…",
 "who": []
 },
 "tlmod:src/lib/freshness": {
@@ -13463,8 +13463,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/freshness",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/freshness"
+"label": "titan-lens@d5cc9e6 src/lib/freshness",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/freshness"
 }
 ],
 "status": "live",
@@ -13483,14 +13483,14 @@
 "id": "tlmod:src/lib/goals",
 "kind": "TitanLens module",
 "name": "goals",
-"note": "4 source files (top level)",
+"note": "5 source files (top level)",
 "parents": [
 "tlarea:ai"
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/goals",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/goals"
+"label": "titan-lens@d5cc9e6 src/lib/goals",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/goals"
 }
 ],
 "status": "live",
@@ -13515,8 +13515,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/golden-eval",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/golden-eval"
+"label": "titan-lens@d5cc9e6 src/lib/golden-eval",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/golden-eval"
 }
 ],
 "status": "live",
@@ -13541,8 +13541,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/governance",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/governance"
+"label": "titan-lens@d5cc9e6 src/lib/governance",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/governance"
 }
 ],
 "status": "live",
@@ -13567,8 +13567,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/groupings",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/groupings"
+"label": "titan-lens@d5cc9e6 src/lib/groupings",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/groupings"
 }
 ],
 "status": "live",
@@ -13593,8 +13593,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/help",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/help"
+"label": "titan-lens@d5cc9e6 src/lib/help",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/help"
 }
 ],
 "status": "live",
@@ -13619,8 +13619,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/home",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/home"
+"label": "titan-lens@d5cc9e6 src/lib/home",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/home"
 }
 ],
 "status": "live",
@@ -13645,8 +13645,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/http",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/http"
+"label": "titan-lens@d5cc9e6 src/lib/http",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/http"
 }
 ],
 "status": "live",
@@ -13671,8 +13671,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/i18n",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/i18n"
+"label": "titan-lens@d5cc9e6 src/lib/i18n",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/i18n"
 }
 ],
 "status": "live",
@@ -13697,8 +13697,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/idp-mapping",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/idp-mapping"
+"label": "titan-lens@d5cc9e6 src/lib/idp-mapping",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/idp-mapping"
 }
 ],
 "status": "live",
@@ -13723,8 +13723,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/insights",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/insights"
+"label": "titan-lens@d5cc9e6 src/lib/insights",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/insights"
 }
 ],
 "status": "live",
@@ -13749,8 +13749,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/intent-adapters",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/intent-adapters"
+"label": "titan-lens@d5cc9e6 src/lib/intent-adapters",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/intent-adapters"
 }
 ],
 "status": "live",
@@ -13775,8 +13775,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/mailbox",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/mailbox"
+"label": "titan-lens@d5cc9e6 src/lib/mailbox",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/mailbox"
 }
 ],
 "status": "live",
@@ -13801,8 +13801,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/maps",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/maps"
+"label": "titan-lens@d5cc9e6 src/lib/maps",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/maps"
 }
 ],
 "status": "live",
@@ -13827,8 +13827,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/mcp",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/mcp"
+"label": "titan-lens@d5cc9e6 src/lib/mcp",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/mcp"
 }
 ],
 "status": "live",
@@ -13853,8 +13853,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/mcp-server",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/mcp-server"
+"label": "titan-lens@d5cc9e6 src/lib/mcp-server",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/mcp-server"
 }
 ],
 "status": "live",
@@ -13879,8 +13879,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/memory",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/memory"
+"label": "titan-lens@d5cc9e6 src/lib/memory",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/memory"
 }
 ],
 "status": "live",
@@ -13905,8 +13905,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/metrics",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/metrics"
+"label": "titan-lens@d5cc9e6 src/lib/metrics",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/metrics"
 }
 ],
 "status": "live",
@@ -13931,8 +13931,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/metrics-api",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/metrics-api"
+"label": "titan-lens@d5cc9e6 src/lib/metrics-api",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/metrics-api"
 }
 ],
 "status": "live",
@@ -13957,8 +13957,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/mobile",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/mobile"
+"label": "titan-lens@d5cc9e6 src/lib/mobile",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/mobile"
 }
 ],
 "status": "live",
@@ -13983,8 +13983,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/modeling",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/modeling"
+"label": "titan-lens@d5cc9e6 src/lib/modeling",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/modeling"
 }
 ],
 "status": "live",
@@ -14003,14 +14003,14 @@
 "id": "tlmod:src/lib/monitors",
 "kind": "TitanLens module",
 "name": "monitors",
-"note": "32 source files (top level)",
+"note": "33 source files (top level)",
 "parents": [
 "tlarea:delivery"
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/monitors",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/monitors"
+"label": "titan-lens@d5cc9e6 src/lib/monitors",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/monitors"
 }
 ],
 "status": "live",
@@ -14035,8 +14035,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/nav",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/nav"
+"label": "titan-lens@d5cc9e6 src/lib/nav",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/nav"
 }
 ],
 "status": "live",
@@ -14061,8 +14061,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/nl-query-adapters",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/nl-query-adapters"
+"label": "titan-lens@d5cc9e6 src/lib/nl-query-adapters",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/nl-query-adapters"
 }
 ],
 "status": "live",
@@ -14087,8 +14087,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/notebooks",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/notebooks"
+"label": "titan-lens@d5cc9e6 src/lib/notebooks",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/notebooks"
 }
 ],
 "status": "live",
@@ -14113,8 +14113,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/notifications",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/notifications"
+"label": "titan-lens@d5cc9e6 src/lib/notifications",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/notifications"
 }
 ],
 "status": "live",
@@ -14139,8 +14139,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/number-reports",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/number-reports"
+"label": "titan-lens@d5cc9e6 src/lib/number-reports",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/number-reports"
 }
 ],
 "status": "live",
@@ -14165,8 +14165,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/offline",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/offline"
+"label": "titan-lens@d5cc9e6 src/lib/offline",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/offline"
 }
 ],
 "status": "live",
@@ -14191,8 +14191,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/org-nodes",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/org-nodes"
+"label": "titan-lens@d5cc9e6 src/lib/org-nodes",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/org-nodes"
 }
 ],
 "status": "live",
@@ -14217,8 +14217,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/parameters",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/parameters"
+"label": "titan-lens@d5cc9e6 src/lib/parameters",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/parameters"
 }
 ],
 "status": "live",
@@ -14243,8 +14243,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/personalization",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/personalization"
+"label": "titan-lens@d5cc9e6 src/lib/personalization",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/personalization"
 }
 ],
 "status": "live",
@@ -14269,8 +14269,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/platform",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/platform"
+"label": "titan-lens@d5cc9e6 src/lib/platform",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/platform"
 }
 ],
 "status": "live",
@@ -14295,8 +14295,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/prewarm",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/prewarm"
+"label": "titan-lens@d5cc9e6 src/lib/prewarm",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/prewarm"
 }
 ],
 "status": "live",
@@ -14321,8 +14321,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/promotion",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/promotion"
+"label": "titan-lens@d5cc9e6 src/lib/promotion",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/promotion"
 }
 ],
 "status": "live",
@@ -14347,8 +14347,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/publish",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/publish"
+"label": "titan-lens@d5cc9e6 src/lib/publish",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/publish"
 }
 ],
 "status": "live",
@@ -14373,8 +14373,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/query",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/query"
+"label": "titan-lens@d5cc9e6 src/lib/query",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/query"
 }
 ],
 "status": "live",
@@ -14399,8 +14399,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/report-books",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/report-books"
+"label": "titan-lens@d5cc9e6 src/lib/report-books",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/report-books"
 }
 ],
 "status": "live",
@@ -14425,8 +14425,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/reports",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/reports"
+"label": "titan-lens@d5cc9e6 src/lib/reports",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/reports"
 }
 ],
 "status": "live",
@@ -14451,8 +14451,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/saved-queries",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/saved-queries"
+"label": "titan-lens@d5cc9e6 src/lib/saved-queries",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/saved-queries"
 }
 ],
 "status": "live",
@@ -14477,8 +14477,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/saved-query-api",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/saved-query-api"
+"label": "titan-lens@d5cc9e6 src/lib/saved-query-api",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/saved-query-api"
 }
 ],
 "status": "live",
@@ -14503,8 +14503,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/scenarios",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/scenarios"
+"label": "titan-lens@d5cc9e6 src/lib/scenarios",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/scenarios"
 }
 ],
 "status": "live",
@@ -14529,8 +14529,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/schedules",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/schedules"
+"label": "titan-lens@d5cc9e6 src/lib/schedules",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/schedules"
 }
 ],
 "status": "live",
@@ -14555,8 +14555,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/search",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/search"
+"label": "titan-lens@d5cc9e6 src/lib/search",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/search"
 }
 ],
 "status": "live",
@@ -14581,8 +14581,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/secrets",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/secrets"
+"label": "titan-lens@d5cc9e6 src/lib/secrets",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/secrets"
 }
 ],
 "status": "live",
@@ -14607,8 +14607,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/security",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/security"
+"label": "titan-lens@d5cc9e6 src/lib/security",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/security"
 }
 ],
 "status": "live",
@@ -14633,8 +14633,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/semantic-import",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/semantic-import"
+"label": "titan-lens@d5cc9e6 src/lib/semantic-import",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/semantic-import"
 }
 ],
 "status": "live",
@@ -14659,8 +14659,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/share",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/share"
+"label": "titan-lens@d5cc9e6 src/lib/share",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/share"
 }
 ],
 "status": "live",
@@ -14685,8 +14685,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/snowflake",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/snowflake"
+"label": "titan-lens@d5cc9e6 src/lib/snowflake",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/snowflake"
 }
 ],
 "status": "live",
@@ -14705,14 +14705,14 @@
 "id": "tlmod:src/lib/sql",
 "kind": "TitanLens module",
 "name": "sql",
-"note": "26 source files (top level)",
+"note": "28 source files (top level)",
 "parents": [
 "tlarea:query"
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/sql",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/sql"
+"label": "titan-lens@d5cc9e6 src/lib/sql",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/sql"
 }
 ],
 "status": "live",
@@ -14737,8 +14737,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/storage",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/storage"
+"label": "titan-lens@d5cc9e6 src/lib/storage",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/storage"
 }
 ],
 "status": "live",
@@ -14763,8 +14763,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/subscriptions",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/subscriptions"
+"label": "titan-lens@d5cc9e6 src/lib/subscriptions",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/subscriptions"
 }
 ],
 "status": "live",
@@ -14789,8 +14789,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/tableau",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/tableau"
+"label": "titan-lens@d5cc9e6 src/lib/tableau",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/tableau"
 }
 ],
 "status": "live",
@@ -14815,8 +14815,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/teams",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/teams"
+"label": "titan-lens@d5cc9e6 src/lib/teams",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/teams"
 }
 ],
 "status": "live",
@@ -14841,8 +14841,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/telemetry",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/telemetry"
+"label": "titan-lens@d5cc9e6 src/lib/telemetry",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/telemetry"
 }
 ],
 "status": "live",
@@ -14867,8 +14867,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/tenantdata",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/tenantdata"
+"label": "titan-lens@d5cc9e6 src/lib/tenantdata",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/tenantdata"
 }
 ],
 "status": "live",
@@ -14893,8 +14893,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/tenants",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/tenants"
+"label": "titan-lens@d5cc9e6 src/lib/tenants",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/tenants"
 }
 ],
 "status": "live",
@@ -14919,8 +14919,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/theme",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/theme"
+"label": "titan-lens@d5cc9e6 src/lib/theme",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/theme"
 }
 ],
 "status": "live",
@@ -14945,8 +14945,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/tier-escalation",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/tier-escalation"
+"label": "titan-lens@d5cc9e6 src/lib/tier-escalation",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/tier-escalation"
 }
 ],
 "status": "live",
@@ -14971,8 +14971,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/timezone",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/timezone"
+"label": "titan-lens@d5cc9e6 src/lib/timezone",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/timezone"
 }
 ],
 "status": "live",
@@ -14997,8 +14997,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/tracing",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/tracing"
+"label": "titan-lens@d5cc9e6 src/lib/tracing",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/tracing"
 }
 ],
 "status": "live",
@@ -15023,8 +15023,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/trash",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/trash"
+"label": "titan-lens@d5cc9e6 src/lib/trash",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/trash"
 }
 ],
 "status": "live",
@@ -15049,8 +15049,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/troubleshooting",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/troubleshooting"
+"label": "titan-lens@d5cc9e6 src/lib/troubleshooting",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/troubleshooting"
 }
 ],
 "status": "live",
@@ -15075,8 +15075,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/tv",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/tv"
+"label": "titan-lens@d5cc9e6 src/lib/tv",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/tv"
 }
 ],
 "status": "live",
@@ -15101,8 +15101,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/types",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/types"
+"label": "titan-lens@d5cc9e6 src/lib/types",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/types"
 }
 ],
 "status": "live",
@@ -15121,14 +15121,14 @@
 "id": "tlmod:src/lib/ui",
 "kind": "TitanLens module",
 "name": "ui",
-"note": "13 source files (top level)",
+"note": "14 source files (top level)",
 "parents": [
 "tlarea:web"
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ui",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ui"
+"label": "titan-lens@d5cc9e6 src/lib/ui",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ui"
 }
 ],
 "status": "live",
@@ -15153,8 +15153,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/upload",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/upload"
+"label": "titan-lens@d5cc9e6 src/lib/upload",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/upload"
 }
 ],
 "status": "live",
@@ -15179,8 +15179,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/usage",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/usage"
+"label": "titan-lens@d5cc9e6 src/lib/usage",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/usage"
 }
 ],
 "status": "live",
@@ -15205,8 +15205,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/util",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/util"
+"label": "titan-lens@d5cc9e6 src/lib/util",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/util"
 }
 ],
 "status": "live",
@@ -15231,8 +15231,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/utils",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/utils"
+"label": "titan-lens@d5cc9e6 src/lib/utils",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/utils"
 }
 ],
 "status": "live",
@@ -15257,8 +15257,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/validation",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/validation"
+"label": "titan-lens@d5cc9e6 src/lib/validation",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/validation"
 }
 ],
 "status": "live",
@@ -15283,8 +15283,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/viz",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/viz"
+"label": "titan-lens@d5cc9e6 src/lib/viz",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/viz"
 }
 ],
 "status": "live",
@@ -15309,8 +15309,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/voice",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/voice"
+"label": "titan-lens@d5cc9e6 src/lib/voice",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/voice"
 }
 ],
 "status": "live",
@@ -15335,8 +15335,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/warehouse-dictionary",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/warehouse-dictionary"
+"label": "titan-lens@d5cc9e6 src/lib/warehouse-dictionary",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/warehouse-dictionary"
 }
 ],
 "status": "live",
@@ -15361,8 +15361,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/warm-facts",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/warm-facts"
+"label": "titan-lens@d5cc9e6 src/lib/warm-facts",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/warm-facts"
 }
 ],
 "status": "live",
@@ -15387,8 +15387,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/whatif",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/whatif"
+"label": "titan-lens@d5cc9e6 src/lib/whatif",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/whatif"
 }
 ],
 "status": "live",
@@ -15413,8 +15413,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/stores",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/stores"
+"label": "titan-lens@d5cc9e6 src/stores",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/stores"
 }
 ],
 "status": "live",
@@ -15439,8 +15439,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/add-calculated-field.ts · add_calculated_field",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/add-calculated-field.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/add-calculated-field.ts · add_calculated_field",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/add-calculated-field.ts"
 }
 ],
 "status": "live",
@@ -15465,8 +15465,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/add-dashboard-widget.ts · add_dashboard_widget",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/add-dashboard-widget.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/add-dashboard-widget.ts · add_dashboard_widget",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/add-dashboard-widget.ts"
 }
 ],
 "status": "live",
@@ -15491,8 +15491,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/analyze-data.ts · analyze_data",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/analyze-data.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/analyze-data.ts · analyze_data",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/analyze-data.ts"
 }
 ],
 "status": "live",
@@ -15517,8 +15517,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/atlas-analyze.ts · atlas_analyze",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/atlas-analyze.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/atlas-analyze.ts · atlas_analyze",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/atlas-analyze.ts"
 }
 ],
 "status": "live",
@@ -15543,8 +15543,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/benchmark-peer.ts · benchmark_peer",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/benchmark-peer.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/benchmark-peer.ts · benchmark_peer",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/benchmark-peer.ts"
 }
 ],
 "status": "live",
@@ -15569,8 +15569,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/calculate.ts · calculate",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/calculate.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/calculate.ts · calculate",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/calculate.ts"
 }
 ],
 "status": "live",
@@ -15595,8 +15595,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/calendar-create-event.ts · calendar_create_event",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/calendar-create-event.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/calendar-create-event.ts · calendar_create_event",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/calendar-create-event.ts"
 }
 ],
 "status": "live",
@@ -15621,8 +15621,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/calendar-upcoming.ts · calendar_upcoming",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/calendar-upcoming.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/calendar-upcoming.ts · calendar_upcoming",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/calendar-upcoming.ts"
 }
 ],
 "status": "live",
@@ -15647,8 +15647,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/capture-correction.ts · capture_correction",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/capture-correction.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/capture-correction.ts · capture_correction",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/capture-correction.ts"
 }
 ],
 "status": "live",
@@ -15673,8 +15673,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/check-insights.ts · check_insights",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/check-insights.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/check-insights.ts · check_insights",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/check-insights.ts"
 }
 ],
 "status": "live",
@@ -15699,8 +15699,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/companion-act.ts · companion_act",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/companion-act.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/companion-act.ts · companion_act",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/companion-act.ts"
 }
 ],
 "status": "live",
@@ -15725,8 +15725,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/companion-forget.ts · companion_forget",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/companion-forget.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/companion-forget.ts · companion_forget",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/companion-forget.ts"
 }
 ],
 "status": "live",
@@ -15751,8 +15751,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/companion-memory.ts · companion_memory",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/companion-memory.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/companion-memory.ts · companion_memory",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/companion-memory.ts"
 }
 ],
 "status": "live",
@@ -15777,8 +15777,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/companion-tools.ts · companion_tools",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/companion-tools.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/companion-tools.ts · companion_tools",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/companion-tools.ts"
 }
 ],
 "status": "live",
@@ -15803,8 +15803,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/companion-workstream.ts · companion_workstream",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/companion-workstream.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/companion-workstream.ts · companion_workstream",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/companion-workstream.ts"
 }
 ],
 "status": "live",
@@ -15829,8 +15829,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/companion-workstream-signal.ts · companion_workstream_signal",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/companion-workstream-signal.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/companion-workstream-signal.ts · companion_workstream_signal",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/companion-workstream-signal.ts"
 }
 ],
 "status": "live",
@@ -15855,8 +15855,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/compare-period.ts · compare_period",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/compare-period.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/compare-period.ts · compare_period",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/compare-period.ts"
 }
 ],
 "status": "live",
@@ -15881,8 +15881,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/create-action.ts · create_action",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/create-action.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/create-action.ts · create_action",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/create-action.ts"
 }
 ],
 "status": "live",
@@ -15907,8 +15907,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/create-annotation.ts · create_annotation",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/create-annotation.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/create-annotation.ts · create_annotation",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/create-annotation.ts"
 }
 ],
 "status": "live",
@@ -15933,8 +15933,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/create-calculator.ts · create_calculator",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/create-calculator.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/create-calculator.ts · create_calculator",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/create-calculator.ts"
 }
 ],
 "status": "live",
@@ -15959,8 +15959,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/create-dashboard.ts · create_dashboard",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/create-dashboard.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/create-dashboard.ts · create_dashboard",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/create-dashboard.ts"
 }
 ],
 "status": "live",
@@ -15985,8 +15985,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/create-goal.ts · create_goal",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/create-goal.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/create-goal.ts · create_goal",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/create-goal.ts"
 }
 ],
 "status": "live",
@@ -16011,8 +16011,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/create-monitor.ts · create_monitor",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/create-monitor.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/create-monitor.ts · create_monitor",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/create-monitor.ts"
 }
 ],
 "status": "live",
@@ -16037,8 +16037,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/create-report.ts · create_report",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/create-report.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/create-report.ts · create_report",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/create-report.ts"
 }
 ],
 "status": "live",
@@ -16063,8 +16063,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/discover-questions.ts · discover_questions",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/discover-questions.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/discover-questions.ts · discover_questions",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/discover-questions.ts"
 }
 ],
 "status": "live",
@@ -16089,8 +16089,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/discover-tools.ts · discover_tools",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/discover-tools.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/discover-tools.ts · discover_tools",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/discover-tools.ts"
 }
 ],
 "status": "live",
@@ -16115,8 +16115,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/explain-change.ts · explain_change",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/explain-change.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/explain-change.ts · explain_change",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/explain-change.ts"
 }
 ],
 "status": "live",
@@ -16141,8 +16141,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/explain-feature.ts · explain_feature",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/explain-feature.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/explain-feature.ts · explain_feature",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/explain-feature.ts"
 }
 ],
 "status": "live",
@@ -16167,8 +16167,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/export-pdf.ts · export_pdf",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/export-pdf.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/export-pdf.ts · export_pdf",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/export-pdf.ts"
 }
 ],
 "status": "live",
@@ -16193,8 +16193,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/forecast-daily.ts · forecast_daily",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/forecast-daily.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/forecast-daily.ts · forecast_daily",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/forecast-daily.ts"
 }
 ],
 "status": "live",
@@ -16219,8 +16219,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/forecast-metric.ts · forecast_metric",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/forecast-metric.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/forecast-metric.ts · forecast_metric",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/forecast-metric.ts"
 }
 ],
 "status": "live",
@@ -16245,8 +16245,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/get-company-facts.ts · get_company_facts",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/get-company-facts.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/get-company-facts.ts · get_company_facts",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/get-company-facts.ts"
 }
 ],
 "status": "live",
@@ -16271,8 +16271,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/get-forecast.ts · get_forecast",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/get-forecast.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/get-forecast.ts · get_forecast",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/get-forecast.ts"
 }
 ],
 "status": "live",
@@ -16297,8 +16297,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/get-kpi.ts · get_kpi",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/get-kpi.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/get-kpi.ts · get_kpi",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/get-kpi.ts"
 }
 ],
 "status": "live",
@@ -16323,8 +16323,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/get-schema.ts · get_schema",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/get-schema.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/get-schema.ts · get_schema",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/get-schema.ts"
 }
 ],
 "status": "live",
@@ -16349,8 +16349,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/get-weather-alerts.ts · get_weather_alerts",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/get-weather-alerts.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/get-weather-alerts.ts · get_weather_alerts",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/get-weather-alerts.ts"
 }
 ],
 "status": "live",
@@ -16375,8 +16375,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/link-goal-artifacts.ts · link_goal_artifacts",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/link-goal-artifacts.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/link-goal-artifacts.ts · link_goal_artifacts",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/link-goal-artifacts.ts"
 }
 ],
 "status": "live",
@@ -16401,8 +16401,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-categories.ts · list_categories",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-categories.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-categories.ts · list_categories",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-categories.ts"
 }
 ],
 "status": "live",
@@ -16427,8 +16427,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-dashboard-widgets.ts · list_dashboard_widgets",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-dashboard-widgets.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-dashboard-widgets.ts · list_dashboard_widgets",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-dashboard-widgets.ts"
 }
 ],
 "status": "live",
@@ -16453,8 +16453,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-dashboards.ts · list_dashboards",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-dashboards.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-dashboards.ts · list_dashboards",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-dashboards.ts"
 }
 ],
 "status": "live",
@@ -16479,8 +16479,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-data-sources.ts · list_data_sources",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-data-sources.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-data-sources.ts · list_data_sources",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-data-sources.ts"
 }
 ],
 "status": "live",
@@ -16505,8 +16505,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-dimension-values.ts · list_dimension_values",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-dimension-values.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-dimension-values.ts · list_dimension_values",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-dimension-values.ts"
 }
 ],
 "status": "live",
@@ -16531,8 +16531,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-metrics.ts · list_metrics",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-metrics.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-metrics.ts · list_metrics",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-metrics.ts"
 }
 ],
 "status": "live",
@@ -16557,8 +16557,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-monitors.ts · list_monitors",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-monitors.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-monitors.ts · list_monitors",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-monitors.ts"
 }
 ],
 "status": "live",
@@ -16583,8 +16583,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-parameter-values.ts · list_parameter_values",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-parameter-values.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-parameter-values.ts · list_parameter_values",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-parameter-values.ts"
 }
 ],
 "status": "live",
@@ -16609,8 +16609,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/list-reports.ts · list_reports",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/list-reports.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/list-reports.ts · list_reports",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/list-reports.ts"
 }
 ],
 "status": "live",
@@ -16635,8 +16635,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/load-skill.ts · load_skill",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/load-skill.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/load-skill.ts · load_skill",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/load-skill.ts"
 }
 ],
 "status": "live",
@@ -16661,8 +16661,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/mailbox-draft-reply.ts · mailbox_draft_reply",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/mailbox-draft-reply.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/mailbox-draft-reply.ts · mailbox_draft_reply",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/mailbox-draft-reply.ts"
 }
 ],
 "status": "live",
@@ -16687,8 +16687,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/mailbox-search.ts · mailbox_search",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/mailbox-search.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/mailbox-search.ts · mailbox_search",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/mailbox-search.ts"
 }
 ],
 "status": "live",
@@ -16713,8 +16713,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/mailbox-send.ts · mailbox_send",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/mailbox-send.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/mailbox-send.ts · mailbox_send",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/mailbox-send.ts"
 }
 ],
 "status": "live",
@@ -16739,8 +16739,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/profile-columns.ts · profile_columns",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/profile-columns.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/profile-columns.ts · profile_columns",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/profile-columns.ts"
 }
 ],
 "status": "live",
@@ -16765,8 +16765,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/propose-company-fact.ts · propose_company_fact",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/propose-company-fact.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/propose-company-fact.ts · propose_company_fact",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/propose-company-fact.ts"
 }
 ],
 "status": "live",
@@ -16791,8 +16791,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/propose-dashboard-parameters.ts · propose_dashboard_parameters",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/propose-dashboard-parameters.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/propose-dashboard-parameters.ts · propose_dashboard_parameters",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/propose-dashboard-parameters.ts"
 }
 ],
 "status": "live",
@@ -16817,8 +16817,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/query-data.ts · query_data",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/query-data.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/query-data.ts · query_data",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/query-data.ts"
 }
 ],
 "status": "live",
@@ -16843,8 +16843,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/query-federated.ts · query_federated",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/query-federated.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/query-federated.ts · query_federated",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/query-federated.ts"
 }
 ],
 "status": "live",
@@ -16869,8 +16869,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/query-sql.ts · query_sql",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/query-sql.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/query-sql.ts · query_sql",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/query-sql.ts"
 }
 ],
 "status": "live",
@@ -16895,8 +16895,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/read-context.ts · read_context",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/read-context.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/read-context.ts · read_context",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/read-context.ts"
 }
 ],
 "status": "live",
@@ -16921,8 +16921,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/read-skill-file.ts · read_skill_file",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/read-skill-file.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/read-skill-file.ts · read_skill_file",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/read-skill-file.ts"
 }
 ],
 "status": "live",
@@ -16947,8 +16947,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/record-schema-fact.ts · record_schema_fact",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/record-schema-fact.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/record-schema-fact.ts · record_schema_fact",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/record-schema-fact.ts"
 }
 ],
 "status": "live",
@@ -16973,8 +16973,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/remove-dashboard-widget.ts · remove_dashboard_widget",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/remove-dashboard-widget.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/remove-dashboard-widget.ts · remove_dashboard_widget",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/remove-dashboard-widget.ts"
 }
 ],
 "status": "live",
@@ -16999,8 +16999,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/report-number.ts · report_number",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/report-number.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/report-number.ts · report_number",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/report-number.ts"
 }
 ],
 "status": "live",
@@ -17025,8 +17025,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/resolve-entity.ts · resolve_entity",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/resolve-entity.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/resolve-entity.ts · resolve_entity",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/resolve-entity.ts"
 }
 ],
 "status": "live",
@@ -17051,8 +17051,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/root-cause.ts · root_cause",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/root-cause.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/root-cause.ts · root_cause",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/root-cause.ts"
 }
 ],
 "status": "live",
@@ -17077,8 +17077,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/run-report.ts · run_report",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/run-report.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/run-report.ts · run_report",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/run-report.ts"
 }
 ],
 "status": "live",
@@ -17103,8 +17103,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/save-custom-tool.ts · save_custom_tool",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/save-custom-tool.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/save-custom-tool.ts · save_custom_tool",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/save-custom-tool.ts"
 }
 ],
 "status": "live",
@@ -17129,8 +17129,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/save-metric.ts · save_metric",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/save-metric.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/save-metric.ts · save_metric",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/save-metric.ts"
 }
 ],
 "status": "live",
@@ -17155,8 +17155,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/save-skill.ts · save_skill",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/save-skill.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/save-skill.ts · save_skill",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/save-skill.ts"
 }
 ],
 "status": "live",
@@ -17181,8 +17181,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/search.ts · search",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/search.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/search.ts · search",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/search.ts"
 }
 ],
 "status": "live",
@@ -17207,8 +17207,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/search-kpis.ts · search_kpis",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/search-kpis.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/search-kpis.ts · search_kpis",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/search-kpis.ts"
 }
 ],
 "status": "live",
@@ -17233,8 +17233,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/set-auto-continue.ts · set_auto_continue",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/set-auto-continue.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/set-auto-continue.ts · set_auto_continue",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/set-auto-continue.ts"
 }
 ],
 "status": "live",
@@ -17259,8 +17259,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/set-proactive-suggestions.ts · set_proactive_suggestions",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/set-proactive-suggestions.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/set-proactive-suggestions.ts · set_proactive_suggestions",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/set-proactive-suggestions.ts"
 }
 ],
 "status": "live",
@@ -17285,8 +17285,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/stage-config-change.ts · stage_config_change",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/stage-config-change.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/stage-config-change.ts · stage_config_change",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/stage-config-change.ts"
 }
 ],
 "status": "live",
@@ -17311,8 +17311,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/stage-external-change.ts · stage_external_change",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/stage-external-change.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/stage-external-change.ts · stage_external_change",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/stage-external-change.ts"
 }
 ],
 "status": "live",
@@ -17337,8 +17337,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/update-dashboard.ts · update_dashboard",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/update-dashboard.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/update-dashboard.ts · update_dashboard",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/update-dashboard.ts"
 }
 ],
 "status": "live",
@@ -17363,8 +17363,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/update-dashboard-parameters.ts · update_dashboard_parameters",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/update-dashboard-parameters.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/update-dashboard-parameters.ts · update_dashboard_parameters",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/update-dashboard-parameters.ts"
 }
 ],
 "status": "live",
@@ -17389,8 +17389,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/update-dashboard-widget.ts · update_dashboard_widget",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/update-dashboard-widget.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/update-dashboard-widget.ts · update_dashboard_widget",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/update-dashboard-widget.ts"
 }
 ],
 "status": "live",
@@ -17415,8 +17415,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/update-goal-status.ts · update_goal_status",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/update-goal-status.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/update-goal-status.ts · update_goal_status",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/update-goal-status.ts"
 }
 ],
 "status": "live",
@@ -17441,8 +17441,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/validate-numbers.ts · validate_numbers",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/validate-numbers.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/validate-numbers.ts · validate_numbers",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/validate-numbers.ts"
 }
 ],
 "status": "live",
@@ -17467,8 +17467,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/what-if.ts · what_if",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/what-if.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/what-if.ts · what_if",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/what-if.ts"
 }
 ],
 "status": "live",
@@ -17493,8 +17493,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/working-days.ts · working_days",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/working-days.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/working-days.ts · working_days",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/working-days.ts"
 }
 ],
 "status": "live",
@@ -17519,8 +17519,8 @@
 ],
 "src": [
 {
-"label": "titan-lens@ae59384 src/lib/ai/agent/tools/write-context.ts · write_context",
-"url": "https://github.com/servicetitan/titan-lens/blob/ae59384/src/lib/ai/agent/tools/write-context.ts"
+"label": "titan-lens@d5cc9e6 src/lib/ai/agent/tools/write-context.ts · write_context",
+"url": "https://github.com/servicetitan/titan-lens/blob/d5cc9e6/src/lib/ai/agent/tools/write-context.ts"
 }
 ],
 "status": "live",

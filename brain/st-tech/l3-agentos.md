@@ -21,6 +21,7 @@ Layer 3 · Up: [L2 AI area](#/brain/st-tech/l2-ai) · Product side: [agentos cat
 - **ToolHub bearer differs per env** (`TOOL_HUB__AUTH_MODE`): `exchange` on qa (RFC 8693 token exchange at the IUM ring that issued the user JWT, client `TI_Assist_AgentOS_ToolHubExchange`), `shadow` on stage and prod (still forwards the user JWT; the exchange runs in the background and is only logged). agentos@b60aa7fc57 `.iac/tf/modules/stamp/helm-release.tf:237-241,258,595,1094`, `agent-runtime/src/orchestration/tool_hub_auth.py:1-17`; ium-identity-config@1bae6f744e `config/go/clients/ti-assist.yaml:131-135`
 - **No scheduler inside agentos:** every turn starts from a caller: AIS (chat, and headless turns that Automation Hub's `trigger-agent-os` action asks AIS for) or VIS. agentos@996d227 `agent-runtime/src/api/routes/process.py`; assist-interaction-service@f3f8ebedd2 `src/Host.Web/Controllers/AutomationController.cs:18-35`
   - Async jobs (`agent-runtime/src/jobs/`, routes `/v1/jobs`) are on in QA only, and run only for tenants on the deep-agents harness. agentos@7b3280f68e `.iac/tf/modules/stamp/variables.tf:847-855`
+  - A chat turn can fork a background job (`start_background_job`): offered only when the job lane is mounted with a submit URL, the tenant's jobs knob is on and the tenant runs the jobs harness; never to a job slice itself. Long-task lane and above-interactive slice ceilings are flags, off by default. agentos@186ae457e0 `agent-runtime/src/jobs/fork.py`, `src/config/settings.py:5366` (`JobsSettings`)
 
 ## Services and sidecars
 | Piece | What it does | Source |
@@ -44,7 +45,7 @@ Layer 3 · Up: [L2 AI area](#/brain/st-tech/l2-ai) · Product side: [agentos cat
    - recommendations and artifacts go to AIS;
    - traces go to LangSmith;
    - the audit trail goes to Mongo;
-   - user memory is saved through context-engine.
+   - user memory is saved through context-engine; after each finished turn the API tier can also post the exchange to context-engine `POST /v1/memories/turns` (`memory_capture`, off by default, on in QA per its comment). agentos@186ae457e0 `agent-runtime/src/config/settings.py:512`
 
 ## One ToolHub call, in order
 1. **Skill pins:** a skill lists `toolhub:ref:automation_hub://<namespace>.<name>@<version>` in `allowed-tools`. Provisioning collects them per skill into the cell's ToolHub manifest. agentos-plugins@de72620fe9 has 179 distinct refs in 74 `SKILL.md`, all `automation_hub://`. agentos@b60aa7fc57 `agent-runtime/src/content_loaders/context_loader.py:622`, `toolhub_manifest.py:1-12`
@@ -52,9 +53,9 @@ Layer 3 · Up: [L2 AI area](#/brain/st-tech/l2-ai) · Product side: [agentos cat
 3. **Governance check:** every pinned tool passes the governance seam first. The permission map turns a ToolHub namespace plus side effect into GUM permission ids (7 namespace rules: `jobs`, `crm`, `crm.customers`, `acc.payments`, `sal.estimates`, `stt`, `stt.businessunits`). agentos@b60aa7fc57 `agent-runtime/src/cell_runtime/harness/toolhub_tools.py:1-14`, `src/governance/tool_permission_map.baseline.yaml:28-61`
    - mode `audit` is the default and is not set in `.iac`: every call is recorded, nothing is denied;
    - `shadow` and `enforce` also fetch the caller's GUM grant from Account Service per turn; only `enforce` denies.
-   agentos@b60aa7fc57 `agent-runtime/src/config/settings.py:3672-3693`, `src/governance/grant_resolution.py:1-15`, `src/auth/account_service_grants.py:1-16`
+   agentos@186ae457e0 `agent-runtime/src/config/settings.py:3743` (`tool_policy_mode`); agentos@b60aa7fc57 `src/governance/grant_resolution.py:1-15`, `src/auth/account_service_grants.py:1-16`
 4. **Approval park:** `execute_tool` and `st_propose_actions` are always harness-gated; a skill's `hitl-tools:` can gate a pinned catalog tool too. A call the grant doesn't cover is refused before it parks. agentos@b60aa7fc57 `agent-runtime/src/cell_runtime/harness/tool_policy.py:125-133,1357-1385`, `park_time_governance.py:1-12`
 5. **Execute:** the cell calls ToolHub `execute_tool` with the user bearer (see the auth line above) and an idempotency key. agentos@b60aa7fc57 `agent-runtime/src/content_loaders/tool_hub_client.py:1660`
 6. **Automation Hub:** ToolHub gets an on-behalf-of token from the IUM token server and posts to Automation Hub `/actions/{id}/execute?api-version=2.0`. tool-hub@b5d47aeb3b `src/ToolHub.Execution/Adapters/AutomationHub/AutomationHubExecutionAdapter.cs:20,233`
 
-**Action fabric** (meta-tools `search_tools`, `get_tool_details`, `read_tool`, `execute_tool` offered to the model) is off by default (`TOOLS__ACTION_FABRIC_ENABLED`, not set in `.iac`); a skill opts in by naming them. `read_tool` refuses anything but reads. agentos@b60aa7fc57 `agent-runtime/src/config/settings.py:3306-3316`, `src/cell_runtime/harness/fabric_executors.py:1-14`
+**Action fabric** (meta-tools `search_tools`, `get_tool_details`, `read_tool`, `execute_tool` offered to the model) is off by default (`TOOLS__ACTION_FABRIC_ENABLED`, not set in `.iac`); a skill opts in by naming them. `read_tool` refuses anything but reads. agentos@186ae457e0 `agent-runtime/src/config/settings.py:3377` (`action_fabric_enabled`); agentos@b60aa7fc57 `src/cell_runtime/harness/fabric_executors.py:1-14`

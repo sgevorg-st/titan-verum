@@ -8,10 +8,11 @@ Continuous: every merge flows on its own.
 
 merge → QA → stage, 60 min soak (a timer, no approver) → prod, one approval per org at the prod gate
 
-- Approval is on the `prod-release-<org>` GitHub environments: ST and ST Corp use `titan-lens-release`, Aspire uses `titan-lens-release-aspire`. `observed`
+- Approval is on the `prod-release-<org>` GitHub environments: ST, ST Corp and Aspire all use the same reviewer group, `titan-lens-release` (Aspire moved off `titan-lens-release-aspire`, seen 2026-12-18). `observed`
 - ST Corp (stc) has `prod: false`: it stops at stage. `config`
 - ST prod no longer waits for the qa-e2e suite (temporary, set 2026-12-15 to ship 0.1.2984 while qa-e2e was red). `config`
-- Prod window: Mon–Fri 09:00–16:00 PT = 21:00–04:00 Yerevan time (UTC+4). `config`
+- Aspire prod also no longer waits for qa-e2e (temporary, titan-lens#3566, 2026-12-17: QA warehouse rejects statements). `config`
+- Prod window: Mon–Sun 00:00–23:59 PT, i.e. 24×7 (was Mon–Fri 09:00–16:00 PT until 2026-12-17). `config`
 - No freeze in its config, unlike agentos: check with Nick before shipping during a company freeze.
 
 Sources: titan-lens@27e8a478eb `.iac/environments.yaml` (`release_lanes`), repo environments API

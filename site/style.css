@@ -69,7 +69,7 @@ body {
 :is(#doc,.pdoc) li > p { margin: 0; }
 :is(#doc,.pdoc) a { color: var(--accent); text-decoration-color: var(--accent-soft); text-underline-offset: 2px; }
 :is(#doc,.pdoc) code { background: var(--code); padding: 0 3px; border-radius: 2px; font: 12px var(--mono); }
-:is(#doc,.pdoc) pre { background: var(--code); padding: 4px 8px; border-radius: 3px; overflow-x: auto; line-height: 1.35; margin: 2px 0 6px; }
+:is(#doc,.pdoc) pre { background: var(--code); padding: 4px 8px; border-radius: 3px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.35; margin: 2px 0 6px; }
 :is(#doc,.pdoc) pre code { background: none; padding: 0; font-size: 12px; }
 :is(#doc,.pdoc) table { border-collapse: collapse; width: 100%; margin: 2px 0 6px; font-size: 12.5px; line-height: 1.4; display: block; overflow-x: auto; }
 :is(#doc,.pdoc) :is(th,td) { border: 1px solid var(--line); padding: 2px 6px; text-align: left; vertical-align: top; }

@@ -4,7 +4,31 @@ Layer 1 · Up: [L0 Landscape](#/brain/st-tech/l0-landscape) · Next to: [L1 Plat
 
 *Tags: `code` = read in a repo on main; `sheet` = the release schedule spreadsheet; `inferred` = put together from code, not stated in it.*
 
-## In one look
+## Start here
+
+**The pieces**
+
+- **Two infrastructures.** ServiceTitan runs on two separate setups:
+  - **the monolith:** `go`, the core product, one big app (repo `servicetitan/app`);
+  - **Platz:** ST's newer platform, where newer services such as AIS, agentos and TitanLens each run on their own.
+- **Environment:** one full running copy of the software, with its own data, settings and logins. Test copies are kept apart from production.
+- **Ring:** Platz's name for an environment: `qa`, `stage`, `next`, `prod`. A change goes to the safer rings first, then outward.
+- **Subscription:** an Azure account with its own bill and access rules. Each Platz service has three (devtest, stage, prod), and each ring lives in one of them.
+- **Stamp:** one Kubernetes cluster running a Platz service. One stamp can host several rings.
+- **Tenant:** one customer company and its database.
+- **Swimlane:** a pool of monolith servers for a group of tenants. The tenant's database server decides which pool.
+- **Release:** a numbered, named version of the monolith (84 Berlin, 85 Cairo), about one a month. It is built from a **release branch** (also called RC, release candidate), e.g. `85cairo`.
+- **Cohort:** a group of swimlanes that gets a new release together, smallest groups first.
+- **Go/No-Go:** the yes-or-no call before each cohort gets the release. "Go" means it rolls out that night. "No-go" means the cohort waits and later dates slip (e.g. 80 Xanthe Cohort 4 slipped a day, "Delayed due to EST-13583"). People make the call; in code a "go" is the cohort's release-step PR being opened and merged. `sheet`, `code` k8s-prod-v2@95753e0 `.github/workflows/`
+
+**How they relate**
+
+- A monolith release climbs its own ladder: feature-branch QA env → int (one per release) → stage → next → prod, cohort by cohort.
+- Each Platz service climbs its rings on its own schedule: qa → stage → next → prod. Not every service has every ring.
+- The two ladders are wired rung to rung: each monolith environment calls exactly one Platz ring (below).
+- Each environment has its own login server, so an account exists only in the environment where it was created.
+
+## The two ladders side by side
 
 ```
 monolith env (servicetitan/app)                          calls this Platz ring
@@ -129,12 +153,13 @@ The three AI repos ship themselves with GitHub Actions, not Flux, each on its ow
 |---|---|---|---|---|---|---|
 | [AIS](#/brain/st-tech/l3-ais) | ✓ | – | ✓ | ✓ | ✓ | trusts int `78vega`, `80xanthe`, `81yildun` and QA env `qa-ti-atlas-eh` |
 | [agentos](#/brain/st-tech/l3-agentos) | ✓ | – | ✓ | ✓ (`login-next`) | ✓ | gets tokens from int `79wasat` (chaos, contract tests) and `82zenith` (AR invoice) |
-| [TitanLens](#/brain/st-tech/l3-titanlens) | ✓ | ✓ | ✓ | – | ✓ | trusts any `login-*.st.dev`; default `76-3tadpole` |
+| [TitanLens](#/brain/st-tech/l3-titanlens) | ✓ | ✓ | ✓ | – | ✓ | trusts exactly named logins (`76-3tadpole`, `80xanthe`, `81yildun`; sandbox also `82zenith`), no `login-*` patterns; default `76-3tadpole` |
 
-`code` assist-interaction-service@f3f8ebe `src/Host.Web/appsettings.QA.json`; agentos@0157b05 `.iac/tf/modules/stamp/helm-release.tf`, `app-config.tf`; titan-lens@5a4d87d `.iac/tf/stamp.tf` (`ium_trust`, `default_issuer_by_deployment`)
+`code` assist-interaction-service@f3f8ebe `src/Host.Web/appsettings.QA.json`; agentos@0157b05 `.iac/tf/modules/stamp/helm-release.tf`, `app-config.tf`; titan-lens@8dd9c77 `.iac/tf/stamp.tf` (`ium_trust`, `default_issuer_by_deployment`)
 
 - **TitanLens stamps are per organization:** `wus201` (qa = Aspire, sandbox = ST), `wus2-stc01` (ST Corp: qa, stage), `wus2-fr01` (FieldRoutes: qa), `wus2-st01` (ST: stage, prod), `wus2-asp01` (Aspire: stage, prod). `code` titan-lens@5a4d87d `.iac/environments.yaml`
-- **TitanLens qa/sandbox sign in through an int deployment:** default `login-76-3tadpole.st.dev`; `qa/wus2-stc01` uses `login-81yildun.st.dev`. An account only exists where it was created, so a user from another int sees access errors. `code` titan-lens@5a4d87d `.iac/tf/stamp.tf`
+- **TitanLens qa/sandbox sign in through an int deployment:** default `login-76-3tadpole.st.dev`; `qa/wus2-stc01` uses `login-81yildun.st.dev`. An account only exists where it was created, so a user from another int sees access errors.
+- **TitanLens trusts logins by name, not pattern:** qa and sandbox list tadpole, xanthe and yildun as issuers; sandbox adds `login-int-82zenith` (Reporting Embedded's dev login, for the embed provisioning API). Deployed stamps take no `login-*` patterns, because every qa/sandbox stamp reaches real data. A role-passthrough deployment trusts only its own default issuer. `code` titan-lens@8dd9c77 `.iac/tf/stamp.tf` (`ium_trust_dev`, `ium_trust_effective`)
 - **Atlas in a monolith env** reaches the AIS of the paired ring, through that env's router. `code` see "In one look"
 
 ## Test tenants
