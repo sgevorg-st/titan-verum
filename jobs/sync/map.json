@@ -41,7 +41,7 @@
     ["(^\\s*(?:[-*]\\s+)?|[.!?]\\s+)the owner\\b", "\\1The owner"]
   ],
   "json_filters": {
-    "jobs/tech-map/watch.json": {"drop_pages_prefix": "ai-mindshare/"}
+    "jobs/tech-map/watch.json": {"drop_pages_prefix": ["ai-mindshare/", "agentos-exec/"]}
   },
   "scrub": "gsoghomonyan|sgevorg|\\bGev\\b|mindshare|/Users/|\\bU0[A-Z0-9]{8,}\\b|[a-z0-9.]+@servicetitan\\.com|\\bhim\\b|\\bhis\\b"
 }

@@ -66,6 +66,8 @@ def json_filter(text, flt):
     """Drop watch entries that only serve personal pages; strip those pages elsewhere. Normalises formatting."""
     d = json.loads(text)
     pre = flt.get("drop_pages_prefix")
+    if isinstance(pre, list):
+        pre = tuple(pre)  # str.startswith takes a tuple: any of these prefixes
     if pre and isinstance(d.get("watch"), list):
         keep = []
         for w in d["watch"]:

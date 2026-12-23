@@ -1124,96 +1124,10 @@
   },
   {
    "repo": "assist-interaction-service",
-   "path": "src/App/Services/Agents",
-   "since": "c4af073",
-   "tier": "daily",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "AIS agent chats (SKY-943 guard)",
-   "kind": "dir"
-  },
-  {
-   "repo": "assist-interaction-service",
-   "path": "src/App/Data/Migrations",
-   "since": "c4af073",
-   "tier": "daily",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "AIS migrations: agent table, backfill, voice → agent",
-   "kind": "dir"
-  },
-  {
-   "repo": "assist-interaction-service",
-   "path": "src/App/Data/Entities/MessageEntity.cs",
-   "since": "c4af073",
-   "tier": "daily",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "AIS message author (agent on messages)"
-  },
-  {
-   "repo": "assist-interaction-service",
-   "path": "src/Host.Web/Controllers/AgentsController.cs",
-   "since": "c4af073",
-   "tier": "daily",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "AIS /v1/agents facade"
-  },
-  {
-   "repo": "agentos",
-   "path": "context-engine/src/App/Agents/Domain",
-   "since": "996d227",
-   "tier": "daily",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "Context Engine agent manifest (SKY-943)",
-   "kind": "dir"
-  },
-  {
-   "repo": "voice-interaction-service",
-   "path": "src/app/api/services/voice_resolution.py",
-   "since": "e30ea50",
-   "tier": "daily",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "VIS voice resolution (agent voice)"
-  },
-  {
-   "repo": "agentos",
-   "path": "context-engine/crap/blueprint/agent-definition/requirements",
-   "since": "2010fad",
-   "tier": "daily",
-   "kind": "dir",
-   "pages": [
-    "agentos-exec/multi-agent-target/agent-today"
-   ],
-   "what": "SKY-943 agent-definition requirements (read live by the ledger)"
-  },
-  {
-   "repo": "agentos",
-   "path": "agent-runtime/src/tools",
-   "since": "2010fad",
-   "tier": "daily",
-   "kind": "dir",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "agentos runtime tools (agent plan, todo, report, trigger tools)"
-  },
-  {
-   "repo": "assist-interaction-service",
    "path": "src/Host.Web/Controllers/AutomationController.cs",
    "since": "f3f8ebe",
    "tier": "daily",
    "pages": [
-    "agentos-exec/multi-agent-target",
     "l1-platforms",
     "l2-ai",
     "l3-agentos",
@@ -1221,28 +1135,6 @@
     "glossary"
    ],
    "what": "AIS headless automation runs (triggered agent chats; trigger-agent-os target)"
-  },
-  {
-   "repo": "automation-hub",
-   "path": "src/server/Domain/Automations",
-   "since": "9233d26",
-   "tier": "daily",
-   "kind": "dir",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "Automation Hub triggers and automations (agent triggers)"
-  },
-  {
-   "repo": "automation-hub",
-   "path": "src/server/Host.Engine/Functions",
-   "since": "9233d26",
-   "tier": "daily",
-   "kind": "dir",
-   "pages": [
-    "agentos-exec/multi-agent-target"
-   ],
-   "what": "Automation Hub schedule fires (run-as user, in-flight skip)"
   },
   {
    "repo": "tool-hub",
