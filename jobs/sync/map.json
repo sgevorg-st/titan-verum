@@ -8,6 +8,7 @@
     "jobs/mindshare/*",
     "jobs/local/*",
     "jobs/team-timeline/*",
+    "jobs/launchd/com.workstation.team-timeline.plist",
     "jobs/sources.json",
     "jobs/state/*",
     "mac-bootstrap/bootstrap.sh",

@@ -1,20 +1,9 @@
-{"read_at": "2026-12-22T15:05+0400", "since_ts": "1797332751",
+{"read_at": "2026-12-23T05:59+0400", "since_ts": "1797990998",
  "channels": [
   {"id": "C0C6G940DPE", "name": "rnd_q4_agent_os_company_brain",
-   "posts": [
-    {"ts": "1797894574.551089", "date": "2026-12-22", "author": "Mercedes Harris",
-     "text": "Agent OS + Automation Hub Office Hours. Join this Wednesday, 12/23 at 8am Pacific to learn more about Inference engineering using CLI on open models and evaluating model performance in production, presented by Rishabh Sharma.",
-     "replies": 0, "permalink": "https://servicetitan.slack.com/archives/C0C6G940DPE/p1797894574551089"},
-    {"ts": "1797884749.940909", "date": "2026-12-22", "author": "Mercedes Harris",
-     "text": "Forwarded: 12/21 Atlas for All Recap. Private preview (Atlas & TitanLens): 15 of 24 design partners use Atlas and TitanLens weekly; next weeks focus on self-serve spreadsheet upload, number verification, dashboard replication. Analytics roadmap (Feb 1 target): aligning with Analytics ...",
-     "replies": 0, "permalink": "https://servicetitan.slack.com/archives/C0C6G940DPE/p1797884749940909"}
-   ],
+   "posts": [],
    "threads": []},
   {"id": "C0CLLMK9MH6", "name": "rnd_q4_all_big_bets",
-   "posts": [
-    {"ts": "1797532251.502249", "date": "2026-12-17", "author": "Monica Brazelton",
-     "text": "Next Q4+ Weekly Meetings are on Monday, January 4. No weekly meetings on Dec 21 or Dec 28. Asks: VPs add or update Red Risks by 12pm PT Wed Dec 30; Show & Tell teams add their items by 12pm PT Fri Dec 18. Show & Tell Jan 4: Agentic Ads, Simplified UX, Booking Infrastructure, Service Mesh Routing, 95% Security Risk Reduction, One Payments Platform.",
-     "replies": 0, "permalink": "https://servicetitan.slack.com/archives/C0CLLMK9MH6/p1797532251502249"}
-   ],
+   "posts": [],
    "threads": []}
  ]}

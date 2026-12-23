@@ -1,6 +1,6 @@
 # How does ST R&D run Q4+, and why is AgentOS shaped this way?
 
-Level 0 · Down: [structure](#/brain/st-rnd/structure) · [rhythm](#/brain/st-rnd/rhythm) · [calendar](#/brain/st-rnd/calendar) · [why AgentOS](#/brain/st-rnd/agentos-why) · Last checked: 2026-12-22 · Refreshed weekly (Tue) by `jobs/tech-map/rnd/run.sh` · Tags: `read` = stated in a source below · `inferred` = our conclusion · Newest source wins
+Level 0 · Down: [structure](#/brain/st-rnd/structure) · [rhythm](#/brain/st-rnd/rhythm) · [calendar](#/brain/st-rnd/calendar) · [why AgentOS](#/brain/st-rnd/agentos-why) · Last checked: 2026-12-23 · Refreshed weekly (Tue) by `jobs/tech-map/rnd/run.sh` · Tags: `read` = stated in a source below · `inferred` = our conclusion · Newest source wins
 
 ## The story in one screen
 
@@ -93,13 +93,14 @@ Level 0 · Down: [structure](#/brain/st-rnd/structure) · [rhythm](#/brain/st-rn
 
 ## Sources
 
-Two groups, matching the page. In each: live sources first, then newest first (newest wins). **Backs** = the sub-page whose facts it supports.
+Two groups, matching the page. In each: live sources first, then newest first (newest wins). **Backs** = the sub-page whose facts it supports. Kept by the weekly job: a source that went away is struck through and marked gone.
 
+<!-- rnd:auto:sources -->
 ### How R&D runs
 
 | Date | Source | Owner | Holds | Backs |
 |---|---|---|---|---|
-| live (data Dec 22) | [Q4+ Delivery tracker](https://claude.ai/artifact/3ByjvSfnxTxbuHmU8uBD7o?sk=vkNEc61dbXK1xtU2HIDXPQ) | data kept for Monica Brazelton | Initiative status, Coaching Agent, exec feedback (FY27-949: 14 open), milestones, roster | [rhythm](#/brain/st-rnd/rhythm) · [calendar](#/brain/st-rnd/calendar) · [structure](#/brain/st-rnd/structure) · [why AgentOS](#/brain/st-rnd/agentos-why) |
+| live (data Dec 21) | [Q4+ Delivery tracker](https://claude.ai/artifact/3ByjvSfnxTxbuHmU8uBD7o?sk=vkNEc61dbXK1xtU2HIDXPQ) | data kept for Monica Brazelton | Initiative status, Coaching Agent, exec feedback (FY27-949: 14 open), milestones, roster | [rhythm](#/brain/st-rnd/rhythm) · [calendar](#/brain/st-rnd/calendar) · [structure](#/brain/st-rnd/structure) · [why AgentOS](#/brain/st-rnd/agentos-why) |
 | live (last ~Dec 1) | [R&D Planning Playbook](https://claude.ai/artifact/MWDE2iwc3cbq3VeJKdxBRN) | not shown on the page | planning layers, 9 priorities, Jira rules, timeline, PP/GA gates, Agentic Ops | [structure](#/brain/st-rnd/structure) · [rhythm](#/brain/st-rnd/rhythm) · [calendar](#/brain/st-rnd/calendar) |
 | live (since Nov 21) | [#rnd_q4_all_big_bets](https://servicetitan.slack.com/archives/C0CLLMK9MH6) | Monica Brazelton | central Q4+ channel: checkpoint agendas and recaps | [rhythm](#/brain/st-rnd/rhythm) |
 | live (since Oct 2) | [#rnd_q4_agent_os_company_brain](https://servicetitan.slack.com/archives/C0C6G940DPE) | Mercedes Harris (program mgr) | the bet, Initiatives, office hours, debates | [structure](#/brain/st-rnd/structure) · [why AgentOS](#/brain/st-rnd/agentos-why) |
@@ -109,6 +110,9 @@ Two groups, matching the page. In each: live sources first, then newest first (n
 | Dec 9 | [Monica: PP/GA ask, #rnd_org](https://servicetitan.slack.com/archives/C034QJWR2DP/p1796768213044889) | Monica Brazelton | PP/GA rules, Action tab writes to Jira | [structure](#/brain/st-rnd/structure) · [calendar](#/brain/st-rnd/calendar) |
 | Dec 3 | [Monica: Coaching Agent + exec feedback](https://servicetitan.slack.com/archives/C0C6G940DPE/p1796322596004929) | Monica Brazelton | scoring signals, open exec feedback list | [rhythm](#/brain/st-rnd/rhythm) · [why AgentOS](#/brain/st-rnd/agentos-why) |
 | Nov 21 | [Monica: weekly checkpoint](https://servicetitan.slack.com/archives/C0C6G940DPE/p1795217398906739) | Monica Brazelton | Monday agenda, what an Initiative is | [rhythm](#/brain/st-rnd/rhythm) · [structure](#/brain/st-rnd/structure) |
+| Nov 21 | [Monica: tracker tabs](https://servicetitan.slack.com/archives/C0C6G940DPE/p1795218481638589) | Monica Brazelton | the tracker's tabs, on screen at every checkpoint | [rhythm](#/brain/st-rnd/rhythm) |
+| Nov 10 | [Parag: FY27-950 to exploration](https://servicetitan.slack.com/archives/C0C6G940DPE/p1794270788224149) | Parag Kulkarni | FY27-950 moved from P1 to Under Exploration | [structure](#/brain/st-rnd/structure) |
+| Nov 6 | [Mercedes: domain-team Epics](https://servicetitan.slack.com/archives/C0C6G940DPE/p1793987728080219) | Mercedes Harris | domain work as child Epics with depends-on links | [structure](#/brain/st-rnd/structure) |
 | Nov 3 | [Michele: Initiatives in Jira](https://servicetitan.slack.com/archives/C0C6G940DPE/p1793682649039529) | Michele Lundahl | FY27-949…953, Epics per squad, tracker = source for reviews | [structure](#/brain/st-rnd/structure) · [rhythm](#/brain/st-rnd/rhythm) |
 
 ### Why AgentOS
@@ -122,7 +126,7 @@ Two groups, matching the page. In each: live sources first, then newest first (n
 | Nov 11 | [Platform vs Atlas thread](https://servicetitan.slack.com/archives/C0C6G940DPE/p1794421737399199) | Vahe Kuzoyan, Murat Ezbiderli | "reads heavily as a thing for Atlas" vs "not Atlas specific" | [why AgentOS](#/brain/st-rnd/agentos-why) |
 | Nov 11 | [Scoped Company Brain (appraisal engine)](https://claude.ai/artifact/ELdVGo9cTrqGcUBiF5pN65?sk=NgsMW3w6ReM5bH10c0HlTg) | no byline | brain = goals + appraisal + reaction loop; scopes from individual to platform | [why AgentOS](#/brain/st-rnd/agentos-why) |
 | Oct 23 | [Ankur: the bet in one post](https://servicetitan.slack.com/archives/C0C6G940DPE/p1792785811911309) | Ankur Bhatt | three legs + Gate A | [why AgentOS](#/brain/st-rnd/agentos-why) |
-| Oct 14 | [Summit Track 1: TitanLens review + governance readout](https://claude.ai/artifact/6DNTFizmRmiUEzjVUDika5?sk=2fmmGpIm7Kq92IYJQ3xBUQ) | Thread 1 + Murat, Brian Seekford | TitanLens as one semantic layer; GUM roles, policy before the model | [why AgentOS](#/brain/st-rnd/agentos-why) |
+| Oct 14 | [Summit Track 1: TitanLens review + governance readout](https://claude.ai/artifact/6DNTFizmRmiUEzjVUDika5?sk=2fmmGpIm7Kq92IYJQ3xBUQ) | Thread 1 + Murat, Brian Seekford | TitanLens as one semantic layer; GUM roles, policy before the model | [why AgentOS](#/brain/st-rnd/agentos-why) · [calendar](#/brain/st-rnd/calendar) |
 | Oct 14 | [Summit Track 3: Company Brain review](https://claude.ai/artifact/VUGJ7mGgPhFkNCsPipBQwk?sk=18J0D0Q552-5NfDOoXN5BQ) | Arman | one brain per tenant, 3 layers, fund Phase 0 + Gate A | [why AgentOS](#/brain/st-rnd/agentos-why) |
 | Oct 13 (edited ~Dec 19) | [Summit Track 2: skills, automation, governance](https://claude.ai/artifact/FZnEmJzbC44ZtiYiLVkM9K?sk=W0UXR8hYS1JbzaxUEsBgzw) | Brian Seekford | one front door; one policy decision point; 4 asks for leadership | [why AgentOS](#/brain/st-rnd/agentos-why) |
 | Oct 13 | [Arch summit agenda](https://docs.google.com/document/d/1lRl2JmwZ9YntvxhtIxU0b1-uPM0SJ8XIo9tQpTOI_50/edit) | Michele Lundahl | Oct 13–14 summit, 5 topics and captains | [why AgentOS](#/brain/st-rnd/agentos-why) · [calendar](#/brain/st-rnd/calendar) |
@@ -131,4 +135,5 @@ Two groups, matching the page. In each: live sources first, then newest first (n
 | Oct 12 | [Tenant Context Graph](https://claude.ai/artifact/DjCYWMCtsUtnshnk3kJrue?sk=1ymVhvc5RQxOThjsuAQSRQ) | Ankur Bhatt | brain per tenant, work = state transitions, Gate A, Postgres on TitanRecall | [why AgentOS](#/brain/st-rnd/agentos-why) |
 | Oct 10 | [AI Crew design (Crew of Agents)](https://claude.ai/artifact/Eim64ZSxBbnAKvNjurt5XT?sk=quRNodsNmXnSchzjZJEHdQ) | Ankur Bhatt | Specialist vs Operator agents, trust per responsibility, 4 checks before acting | [why AgentOS](#/brain/st-rnd/agentos-why) |
 | Jul 13 | [Atlas Evolution for TitanBot (context engine)](https://docs.google.com/document/d/1uNSfR0r8VwInFR0GzqxSeaDzjIfVTWir17rEiKHs4r8/edit) | Murat Ezbiderli | Universal Context Engine, layered context, hard-beats-soft permissions | [why AgentOS](#/brain/st-rnd/agentos-why) |
-| — | [Arch summit minutes](https://docs.google.com/document/d/1QzctkA6sgQjddG58eObF4PkA7sWjyuFZL1wIpWoaUfU/edit) | — | not readable with our access | — |
+| — | [Arch summit minutes](https://docs.google.com/document/d/1QzctkA6sgQjddG58eObF4PkA7sWjyuFZL1wIpWoaUfU/edit) · not readable with our access (checked 2026-12-23) | — | the summit's decisions | — |
+<!-- /rnd:auto:sources -->

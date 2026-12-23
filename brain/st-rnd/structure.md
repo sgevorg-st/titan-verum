@@ -1,6 +1,6 @@
 # How is R&D work broken down, from priority to Story?
 
-Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-22 · Tags: `read` / `inferred` · Newest source wins
+Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-23 · Tags: `read` / `inferred` · Newest source wins
 
 ## The story in one screen
 
@@ -88,12 +88,15 @@ Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-22 · 
 
 Live first, then newest first.
 
-- **live** · [Q4+ Delivery tracker](https://claude.ai/artifact/3ByjvSfnxTxbuHmU8uBD7o?sk=vkNEc61dbXK1xtU2HIDXPQ): `bigbet_roster` (Dec 11), `completeness`
+<!-- rnd:auto:sources -->
+- **live (data Dec 21)** · [Q4+ Delivery tracker](https://claude.ai/artifact/3ByjvSfnxTxbuHmU8uBD7o?sk=vkNEc61dbXK1xtU2HIDXPQ): `bigbet_roster`, `completeness`
 - **live (last ~Dec 1)** · [R&D Planning Playbook](https://claude.ai/artifact/MWDE2iwc3cbq3VeJKdxBRN): Overview, Commit and Jira tabs
+- **live (since Oct 2)** · [#rnd_q4_agent_os_company_brain](https://servicetitan.slack.com/archives/C0C6G940DPE)
 - **Dec 17** · [Monica: Jan 4 weeklies](https://servicetitan.slack.com/archives/C0CLLMK9MH6/p1797532251502249): sessions by priority
 - **Dec 9** · [Mercedes: current Initiatives](https://servicetitan.slack.com/archives/C0C6G940DPE/p1796769840679649)
-- **Dec 9** · [Monica: PP/GA ask](https://servicetitan.slack.com/archives/C034QJWR2DP/p1796768213044889)
-- **Nov 21** · [Monica: what an Initiative is](https://servicetitan.slack.com/archives/C0C6G940DPE/p1795217398906739)
+- **Dec 9** · [Monica: PP/GA ask, #rnd_org](https://servicetitan.slack.com/archives/C034QJWR2DP/p1796768213044889)
+- **Nov 21** · [Monica: weekly checkpoint](https://servicetitan.slack.com/archives/C0C6G940DPE/p1795217398906739)
 - **Nov 10** · [Parag: FY27-950 to exploration](https://servicetitan.slack.com/archives/C0C6G940DPE/p1794270788224149)
 - **Nov 6** · [Mercedes: domain-team Epics](https://servicetitan.slack.com/archives/C0C6G940DPE/p1793987728080219)
 - **Nov 3** · [Michele: Initiatives in Jira](https://servicetitan.slack.com/archives/C0C6G940DPE/p1793682649039529)
+<!-- /rnd:auto:sources -->

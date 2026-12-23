@@ -1,4 +1,4 @@
-{"read_at": "2026-12-22T15:10+04:00",
+{"read_at": "2026-12-23T05:59+04:00",
  "exec_feedback": {"doc_version": 28, "updated_at": "2026-12-21T13:20:47Z", "updated_by": "Claude daily closure check (Dec 21, 5:20am PT): re-checked 25 items on FY27-930, FY27-938, FY27-949 and FY27-996, none closed",
    "items": [
     {"id": "xf-m17-01", "initiative": "FY27-949", "bigbet": "agentos", "type": "Ask", "summary": "Once the Company Brain resourcing list is final, bring it to Abhi the same day so it gets resolved with new headcount or by moving people from other teams.", "who": "Abhi", "meeting": "Q4+ Core Platform weekly", "raised": "2026-12-07", "status": "open", "status_note": "FY27-949 still lists no added Company Brain staffing or a final resourcing list."},

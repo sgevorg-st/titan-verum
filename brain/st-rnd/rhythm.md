@@ -1,6 +1,6 @@
 # How is Q4+ delivery reviewed each week?
 
-Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-22 · Refreshed weekly (Tue) · Tags: `read` / `inferred` · Newest source wins
+Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-23 · Refreshed weekly (Tue) · Tags: `read` / `inferred` · Newest source wins
 
 ## The story in one screen
 
@@ -77,16 +77,15 @@ Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-22 · 
 <!-- rnd:auto:recaps -->
 ## Latest from the channels
 
-**In short:** since 2026-12-15: 2 new posts and 0 busy threads in #rnd_q4_agent_os_company_brain; 1 new post and 0 busy threads in #rnd_q4_all_big_bets. Refreshed by the weekly job.
+**In short:** since 2026-12-23: 0 new posts and 0 busy threads in #rnd_q4_agent_os_company_brain; 0 new posts and 0 busy threads in #rnd_q4_all_big_bets. Refreshed by the weekly job.
 
 <details><summary>Why / how</summary>
 
 **[#rnd_q4_agent_os_company_brain](https://servicetitan.slack.com/archives/C0C6G940DPE)** `read`
-- 2026-12-22 · Mercedes Harris: [Agent OS + Automation Hub Office Hours. Join this Wednesday, 12/23 at 8am Pacific to learn more about Inference engineering using CLI on op…](https://servicetitan.slack.com/archives/C0C6G940DPE/p1797894574551089) · 0 replies
-- 2026-12-22 · Mercedes Harris: [Forwarded: 12/21 Atlas for All Recap. Private preview (Atlas & TitanLens): 15 of 24 design partners use Atlas and TitanLens weekly; next we…](https://servicetitan.slack.com/archives/C0C6G940DPE/p1797884749940909) · 0 replies
+- nothing new
 
 **[#rnd_q4_all_big_bets](https://servicetitan.slack.com/archives/C0CLLMK9MH6)** `read`
-- 2026-12-17 · Monica Brazelton: [Next Q4+ Weekly Meetings are on Monday, January 4. No weekly meetings on Dec 21 or Dec 28. Asks: VPs add or update Red Risks by 12pm PT Wed…](https://servicetitan.slack.com/archives/C0CLLMK9MH6/p1797532251502249) · 0 replies
+- nothing new
 
 </details>
 <!-- /rnd:auto:recaps -->
@@ -95,11 +94,13 @@ Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-22 · 
 
 Live first, then newest first.
 
-- **live** · [Q4+ Delivery tracker](https://claude.ai/artifact/3ByjvSfnxTxbuHmU8uBD7o?sk=vkNEc61dbXK1xtU2HIDXPQ): datasets `exec_feedback`, `milestones`, `completeness`
-- **live** · [#rnd_q4_all_big_bets](https://servicetitan.slack.com/archives/C0CLLMK9MH6): checkpoint agendas and recaps
+<!-- rnd:auto:sources -->
+- **live (data Dec 21)** · [Q4+ Delivery tracker](https://claude.ai/artifact/3ByjvSfnxTxbuHmU8uBD7o?sk=vkNEc61dbXK1xtU2HIDXPQ): datasets `exec_feedback`, `milestones`, `completeness`
 - **live (last ~Dec 1)** · [R&D Planning Playbook](https://claude.ai/artifact/MWDE2iwc3cbq3VeJKdxBRN): Overview, Agentic Ops and Gates tabs
+- **live (since Nov 21)** · [#rnd_q4_all_big_bets](https://servicetitan.slack.com/archives/C0CLLMK9MH6): checkpoint agendas and recaps
 - **Dec 17** · [Monica: Jan 4 weeklies](https://servicetitan.slack.com/archives/C0CLLMK9MH6/p1797532251502249)
 - **Dec 3** · [Monica: Coaching Agent + exec feedback](https://servicetitan.slack.com/archives/C0C6G940DPE/p1796322596004929)
-- **Nov 21** · [Monica: tracker tabs](https://servicetitan.slack.com/archives/C0C6G940DPE/p1795218481638589)
 - **Nov 21** · [Monica: weekly checkpoint](https://servicetitan.slack.com/archives/C0C6G940DPE/p1795217398906739)
+- **Nov 21** · [Monica: tracker tabs](https://servicetitan.slack.com/archives/C0C6G940DPE/p1795218481638589)
 - **Nov 3** · [Michele: Initiatives in Jira](https://servicetitan.slack.com/archives/C0C6G940DPE/p1793682649039529)
+<!-- /rnd:auto:sources -->

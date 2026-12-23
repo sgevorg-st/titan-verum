@@ -1,6 +1,6 @@
 # What are the Q4+ dates?
 
-Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-22 · Refreshed weekly (Tue) · Tags: `read` / `inferred` · Newest source wins
+Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-23 · Refreshed weekly (Tue) · Tags: `read` / `inferred` · Newest source wins
 
 ## The story in one screen
 
@@ -88,10 +88,12 @@ Level 1 · Up: [R&D index](#/brain/st-rnd/index) · Last checked: 2026-12-22 · 
 
 Live first, then newest first.
 
-- **live** · [Q4+ Delivery tracker](https://claude.ai/artifact/3ByjvSfnxTxbuHmU8uBD7o?sk=vkNEc61dbXK1xtU2HIDXPQ): `milestones` (last set Dec 10)
+<!-- rnd:auto:sources -->
+- **live (data Dec 21)** · [Q4+ Delivery tracker](https://claude.ai/artifact/3ByjvSfnxTxbuHmU8uBD7o?sk=vkNEc61dbXK1xtU2HIDXPQ): `milestones`
 - **live (last ~Dec 1)** · [R&D Planning Playbook](https://claude.ai/artifact/MWDE2iwc3cbq3VeJKdxBRN): Overview, Commit, Gates tabs
 - **Dec 10** · [Monica: Q4+ release timeline](https://servicetitan.slack.com/archives/C034QJWR2DP/p1796932256799709)
-- **Dec 9** · [Monica: PP/GA ask](https://servicetitan.slack.com/archives/C034QJWR2DP/p1796768213044889)
-- **Nov 11** · [FY28 vision](https://docs.google.com/document/d/1KIfEsLoCKxQuqj6GPfln59i0ye_3fxrpg2Woe5ZPxNk/edit)
-- **Oct 14** · [Summit Track 1](https://claude.ai/artifact/6DNTFizmRmiUEzjVUDika5?sk=2fmmGpIm7Kq92IYJQ3xBUQ): ThoughtSpot end date
+- **Dec 9** · [Monica: PP/GA ask, #rnd_org](https://servicetitan.slack.com/archives/C034QJWR2DP/p1796768213044889)
+- **Nov 11** · [FY28 vision: AgentOS and Analytics](https://docs.google.com/document/d/1KIfEsLoCKxQuqj6GPfln59i0ye_3fxrpg2Woe5ZPxNk/edit)
+- **Oct 14** · [Summit Track 1: TitanLens review + governance readout](https://claude.ai/artifact/6DNTFizmRmiUEzjVUDika5?sk=2fmmGpIm7Kq92IYJQ3xBUQ): ThoughtSpot end date
 - **Oct 13** · [Arch summit agenda](https://docs.google.com/document/d/1lRl2JmwZ9YntvxhtIxU0b1-uPM0SJ8XIo9tQpTOI_50/edit)
+<!-- /rnd:auto:sources -->
