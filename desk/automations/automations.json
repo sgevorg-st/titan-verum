@@ -188,6 +188,19 @@
       "status": "not installed",
       "lastRun": null,
       "lastResult": null
+    },
+    {
+      "id": "rnd-map",
+      "name": "R&D map (how ST R&D runs Q4+, why AgentOS looks like this)",
+      "kind": "launchd",
+      "label": "com.titan-verum.rnd-map",
+      "schedule": "Tue 08:45",
+      "human": "Tuesdays 08:45, after Monday's Q4+ checkpoints and before the morning brief. Run by hand: jobs/tech-map/rnd/run.sh (or --no-llm to redo the diff and blocks only)",
+      "does": "Re-reads the Q4+ Delivery tracker's exec feedback on the AgentOS bet (FY27-949 and siblings) and its milestones, plus new posts and busy threads in #rnd_q4_agent_os_company_brain and the checkpoint recaps in #rnd_q4_all_big_bets. Lists what moved since last week, refreshes the auto blocks on brain/st-rnd, and fixes page lines a change made wrong. Writes brain/st-rnd/*.md, jobs/tech-map/rnd/facts/*.json and ~/.titan-verum/state/rnd-map/brief.md (for the morning brief); commits, never pushes, posts nothing.",
+      "runsIn": "launchd agent (survives restarts, logouts and Claude exits; runs while the Mac is awake, missed runs fire on wake)",
+      "status": "not installed",
+      "lastRun": null,
+      "lastResult": null
     }
   ]
 }

@@ -540,3 +540,11 @@ body.multi #mainbar { margin: 0 0 10px; }
 body.multi :is(#doc,.pdoc) { overflow-wrap: break-word; }
 body[data-panes="2"] #side { width: 188px; }
 body[data-panes="3"] #side { width: 168px; }
+/* cancelled: closed without doing it */
+.titem.cancelled .tt, .dtl.cancelled .tt { text-decoration: line-through; color: var(--muted); }
+.tcan { font-size: 0.72em; color: var(--muted); border: 1px solid var(--line, #ccc); border-radius: 3px; padding: 0 4px; margin-left: 6px; }
+/* folds inside a page: "▸ Why / how" opens the facts behind an In short line */
+#doc details:not(.brief), .pdoc details:not(.brief) { margin: 4px 0 12px; border-left: 2px solid var(--line); padding-left: 10px; }
+#doc details:not(.brief) > summary, .pdoc details:not(.brief) > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+#doc details:not(.brief) > summary:hover, .pdoc details:not(.brief) > summary:hover { color: var(--accent); }
+#doc details[open]:not(.brief), .pdoc details[open]:not(.brief) { border-left-color: var(--accent); }

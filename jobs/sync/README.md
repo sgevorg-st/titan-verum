@@ -25,7 +25,7 @@ titan-verum started as a copy of the workstation repo. Brain and engine changes 
 - **Templated here, kept by the 3-way merge:** CLAUDE.md, skills, run.sh, install.sh, prompts, `site/app.js`, `brain/st-ai-team` team pages (Yerevan time, roles not "your manager").
 - **Rewritten on the way in:** `~/.workstation` → `~/.titan-verum`, `jobs/sources.json` → `config/watch.json`, "Gev" → "the owner", "SKY-1500: " → "TitanLens delivery: ".
 - **Filtered:** `jobs/tech-map/watch.json` drops entries that only feed `ai-mindshare/` pages, and strips those pages from shared entries.
-- **Never:** `desk/` content, `brain/briefs/`, ai-mindshare, `jobs/mindshare/`, personal dotfiles.
+- **Never:** `desk/` content, `brain/briefs/`, ai-mindshare, `jobs/mindshare/`, `jobs/local/` (one person's local-env switch), `jobs/team-timeline/` (one team's Jira tracker), personal dotfiles.
 - **Only here:** `config/`, `jobs/lib/me.py`, `jobs/hooks/thread.sh` (hub tab from `config/me.json`), `SETUP.md`, `jobs/sync/`.
 
 New personal paths or words in the workstation go into `map.json` (`skip`, `replace_text`, `scrub`) before the next run.

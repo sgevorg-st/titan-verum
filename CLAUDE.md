@@ -8,7 +8,13 @@ The owner is in `config/me.json` (name, role, timezone). If that file is missing
 - `jobs/`: machinery (routines, generators, prompts). `site/`: local viewer at http://localhost:<site_port>.
 - `config/`: `me.json` (personal, gitignored) and `watch.json` (what the monitors and maps follow).
 - Style: short bullets, top-down, no text blobs. Cite sources (repo@sha path).
+- **Page format** (task pages, scopes, analyses; example: `brain/st-rnd/index.md`):
+  - Up top, open: **The story in one screen**, about five plain lines (what we want, what this is, where we are, the catch, the open question). Then any facts the owner needs up front (dependencies, dates) and the questions they asked for.
+  - **No unasked recommendations, plans, timelines or "do X first" lines.** Give them only when the owner asks (or the task is a `/scope`, whose Direction is the ask). Facts and open questions only; each extra opinion is noise.
+  - Below, **Why / how**: one section per topic. Each starts with **In short:** 1–3 plain sentences at the problem's level, then the facts folded in `<details><summary>Why / how</summary>` … `</details>` (blank line after `<summary>` and before `</details>`).
+  - Facts keep `read`/`inferred` labels and citations; they back the story, they don't build it.
 - Commit then push. Never `git add -A`; add the files you changed.
+- **The owner's name only (hard rule):** no `Co-Authored-By: Claude` or any Claude line in commits, PRs or posts. Jira/Slack/Confluence writes through the Claude connectors show "Claude with <owner>": say so before posting and let the owner choose (post that way, or draft for them to post).
 - Ask before installs, setup decisions, and anything posted, sent or pushed outside this repo.
 - Todos: never add on your own; suggest what and why in one line, the owner approves. Automations only queue suggestions.
 - Every action done for the owner (a booking, a setup, a change) gets a done todo plus a short execution page the same day.

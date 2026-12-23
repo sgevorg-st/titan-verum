@@ -54,6 +54,11 @@ Replace any older state sections above the Timeline; never touch Timeline entrie
 
 The top is reasoning the owner uses with teammates: **what's asked → what's true today → what needs to be true.** The owner should read it in a few minutes and hold the whole chain in their head. Long text breaks that, so keep it short and crisp; a short scope that connects is better than a complete one that doesn't. No line counts, but every line must earn its place.
 
+**Page shape** (CLAUDE.md "Page format"; example `brain/st-rnd/index.md`):
+- **Open, up top:** "The story in one screen", about five plain lines, then sections 1–5 below.
+- Recommendations live only in Direction (that's the ask of a scope). Nowhere else: no "this week do X", no unrequested timelines.
+- **Every section starts with "In short:"** 1–3 plain sentences a teammate outside the code would follow. Anything longer than a few lines (Today details, tables, evidence) goes in `<details><summary>Why / how</summary>` under it, blank line after `<summary>` and before `</details>`.
+
 **Writing the top:**
 - **Citations go below.** Each fact carries a marker like `[3]`; the numbered **Sources** list (`[3] repo@sha path:line`, search commands, links) lives in the build notes. The proof stays complete; it just moves down.
 - **Name the systems, not the code.** Say which system does what (agentos, AIS, the owner skill, Platform Email, Snowflake). No file, class or field names.

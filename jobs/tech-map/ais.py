@@ -1,5 +1,5 @@
 # L3 · AIS: what's inside, how a message becomes a turn. Boxes = modules, queue, stores; outside AIS dashed. Verified 2026-12-16 on master.
-S='assist-interaction-service@f3f8ebedd2 '; W=S+'src/Host.Web/'; P=S+'src/App/'
+S='assist-interaction-service@f3f8ebedd2 '; N='assist-interaction-service@b86a839736 '; W=S+'src/Host.Web/'; P=S+'src/App/'
 A='agentos@7b3280f68e agent-runtime/src/'; AHC='automation-hub-config@6d5be2b908 (develop)'; FE='ti-assist-fe@bb6b551013 packages/ti-assist/src/stores/'
 G='#/brain/st-tech/glossary#'; o=[]
 def esc(s): return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
@@ -19,7 +19,7 @@ box(185,24,170,48,'agentos','writes back','plat',A+'tools/ais/_client.py:283 (PO
 box(370,24,330,48,'Atlas panel · ti-assist-fe','API via the BFF · live stream via SignalR','plat',FE+'axios.store.ts, signalr.store.ts',G+'ais')
 # 2 inside AIS
 o.append('<rect class="edge" x="10" y="92" width="1080" height="306" rx="10"/>'); lab(20,110,'2 · Inside AIS','start','h')
-box(20,122,480,56,'REST API','messages · artifacts · interactions · automation · guidance','ai',W+'Controllers/MessagesController.cs:15,28,52; AutomationController.cs:35,59; InteractionsController.cs:15; Controllers/Guidance/RecommendationsController.cs',None,True)
+box(20,122,480,56,'REST API','messages · files · artifacts · interactions · automation · guidance · settings','ai',W+'Controllers/MessagesController.cs:15,28,52; AutomationController.cs:35,59; InteractionsController.cs:15; Controllers/Guidance/RecommendationsController.cs; '+N+'src/Host.Web/Controllers/FilesController.cs (v1/files upload, content, delete), UserSettingsController.cs (v1/me/settings)',None,True)
 box(520,122,180,56,'InteractionHub','SignalR · pushes to panel','ai',W+'Hubs/InteractionHub.cs:23')
 box(20,222,220,56,'Turn queue','in memory · 512 lanes · 5s','ai',P+'Services/AssistantTurnDispatcher.cs:87 (512 lanes), :91 (shed after 5s of backpressure), :101 (64 per lane), :165 (worker); Services/MessageService.cs:265 (enqueue)',None,True)
 box(280,222,420,56,'Assistant pipeline','access rules → LLM pick (Azure OpenAI) or page match','ai',P+'Services/Pipeline/AssistantPipeline.cs:44; Pipeline/AccessRuleFilterStage.cs, SemanticSelectorStage.cs, UrlSelectorStage.cs; Services/AzurePromptBasedService.cs:19; '+W+'appsettings.Production.json:61-62 (SelectionStrategy Scoring)',None,True)

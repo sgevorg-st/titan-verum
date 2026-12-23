@@ -258,9 +258,9 @@
   // a sub-todo line; with ctx=true it is shown outside its parent, prefixed "parent ›"
   function subRow(c, ctx) {
     const r = document.createElement("div");
-    r.className = "titem sub" + (c.done ? " done" : "");
+    r.className = "titem sub" + (c.done ? " done" : "") + (c.cancelled ? " cancelled" : "");
     const par = ctx && D.todos.find(x => x.id === c.parent);
-    r.innerHTML = `<input type="checkbox" ${c.done ? "checked" : ""}>${par ? `<span class="ctx" title="${esc(par.text)}">${esc(par.text.slice(0, 28))}${par.text.length > 28 ? "…" : ""} ›</span>` : ""}<span class="tt" title="${esc(c.text + (c.notes ? "\n\n" + c.notes : ""))}">${esc(c.text)}</span>${ctx ? "" : `<span class="tchips subchips">${todoChips(c)}</span>`}<button class="x" title="Delete">✕</button>`;
+    r.innerHTML = `<input type="checkbox" ${c.done ? "checked" : ""}>${par ? `<span class="ctx" title="${esc(par.text)}">${esc(par.text.slice(0, 28))}${par.text.length > 28 ? "…" : ""} ›</span>` : ""}<span class="tt" title="${esc(c.text + (c.notes ? "\n\n" + c.notes : ""))}">${esc(c.text)}</span>${c.cancelled ? '<span class="tcan">cancelled</span>' : ""}${ctx ? "" : `<span class="tchips subchips">${todoChips(c)}</span>`}<button class="x" title="Delete">✕</button>`;
     wireRow(r, c);
     return r;
   }
@@ -269,10 +269,10 @@
     opts = opts || {};
     const g = document.createElement("div"); g.className = "tgroup"; g.dataset.id = t.id;
     const r = document.createElement("div");
-    r.className = "titem" + (t.done ? " done" : "");
+    r.className = "titem" + (t.done ? " done" : "") + (t.cancelled ? " cancelled" : "");
     const kids = opts.flat ? [] : kidsOf(t.id), nd = kids.filter(k => k.done).length;
     const srcBtn = t.source && t.source.url ? `<a class="srcbtn" href="${esc(t.source.url)}" target="_blank" rel="noopener" title="Open the source">source ↗</a>` : "";
-    r.innerHTML = `<input type="checkbox" ${t.done ? "checked" : ""}><div class="tbody"><div class="tline">${kids.length ? `<span class="prog ${nd === kids.length ? "all" : ""}" title="sub-todos done">${nd}/${kids.length}</span>` : ""}<span class="tt" title="${esc(t.text + (t.notes ? "\n\n" + t.notes : ""))}">${esc(t.text)}</span></div><div class="tchips">${srcBtn}<span class="tlist">${esc(t.list)}</span>${todoChips(t, true)}</div></div>${!t.done && !opts.flat && bk(t) === "work" && t.day !== today ? '<button class="tod" title="Move to today (no date picker needed)">today</button>' : ""}<button class="addsub" title="Add a sub-todo">+</button><button class="bk" title="Move to ${bk(t) === "work" ? "Direction" : "Work"}">${bk(t) === "work" ? "W" : "D"}</button><input type="date" class="${t.day ? "" : "nodate"}" value="${t.day || ""}" title="Target day"><button class="x" title="Delete (and its sub-todos)">✕</button>`;
+    r.innerHTML = `<input type="checkbox" ${t.done ? "checked" : ""}><div class="tbody"><div class="tline">${kids.length ? `<span class="prog ${nd === kids.length ? "all" : ""}" title="sub-todos done">${nd}/${kids.length}</span>` : ""}<span class="tt" title="${esc(t.text + (t.notes ? "\n\n" + t.notes : ""))}">${esc(t.text)}</span>${t.cancelled ? '<span class="tcan">cancelled</span>' : ""}</div><div class="tchips">${srcBtn}<span class="tlist">${esc(t.list)}</span>${todoChips(t, true)}</div></div>${!t.done && !opts.flat && bk(t) === "work" && t.day !== today ? '<button class="tod" title="Move to today (no date picker needed)">today</button>' : ""}<button class="addsub" title="Add a sub-todo">+</button><button class="bk" title="Move to ${bk(t) === "work" ? "Direction" : "Work"}">${bk(t) === "work" ? "W" : "D"}</button><input type="date" class="${t.day ? "" : "nodate"}" value="${t.day || ""}" title="Target day"><button class="x" title="Delete (and its sub-todos)">✕</button>`;
     wireRow(r, t);
     r.querySelector(".bk").onclick = () => { const v = bk(t) === "work" ? "direction" : "work"; mutate({ op: "update", id: t.id, fields: { bucket: v } }, () => { patchLocal(t.id, { bucket: v }); kidsOf(t.id).forEach(k => (k.bucket = v)); }); };
     const tod = r.querySelector(".tod");
@@ -336,10 +336,10 @@
   // Done-today line: just text, sub-todos indented under their parent, quiet source link at the end (no card)
   function dtRow(t, isKid, nKids) {
     const r = document.createElement("div");
-    r.className = "dtl" + (isKid ? " kid" : "") + (t.done ? " done" : "");
+    r.className = "dtl" + (isKid ? " kid" : "") + (t.done ? " done" : "") + (t.cancelled ? " cancelled" : "");
     const src = t.source && t.source.url ? `<a class="dsrc" href="${esc(t.source.url)}" target="_blank" rel="noopener">source ↗</a>` : "";
     const open = dtExpanded.has(t.id);
-    r.innerHTML = `${nKids ? `<button class="car" title="${open ? "Collapse" : "Expand"}">${open ? "▾" : "▸"}</button>` : isKid ? "" : '<span class="car sp"></span>'}<input type="checkbox" ${t.done ? "checked" : ""}><span class="tt" title="${esc(t.text + (t.notes ? "\n\n" + t.notes : ""))}">${esc(t.text)}</span>${nKids ? `<span class="dn">${nKids}</span>` : ""}${src}<button class="x" title="Delete">✕</button>`;
+    r.innerHTML = `${nKids ? `<button class="car" title="${open ? "Collapse" : "Expand"}">${open ? "▾" : "▸"}</button>` : isKid ? "" : '<span class="car sp"></span>'}<input type="checkbox" ${t.done ? "checked" : ""}><span class="tt" title="${esc(t.text + (t.notes ? "\n\n" + t.notes : ""))}">${esc(t.text)}</span>${t.cancelled ? '<span class="tcan">cancelled</span>' : ""}${nKids ? `<span class="dn">${nKids}</span>` : ""}${src}<button class="x" title="Delete">✕</button>`;
     wireRow(r, t);
     if (nKids) r.querySelector(".car").onclick = () => toggleDt(t.id);
     return r;

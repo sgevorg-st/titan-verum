@@ -17,7 +17,7 @@ import scan
 
 FILE = scan.ROOT / "desk" / "todos" / "todos.json"
 LOCK = FILE.parent / ".todos.lock"
-EDITABLE = {"text", "day", "done", "list", "notes", "refs", "source", "bucket"}  # "parent" is set only at creation
+EDITABLE = {"text", "day", "done", "cancelled", "list", "notes", "refs", "source", "bucket"}  # "parent" is set only at creation
 BUCKETS = ("work", "direction")
 
 
@@ -113,7 +113,11 @@ def update(tid, **fields):
                         for c in todos:
                             if c.get("parent") == tid:
                                 c[k] = t[k]
-                if "done" in fields:
+                if "done" in fields and not fields["done"]:
+                    t.pop("cancelled", None)  # reopening clears it
+                if t.get("cancelled"):  # cancelled = closed without doing it: always done too
+                    t["done"] = True
+                if "done" in fields or "cancelled" in fields:
                     t["doneAt"] = time.strftime("%Y-%m-%dT%H:%M:%S") if t["done"] else None
                 _write(todos)
                 return t
@@ -225,6 +229,7 @@ def main():
     a.add_argument("--parent"); a.add_argument("--ref", action="append", default=[]); a.add_argument("--url"); a.add_argument("--source", default="cli")
     l = sub.add_parser("list"); l.add_argument("--open", action="store_true"); l.add_argument("--list")
     d = sub.add_parser("done"); d.add_argument("id")
+    c = sub.add_parser("cancel"); c.add_argument("id")  # closed without doing it
     g = sub.add_parser("suggest"); g.add_argument("text"); g.add_argument("--why", default=""); g.add_argument("--bucket", default="work")
     g.add_argument("--list", default="inbox"); g.add_argument("--url"); g.add_argument("--source", default="monitor")
     n = ap.parse_args()
@@ -244,8 +249,11 @@ def main():
         m = [t for t in load() if t["id"].startswith(n.id)]
         if len(m) != 1:
             raise SystemExit(f"{len(m)} matches for {n.id}")
-        update(m[0]["id"], done=True)
-        print("done", m[0]["id"])
+        if n.cmd == "cancel":
+            update(m[0]["id"], cancelled=True, done=True)
+        else:
+            update(m[0]["id"], done=True)
+        print(n.cmd, m[0]["id"])
 
 
 if __name__ == "__main__":

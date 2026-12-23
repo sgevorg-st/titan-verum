@@ -6,6 +6,8 @@
     "brain/briefs/*",
     "*ai-mindshare*",
     "jobs/mindshare/*",
+    "jobs/local/*",
+    "jobs/team-timeline/*",
     "jobs/sources.json",
     "jobs/state/*",
     "mac-bootstrap/bootstrap.sh",
@@ -24,6 +26,8 @@
   "replace_text": [
     ["~/.workstation", "~/.titan-verum"],
     ["$HOME/.workstation", "$HOME/.titan-verum"],
+    ["__HOME__/.workstation", "__HOME__/.titan-verum"],
+    ["desk/execution/2026-12-22/sky-1777.md", "brain/st-rnd/index.md"],
     ["com.workstation.", "com.titan-verum."],
     ["jobs/sources.json", "config/watch.json"],
     [" · workstation brain", " · titan-verum"],
