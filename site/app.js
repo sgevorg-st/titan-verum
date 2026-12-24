@@ -70,8 +70,8 @@
   };
   let treeOv = {};
   try { treeOv = JSON.parse(sessionStorage.getItem("treeOpen") || "{}"); } catch (e) {}
-  // top-level sections (working surface, Fleet, Brain) fold too; that choice is kept across reloads (localStorage.sideSec)
-  const SEC_DEFAULT = { desk: true, fleet: true, brain: false };
+  // top-level sections (working surface, Brain) fold too; that choice is kept across reloads (localStorage.sideSec)
+  const SEC_DEFAULT = { desk: true, brain: false };
   let secOv = {};
   try { secOv = JSON.parse(localStorage.getItem("sideSec") || "{}"); } catch (e) {}
   const secIsOpen = k => (k in secOv ? secOv[k] : SEC_DEFAULT[k]);
@@ -169,7 +169,6 @@
     const sec = (k, name, body) => `<details class="side" data-sec="${k}" ${secIsOpen(k) ? "open" : ""}><summary class="tsec">${name}</summary>${body}</details>`;
     const tools = `<a class="tool todo" href="#/todos" data-id="todos">do <b id="tcount" class="dot" title="open dos">${nOpen ? "●" : ""}</b></a><a class="tool brf" href="#/briefs" data-id="briefs">briefs <b class="plain" title="briefs today">${briefList().filter(x => x.m.date === calcToday()).length || ""}</b></a><a class="tool auto" href="#/automations" data-id="automations">automations</a>`;
     $("tree").innerHTML = sec("desk", `${D.me && D.me.first ? esc(D.me.first) + "'s" : "My"} working surface`, tools + (root.kids.desk ? render(root.kids.desk, "desk/") : ""))
-      + (root.kids.fleet ? sec("fleet", "Fleet", render(root.kids.fleet, "fleet/")) : "")   // no fleet/ folder: no Fleet section
       + sec("brain", "Brain", root.kids.brain ? render(root.kids.brain, "brain/") : "");
     markActive();
   }
@@ -654,7 +653,6 @@
       const y = window.scrollY;
       document.title = d.title + " · titan-verum";
       $("doc").innerHTML = `<div class="path">${esc(d.path)} · ${dl(d)}</div>${body(d)}`;
-      $("doc").classList.toggle("dense", /^fleet\/[^/]+\/(runs|lessons)$/.test(id));   // run logs and lessons: tighter tables
       if (keepScroll && shown && shown.split("@")[0] === id) window.scrollTo(0, y); else window.scrollTo(0, 0);
       shown = sig;
     }
