@@ -14,7 +14,12 @@
     "mac-bootstrap/bootstrap.sh",
     "mac-bootstrap/zsh/*",
     "mac-bootstrap/ghostty/*",
-    "mac-bootstrap/vscode/*"
+    "mac-bootstrap/vscode/*",
+    "fleet/*",
+    ".claude/agents/hex-*",
+    ".claude/agents/iris-*",
+    ".claude/skills/hex/*",
+    ".claude/skills/iris/*"
   ],
   "manual": {
     "desk/automations/automations.json": "titan-verum keeps its own registry (statuses 'not installed', labels com.titan-verum.*). Port schedule/name/does text by hand.",

@@ -1,6 +1,6 @@
 """Scans the content roots and computes docs + connections. Shared by server.py and build.py.
 
-Content roots (relative to the repo root): brain/ (company knowledge) and desk/ (your working surface), recursive.
+Content roots (relative to the repo root): brain/ (company knowledge), desk/ (your working surface) and fleet/ (agent fleet, when present), recursive.
 Nothing here writes to disk.
 """
 import re, time
@@ -8,8 +8,14 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
-CONTENT_DIRS = ["brain", "desk"]
+CONTENT_DIRS = ["brain", "desk", "fleet"]
 CONTENT_FILES = []
+# agent definitions, read-only, so each fleet page can show its own prompt (the only dotfiles served)
+DEF_GLOBS = []  # e.g. ".claude/skills/<agent>/SKILL.md", ".claude/agents/<agent>-*.md"
+
+
+def def_files():
+    return {p.relative_to(ROOT).as_posix() for g in DEF_GLOBS for p in ROOT.glob(g) if p.is_file()}
 TODO_FILE = "desk/todos/todos.json"
 AUTO_FILE = "desk/automations/automations.json"
 SUGG_FILE = "desk/todos/suggestions.json"
@@ -55,12 +61,15 @@ def files():
     for f in CONTENT_FILES:
         if (ROOT / f).exists():
             out.append(ROOT / f)
+    out += [ROOT / f for f in sorted(def_files())]
     return out
 
 
 def allowed(rel):
     """True if `rel` (posix, relative to ROOT) is inside the content roots and not hidden/skipped."""
     parts = Path(rel).parts
+    if rel in def_files():
+        return True
     if rel in HIDDEN or not parts or any(x in SKIP_NAMES or x.startswith(".") or x == ".." for x in parts):
         return False
     return rel in CONTENT_FILES or parts[0] in CONTENT_DIRS
@@ -116,7 +125,7 @@ def scan():
     def resolve(target):
         t = target.strip().lstrip("./")
         t = t[:-3] if t.endswith(".md") else t
-        for cand in (t, "brain/" + t, "desk/" + t):
+        for cand in (t, "brain/" + t, "desk/" + t, "fleet/" + t):
             if cand in by_id:
                 return cand
         hits = [i for i in by_id if i == t or i.endswith("/" + t)]

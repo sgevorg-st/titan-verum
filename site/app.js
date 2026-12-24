@@ -70,6 +70,17 @@
   };
   let treeOv = {};
   try { treeOv = JSON.parse(sessionStorage.getItem("treeOpen") || "{}"); } catch (e) {}
+  // top-level sections (working surface, Fleet, Brain) fold too; that choice is kept across reloads (localStorage.sideSec)
+  const SEC_DEFAULT = { desk: true, fleet: true, brain: false };
+  let secOv = {};
+  try { secOv = JSON.parse(localStorage.getItem("sideSec") || "{}"); } catch (e) {}
+  const secIsOpen = k => (k in secOv ? secOv[k] : SEC_DEFAULT[k]);
+  $("tree").addEventListener("toggle", e => {
+    const el = e.target, s = el.dataset && el.dataset.sec;
+    if (el.tagName !== "DETAILS" || !s) return;
+    if (el.open === SEC_DEFAULT[s]) delete secOv[s]; else secOv[s] = el.open;
+    try { localStorage.setItem("sideSec", JSON.stringify(secOv)); } catch (e2) {}
+  }, true);
   $("tree").addEventListener("toggle", e => {
     const el = e.target, k = el.dataset && el.dataset.k;
     if (el.tagName !== "DETAILS" || !k) return;
@@ -109,14 +120,23 @@
     });
     return up;
   }
-  function pageNode(d, up, day, seen = new Set()) {
+  // execution pages sort by when their task was created (the earliest do that links the page); pages no do links go last, by name
+  function createdOf() {
+    const c = {};
+    (D.todos || []).forEach(t => ((t.docs || []).concat(t.refs || [])).forEach(i => {
+      if (i.startsWith(EXEC) && t.created && (!c[i] || t.created < c[i])) c[i] = t.created;
+    }));
+    return c;
+  }
+  const byCreated = c => (a, b) => (c[a.id] || "~").localeCompare(c[b.id] || "~") || label(a).localeCompare(label(b));
+  function pageNode(d, up, day, seen = new Set(), cr = createdOf()) {
     const link = `<a href="#/${d.id}" data-id="${d.id}" title="${esc(d.path)}">${esc(label(d))}${dayOf(d.id) !== day ? ` <i class="pday">${esc(dayOf(d.id).slice(5))}</i>` : ""}</a>`;
     seen.add(d.id);
-    const kids = Object.keys(up).filter(c => up[c] === d.id && !seen.has(c)).map(c => docs[c]).sort((a, b) => label(a).localeCompare(label(b)));
+    const kids = Object.keys(up).filter(c => up[c] === d.id && !seen.has(c)).map(c => docs[c]).sort(byCreated(cr));
     if (!kids.length) return link;
     const key = "page:" + d.id, cur = currentId();
     const open = key in treeOv ? treeOv[key] : kids.some(k => k.id === cur);
-    return `<details ${open ? "open" : ""} data-k="${esc(key)}" class="pg"><summary>${link}</summary><div class="kids">${kids.map(k => pageNode(k, up, day, seen)).join("")}</div></details>`;
+    return `<details ${open ? "open" : ""} data-k="${esc(key)}" class="pg"><summary>${link}</summary><div class="kids">${kids.map(k => pageNode(k, up, day, seen, cr)).join("")}</div></details>`;
   }
   function buildTree() {
     const root = { kids: {}, docs: [] };
@@ -138,15 +158,19 @@
         const head = n.kids[k].week ? weekHead(n.kids[k]) : idx ? `<a class="fidx" href="#/${idx.id}" data-id="${idx.id}" title="${esc(idx.path)}">${esc(k)}/</a>` : `${esc(k)}/`;
         h += `<details ${isOpen(key) ? "open" : ""} data-k="${esc(key)}"${n.kids[k].week ? ' class="wk"' : ""}><summary>${head}</summary><div class="kids">${render(n.kids[k], kidPrefix(k))}</div></details>`;
       });
-      n.docs.sort((a, b) => label(a).localeCompare(label(b)));
+      const cr = prefix.startsWith(EXEC) ? createdOf() : {};
+      n.docs.sort(prefix.startsWith(EXEC) ? byCreated(cr) : (a, b) => label(a).localeCompare(label(b)));
       const here = new Set(n.docs.map(d => d.id)), up = prefix.startsWith(EXEC) ? pageUp() : {};
       // a sub-do's page sits under its parent do's page, not loose in the day (unless its parent is in another day)
-      n.docs.filter(d => !/\/index\.md$/i.test(d.path) && !here.has(up[d.id])).forEach(d => (h += pageNode(d, up, dayOf(d.id))));
+      n.docs.filter(d => !/\/index\.md$/i.test(d.path) && !here.has(up[d.id])).forEach(d => (h += pageNode(d, up, dayOf(d.id), new Set(), cr)));
       return h;
     };
     const nOpen = (D.todos || []).filter(t => !t.done && !t.parent).length;
-    const sec = (name, k) => root.kids[k] ? `<div class="tsec">${name}</div>` + render(root.kids[k], k + "/") : "";
-    $("tree").innerHTML = `<div class="tsec">${D.me && D.me.first ? esc(D.me.first) + "'s" : "My"} working surface</div><a class="tool todo" href="#/todos" data-id="todos">do <b id="tcount" class="dot" title="open dos">${nOpen ? "●" : ""}</b></a><a class="tool brf" href="#/briefs" data-id="briefs">briefs <b class="plain" title="briefs today">${briefList().filter(x => x.m.date === calcToday()).length || ""}</b></a><a class="tool auto" href="#/automations" data-id="automations">automations</a>` + (root.kids.desk ? render(root.kids.desk, "desk/") : "") + sec("Brain", "brain");
+    const sec = (k, name, body) => `<details class="side" data-sec="${k}" ${secIsOpen(k) ? "open" : ""}><summary class="tsec">${name}</summary>${body}</details>`;
+    const tools = `<a class="tool todo" href="#/todos" data-id="todos">do <b id="tcount" class="dot" title="open dos">${nOpen ? "●" : ""}</b></a><a class="tool brf" href="#/briefs" data-id="briefs">briefs <b class="plain" title="briefs today">${briefList().filter(x => x.m.date === calcToday()).length || ""}</b></a><a class="tool auto" href="#/automations" data-id="automations">automations</a>`;
+    $("tree").innerHTML = sec("desk", `${D.me && D.me.first ? esc(D.me.first) + "'s" : "My"} working surface`, tools + (root.kids.desk ? render(root.kids.desk, "desk/") : ""))
+      + (root.kids.fleet ? sec("fleet", "Fleet", render(root.kids.fleet, "fleet/")) : "")   // no fleet/ folder: no Fleet section
+      + sec("brain", "Brain", root.kids.brain ? render(root.kids.brain, "brain/") : "");
     markActive();
   }
   function markActive() {
@@ -177,7 +201,9 @@
     if (d.tickets.length) parts.push(`<span class="k">tickets</span> ${d.tickets.join(", ")}`);
     const open = (D.todos || []).filter(t => !t.done && !t.parent && (d.todos || []).includes(t.id));
     if (open.length) parts.push(`<span class="k">do</span> <a href="#/todos">${open.length} open</a>`);
-    return parts.join(`<span class="sep">·</span>`);
+    if (!parts.length) return "";
+    const n = out.length + back.length + rel.length;
+    return `<details class="connfold"><summary>Links${n ? ` (${n})` : ""}</summary>${parts.join(`<span class="sep">·</span>`)}</details>`;   // folded: the list is long and rarely needed
   }
   function docTodos(d) {
     const open = (D.todos || []).filter(t => !t.done && !t.parent && (d.todos || []).includes(t.id));
@@ -628,10 +654,11 @@
       const y = window.scrollY;
       document.title = d.title + " · titan-verum";
       $("doc").innerHTML = `<div class="path">${esc(d.path)} · ${dl(d)}</div>${body(d)}`;
+      $("doc").classList.toggle("dense", /^fleet\/[^/]+\/(runs|lessons)$/.test(id));   // run logs and lessons: tighter tables
       if (keepScroll && shown && shown.split("@")[0] === id) window.scrollTo(0, y); else window.scrollTo(0, 0);
       shown = sig;
     }
-    wireDiagrams($("doc")); wireSources($("doc")); wireRefs($("doc")); wireLens($("doc"), anchorOf());
+    foldTimeline($("doc")); wireDiagrams($("doc")); wireSources($("doc")); wireRefs($("doc")); wireLens($("doc"), anchorOf());
     const an = anchorOf(), el = an && document.getElementById(an);
     if (el && !keepScroll) { el.scrollIntoView({ block: "center" }); el.closest("li,tr,p")?.classList.add("hit"); }
     const cn = connections(d);
@@ -738,6 +765,14 @@
       if (room > 10 && room < b.width) { t.setAttribute("textLength", room.toFixed(1)); t.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
     });
   }
+  // Timeline is history: fold it so the page reads as the story
+  function foldTimeline(root) {
+    const h = [...root.querySelectorAll("h2")].find(x => x.textContent.trim() === "Timeline");
+    if (!h || h.closest("details")) return;
+    const det = document.createElement("details"), sum = document.createElement("summary");
+    det.className = "fold"; h.before(det); det.append(sum); sum.append(h);
+    while (det.nextSibling && det.nextSibling.nodeName !== "H2") det.append(det.nextSibling);
+  }
   function wireDiagrams(root) {
     // fixed-size arrowheads (not scaled by stroke width) + an orange copy for the hovered arrow
     root.querySelectorAll(".diagram svg").forEach(svg => {
@@ -810,7 +845,7 @@
     ti.textContent = d ? d.title : id; ti.title = d ? d.path : "";
     el.querySelector(".popen").href = "#/" + t;
     doc.innerHTML = d ? `<div class="path">${esc(d.path)} · ${dl(d)}</div>${body(d)}` : `<h1>Not found</h1><p>${esc(id)}</p>`;
-    wireDiagrams(doc); wireSources(doc); wireRefs(doc); wireLens(doc, an);
+    foldTimeline(doc); wireDiagrams(doc); wireSources(doc); wireRefs(doc); wireLens(doc, an);
     el.dataset.sig = sig; el.dataset.t = t;
     if (same) { el.scrollTop = y; return; }
     const hit = an && doc.querySelector("#" + CSS.escape(an));
